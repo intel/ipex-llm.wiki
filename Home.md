@@ -1,6 +1,5 @@
-BigDL
+Welcome
 ===
-# Welcome
 ## What is BigDL?
 BigDL is an open-source deep learning framework with wide support for machine learning algorithms running on large-scale distributed systems. As a deep learning library of Spark, it makes practical deep learning easy and fast, thanks to the scalable language, Scala and the large-scale data processing engine, Spark. BigDL was originally developed by researchers and engineers working on Big Data Technologies team.
 
