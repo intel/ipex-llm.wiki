@@ -21,10 +21,6 @@ Use BigDL if you need a deep learning library that:
 ## Using BigDL
 Start learning BigDL from our [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started) guid. BigDL is an open-source project, so you can also get started with the code on [GitHub repo](https://github.com/intel-analytics/BigDL).
 
-#### Examples
-
-#### Contacting Us
-
 #### Acknowledgements
 
 
