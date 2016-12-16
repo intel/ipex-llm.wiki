@@ -1,18 +1,34 @@
-What is BigDL?
-=============
-BigDL is an open-source deep learning framework with wide support for machine leanring algorithms running on large-scale distributed systems. As a deep learning library of Spark, it makes practical deep learning easy and fast, thanks to the scalable language, Scala and the large-scale data processing engine, Spark. BigDL was originally developed by researchers and engineers working on Big Data Technologies team.
+BigDL
+===
+# Welcome
+## What is BigDL?
+BigDL is an open-source deep learning framework with wide support for machine learning algorithms running on large-scale distributed systems. As a deep learning library of Spark, it makes practical deep learning easy and fast, thanks to the scalable language, Scala and the large-scale data processing engine, Spark. BigDL was originally developed by researchers and engineers working on Big Data Technologies team.
 
 ## Why BigDL?
+**Ease of Use** A model is understood as a sequence or graph of standalone modules that can be plugged together with maximum flexibility while implementing complex neutral networks. Arbitrary graphs of neural network can be built and paralleled in an efficient approach.
+
+**Speed** // TO DO
+
+**Easy extensibility** // TO DO
+
+**Work with Scala** The code is written in Scala without separate models configuration files in a declarative format. The user can write code in a scalable format and debug easily, additionally easily integrated with Spark pipelines.
+
 Use BigDL if you need a deep learning library that:
-- Allows to develope practical neural networks seamlessly integrated with Spark
+- Allows to develop practical neural networks seamlessly integrated with Spark
 - Allows fast prototyping
 - Supports both convolutional networks and recurrent networks
-- 
 - Allows to run on both single and distributed machines
 
 ## Using BigDL
-
+Start learning BigDL from our [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started) guid. BigDL is an open-source project, so you can also get started with the code on [GitHub repo](https://github.com/intel-analytics/BigDL).
 
 #### Examples
+
 #### Contacting Us
+
 #### Acknowledgements
+
+
+
+
+
