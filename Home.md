@@ -12,6 +12,8 @@ BigDL is an open-source deep learning framework with wide support for machine le
 
 **Work with Scala** The code is written in Scala without separate models configuration files in a declarative format. The user can write code in a scalable format and debug easily, additionally easily integrated with Spark pipelines.
 
+**Community**　Join our community of brewers on the [BigDL-users group](https://groups.google.com/forum/#!forum/big-dl-user-group).
+
 Use BigDL if you need a deep learning library that:
 - Allows to develop practical neural networks seamlessly integrated with Spark
 - Allows fast prototyping
