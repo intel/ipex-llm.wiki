@@ -25,11 +25,11 @@ res9: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 1.0     1.0
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x2]
 ```
-To exit the interactive session, type Ctrl-c -- the control key together with the c key, or type `:q` or `sys.exit`.
+To exit the interactive session, type ^-c -- the control key together with the c key, or type `:q` or `sys.exit`.
 
 To evaluate expressions written in a source file file.lua, write dofile "file.lua".
 
-To run code in a file non-interactively, you can give it as the first argument to the scala `-cp bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar` such as 
+To run code in a file non-interactively, you can give it as the first argument to the `scala -cp bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar` such as 
 ```{r, engine='sh'}
 $ scala -cp bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar file.lua
 ```
