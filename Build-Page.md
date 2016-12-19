@@ -20,6 +20,7 @@ Note that this kind of build skipped the build of native code, and pulled the co
 
 If you want to build the the native code by yourself, it can be done with the following code as Full Bulid:
 **Full Bulid**
+
 1.  Download [Intel MKL](https://software.intel.com/en-us/intel-mkl) and install it in your linux box
 
 2.  Prepare MKL build environment by the following code:
