@@ -14,6 +14,23 @@ Once downloaded, you can build BigDL into a jar package with the following comma
 ```{r, engine='sh'}
 $ mvn clean package -DskipTests
 ```
-After that, you can find that the jar package in `Path_To_BigDL`/BigDL/target/bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar, where `Path_To_BigDL` is the path to the directory of the BigDL.
-## 
+After that, you can find that the jar package in `PATH_To_BigDL`/target/bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar, where `PATH_To_BigDL` is the path to the directory of the BigDL.
+
+Note that this kind of build skipped the build of native code, and pulled the corresponding part from our nexus website.
+
+If you want to build the the native code by yourself, it can be done with the following code as Full Bulid:
+**Full Bulid**
+1.  Download [Intel MKL](https://software.intel.com/en-us/intel-mkl) and install it in your linux box
+2.  Prepare MKL build environment by the following code:
+    ```{r, engine='sh'}
+    $ source PATH_TO_MKL/bin/mklvars.sh intel64
+    ```
+    where the `PATH_TO_MKL` is the installation directory of the MKL.
+    If the Intel MKL is not installed to the default `path /opt/intel`, please link your libiomp5.so to project with the following command:
+    ```{r, engine='sh'}
+    $ ln -sf PATH_TO_INTEL_HOME/lib/intel64/libiomp5.so  PATH_To_BigDL/native/jni/src/main/resources/intel64
+    ```
+3.  Full build
+    mvn clean package -DskipTests -P full-build
+
 
