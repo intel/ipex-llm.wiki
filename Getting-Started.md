@@ -1,8 +1,8 @@
 Getting Started
 ===
 ## Interactive programming with the BigDL Shell
-In order to make the user quick start by hand, the interactive console is supported. 
-Users can make the interactive programming by type the following command on the terminal.
+In order to make the user quick start by hand, the interactive session is supported. 
+Users can do experiments with interactive programming by enter the following command on the terminal.
 ```{r, engine='sh'}
 $ scala -cp bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar
 ```
@@ -13,7 +13,7 @@ Type in expressions for evaluation. Or try :help.
 
 scala> 
 ```
-
+The following code is an example of using interactive session.
 ```scala
 scala> Tensor[Float](T(T(1f,2f), T(3f, 4f)))
 res13: com.intel.analytics.bigdl.tensor.Tensor[Float] =
@@ -21,7 +21,13 @@ res13: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 3.0     4.0
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x2]
 ```
+To exit the interactive session, type ^c twice — the control key together with the c key, twice, or type os.exit(). Once the user has entered a complete expression, such as 1 + 2, and hits enter, the interactive session evaluates the expression and shows its value.
+
+To evaluate expressions written in a source file file.lua, write dofile "file.lua".
+
+To run code in a file non-interactively, you can give it as the first argument to the th command::
 For more API introduction please refer the [Programming Guide]()
+
 ## Local
 
 ## Spark
