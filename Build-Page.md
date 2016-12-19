@@ -20,8 +20,6 @@ Note that this kind of build will skip the build of native code, and pulled the 
 
 If you want to build the the native code by yourself, it can be done with the following code as Full Bulid:
 
-**Full Bulid**
-
 1.  Download [Intel MKL](https://software.intel.com/en-us/intel-mkl) and install it in your linux box
 
 2.  Prepare MKL build environment by the following code:
@@ -38,5 +36,6 @@ If you want to build the the native code by yourself, it can be done with the fo
     ```{r, engine='sh'}
     $ mvn clean package -DskipTests -P full-build
     ```
+Once the build process has been done, you can start by [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started) page
 
 
