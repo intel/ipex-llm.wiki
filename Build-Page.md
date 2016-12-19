@@ -21,6 +21,7 @@ Note that this kind of build skipped the build of native code, and pulled the co
 If you want to build the the native code by yourself, it can be done with the following code as Full Bulid:
 **Full Bulid**
 1.  Download [Intel MKL](https://software.intel.com/en-us/intel-mkl) and install it in your linux box
+
 2.  Prepare MKL build environment by the following code:
     ```{r, engine='sh'}
     $ source PATH_TO_MKL/bin/mklvars.sh intel64
@@ -30,7 +31,10 @@ If you want to build the the native code by yourself, it can be done with the fo
     ```{r, engine='sh'}
     $ ln -sf PATH_TO_INTEL_HOME/lib/intel64/libiomp5.so  PATH_To_BigDL/native/jni/src/main/resources/intel64
     ```
+
 3.  Full build
+    ```{r, engine='sh'}
     mvn clean package -DskipTests -P full-build
+    ```
 
 
