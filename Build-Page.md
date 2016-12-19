@@ -19,6 +19,7 @@ After that, you can find that the jar package in `PATH_To_BigDL`/target/bigdl_0.
 Note that this kind of build skipped the build of native code, and pulled the corresponding part from our nexus website.
 
 If you want to build the the native code by yourself, it can be done with the following code as Full Bulid:
+
 **Full Bulid**
 
 1.  Download [Intel MKL](https://software.intel.com/en-us/intel-mkl) and install it in your linux box
