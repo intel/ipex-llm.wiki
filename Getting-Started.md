@@ -2,11 +2,19 @@ Getting Started
 ===
 ## Interactive programming with the BigDL Shell
 In order to make the user quick start by hand, the interactive console is supported. 
+Users can make the interactive programming by type the following command on the terminal.
 ```{r, engine='sh'}
-scala -cp bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar
+$ scala -cp bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar
+```
+Then you can see something like this:
+```{r, engine='sh'}
+Welcome to Scala 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_91).
+Type in expressions for evaluation. Or try :help.
+
+scala> 
 ```
 
-```{r, engine='sh'}
+```scala
 scala> Tensor[Float](T(T(1f,2f), T(3f, 4f)))
 res13: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 1.0     2.0
