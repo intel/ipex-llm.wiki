@@ -1,5 +1,15 @@
 Build Page
 ===
+## Linking
+KeystoneML is available from Maven Central. You can use it in your applications by adding the following lines to your maven pom definition:
+```pom
+<dependency>
+    <groupId>com.intel.analytics.bigdl</groupId>
+    <artifactId>bigdl-parent_0.1</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
 ## Download
 BigDL is available on [GitHub](https://github.com/intel-analytics/BigDL)
 
