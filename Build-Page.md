@@ -34,7 +34,7 @@ If you want to build the the native code by yourself, it can be done with the fo
 
 3.  Full build
     ```{r, engine='sh'}
-    mvn clean package -DskipTests -P full-build
+    $ mvn clean package -DskipTests -P full-build
     ```
 
 
