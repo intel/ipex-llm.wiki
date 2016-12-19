@@ -13,12 +13,16 @@ Type in expressions for evaluation. Or try :help.
 
 scala> 
 ```
-The following code is an example of using interactive session.
+
+The following code is an example of using interactive session:
 ```scala
-scala> Tensor[Float](T(T(1f,2f), T(3f, 4f)))
-res13: com.intel.analytics.bigdl.tensor.Tensor[Float] =
-1.0     2.0
-3.0     4.0
+scala> import com.intel.analytics.bigdl.tensor.Tensor
+import com.intel.analytics.bigdl.tensor.Tensor
+
+scala> Tensor[Double](2,2).fill(1.0)
+res9: com.intel.analytics.bigdl.tensor.Tensor[Double] =
+1.0     1.0
+1.0     1.0
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x2]
 ```
 To exit the interactive session, type ^c twice — the control key together with the c key, twice, or type os.exit(). Once the user has entered a complete expression, such as 1 + 2, and hits enter, the interactive session evaluates the expression and shows its value.
