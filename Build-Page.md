@@ -36,6 +36,7 @@ If you want to build the the native code by yourself, it can be done with the fo
     ```{r, engine='sh'}
     $ mvn clean package -DskipTests -P full-build
     ```
+
 Once the build process has been done, you can start by [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started) page
 
 
