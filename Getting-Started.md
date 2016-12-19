@@ -34,7 +34,7 @@ To run code in a file non-interactively, you can give it as the first argument t
 $ scala -cp bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar file.lua
 ```
 
-For more API introduction please refer the [Programming Guide]()
+For more API introduction please refer the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide)
 
 ## Local
 
