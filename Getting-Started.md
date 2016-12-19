@@ -1,7 +1,11 @@
 Getting Started
 ===
 ## Interactive programming with the BigDL Shell
-In order to make the user be familiar with the framework quickly by hand, the interactive programming 
+In order to make the user quick start by hand, the interactive console is supported. 
+```{r, engine='sh'}
+scala -cp bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar
+```
+
 ```{r, engine='sh'}
 scala> Tensor[Float](T(T(1f,2f), T(3f, 4f)))
 res13: com.intel.analytics.bigdl.tensor.Tensor[Float] =
