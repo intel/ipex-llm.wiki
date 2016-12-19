@@ -16,7 +16,7 @@ $ mvn clean package -DskipTests
 ```
 After that, you can find that the jar package in `PATH_To_BigDL`/target/bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar, where `PATH_To_BigDL` is the path to the directory of the BigDL.
 
-Note that this kind of build skipped the build of native code, and pulled the corresponding part from our nexus website.
+Note that this kind of build will skip the build of native code, and pulled the corresponding part from our nexus website.
 
 If you want to build the the native code by yourself, it can be done with the following code as Full Bulid:
 
