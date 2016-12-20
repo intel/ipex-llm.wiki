@@ -1,33 +1,6 @@
     <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_HTML" type="text/javascript">
     </script>
-    <script type="text/javascript">
-      init_mathjax = function() {
-        if (window.MathJax) {
-          // MathJax loaded
-          MathJax.Hub.Config({
-            TeX: {
-              equationNumbers: {
-                autoNumber: "AMS",
-                useLabelIds: true
-              }
-            },
-            tex2jax: {
-              inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-              displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-              processEscapes: true,
-              processEnvironments: true
-            },
-            displayAlign: 'center',
-            "HTML-CSS": {
-              styles: {'.MathJax_Display': {"margin": 0}},
-              linebreaks: { automatic: true }
-            }
-          });
-          MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-      }
-      init_mathjax();
-    </script>
+    
 <p>Recall</p>
 \begin{align*}
 L_{hinge}(\hat{\mathbf{y}}, \mathbf{y}) = \max\{0, 1 - (\hat{\mathbf{y}}_c - \hat{\mathbf{y}}_{c'})\}
