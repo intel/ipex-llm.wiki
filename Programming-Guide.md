@@ -1,9 +1,38 @@
-<script type="text/x-mathjax-config">
-  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
-</script>
-<script type="text/javascript" async src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_CHTML">
-</script>
-
+    <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_HTML" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      init_mathjax = function() {
+        if (window.MathJax) {
+          // MathJax loaded
+          MathJax.Hub.Config({
+            TeX: {
+              equationNumbers: {
+                autoNumber: "AMS",
+                useLabelIds: true
+              }
+            },
+            tex2jax: {
+              inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+              displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+              processEscapes: true,
+              processEnvironments: true
+            },
+            displayAlign: 'center',
+            "HTML-CSS": {
+              styles: {'.MathJax_Display': {"margin": 0}},
+              linebreaks: { automatic: true }
+            }
+          });
+          MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+        }
+      }
+      init_mathjax();
+    </script>
+<p>Recall</p>
+\begin{align*}
+L_{hinge}(\hat{\mathbf{y}}, \mathbf{y}) = \max\{0, 1 - (\hat{\mathbf{y}}_c - \hat{\mathbf{y}}_{c'})\}
+\end{align*}<p>,</p>
+<p>where $c' = \mathrm{argmax}_{i \in \mathcal{C} - \{c\}} \hat{y}_i$</p>
 Programming Guide
 ===
 ## Overview
@@ -72,8 +101,6 @@ Tensor as the main data structure in our neural network graph, it has many opera
 
 ## NN
 NN is the abbreviation of neural networks, which is the most important concept in BigDL. It consists of two main parts, one is `Module` and the other one is `Criterion`. Modules can be used to created as the layer of the neural networks, and the criterion as the objective function to evaluate the networks. They are in the `com.intel.analytics.bigdl.nn` package. A simple example is given here.
-
-$$a_1$$
 
 First, we can create a linear module like following:
 ```scala
