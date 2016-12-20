@@ -81,8 +81,9 @@ If you see some warnings, you may need to set the environment variable introduce
 For more detailed modules and criterion, please look at the [NN page]()
 
 ## DataSet
-DataSet is useful when you want to load real data from a folder or do some transformation to the data, which located in `package com.intel.analytics.bigdl.dataset`. Next, we will see an example that shows how to load images and do some transformation.
+DataSet is useful when you want to load real data from a folder or do some transformation to the data, which located in `package com.intel.analytics.bigdl.dataset`. Next, we will see an example that shows how to load images and do some transformations. Assume you have an *img* folder, which contains two sub-folders, one is named cat, and the other one is named the dog. The two folders contain images which belong to the corresponding categories. If you want to load the images to tensors with corresponding labels, you can do something like following:
 
+First import the useful packages:
 ```scala
 scala> import java.nio.file.Paths
 import java.nio.file.Paths
@@ -90,6 +91,17 @@ import java.nio.file.Paths
 scala> import com.intel.analytics.bigdl.dataset.DataSet
 import com.intel.analytics.bigdl.dataset.DataSet
 ```
+
+Next can use `DataSet` object to load images in the *img* folder to `LocalDataSet`.
+```scala
+scala> val ds = DataSet.ImageFolder.paths(Paths.get("img"))
+Start to read directories img
+Find class cat -> 1
+Find class dog -> 2
+ds: com.intel.analytics.bigdl.dataset.LocalDataSet[com.intel.analytics.bigdl.dataset.image.LabeledImageLocalPath] = com.intel.analytics.bigdl.dataset.LocalArrayDataSet@343f4d3d
+```
+
+As the output of console, 
 
 For more details, see [DataSet Page]().
 
