@@ -1,3 +1,9 @@
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+<script type="text/javascript" async src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_CHTML">
+</script>
+
 Programming Guide
 ===
 ## Overview
@@ -67,9 +73,15 @@ Tensor as the main data structure in our neural network graph, it has many opera
 ## NN
 NN is the abbreviation of neural networks, which is the most important concept in BigDL. It consists of two main parts, one is `Module` and the other one is `Criterion`. Modules can be used to created as the layer of the neural networks, and the criterion as the objective function to evaluate the networks. They are in the `com.intel.analytics.bigdl.nn` package. A simple example is given here.
 
+$$a_1$$
+
 First, we can create a linear module like following:
 ```scala
+scala> import com.intel.analytics.bigdl.nn._
+import com.intel.analytics.bigdl.nn._
 
+scala> Linear[Double](2,2)
+res3: com.intel.analytics.bigdl.nn.Linear[Double] = nn.Linear(2 -> 2)
 ```
 If you see some warnings, you may need to set the environment variable introduced in [environment setting section](https://github.com/intel-analytics/BigDL/wiki/Build-Page#setting-environment-variables)
 
