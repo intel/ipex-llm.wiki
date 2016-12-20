@@ -81,7 +81,17 @@ If you see some warnings, you may need to set the environment variable introduce
 For more detailed modules and criterion, please look at the [NN page]()
 
 ## DataSet
-[DataSet Page]()
+DataSet is useful when you want to load real data from a folder or do some transformation to the data, which located in `package com.intel.analytics.bigdl.dataset`. Next, we will see an example that shows how to load images and do some transformation.
+
+```scala
+scala> import java.nio.file.Paths
+import java.nio.file.Paths
+
+scala> import com.intel.analytics.bigdl.dataset.DataSet
+import com.intel.analytics.bigdl.dataset.DataSet
+```
+
+For more details, see [DataSet Page]().
 
 ## Optimizer
 [Optimizer Page]()
