@@ -101,7 +101,17 @@ Find class dog -> 2
 ds: com.intel.analytics.bigdl.dataset.LocalDataSet[com.intel.analytics.bigdl.dataset.image.LabeledImageLocalPath] = com.intel.analytics.bigdl.dataset.LocalArrayDataSet@343f4d3d
 ```
 
-As the output of console, 
+As the output of console, the images in the *cat* folder were given label `1`, and the images in the *dog* folder were given the label `2`. The images in the sub-folders will be given the labels according to the alphabetical order of names of the folders. For instance, the 'cat' > 'dog' in alphabetical order, so the image in *cat* folder were given `1`.
+
+Then you may want to transform the `LabeledImageLocalPath` to a Tensor with labels which is defined as a `Bath` class. During that process, some other processing methods maybe needed. We use `Transformers` to do these processes, which can be linked with `->` operators. Assume we need a pipeline which load the images in the path and horizontally flip the input images, finally to a `Bacth`(A pair of a Tensor with a Label). This proposal can be achieved as follows:
+
+```scala
+scala> import com.intel.analytics.bigdl.dataset.image._
+import com.intel.analytics.bigdl.dataset.image._
+
+scala> val pipeline = LocalImgReader(RGBImage.NO_SCALE) -> HFlip() -> RGBImgToBatch(1)
+pipeline: com.intel.analytics.bigdl.dataset.Transformer[com.intel.analytics.bigdl.dataset.image.LabeledImageLocalPath,com.intel.analytics.bigdl.dataset.Batch[Float]] = com.intel.analytics.bigdl.dataset.ChainedTransformer@7e8dcdaa
+```
 
 For more details, see [DataSet Page]().
 
