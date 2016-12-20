@@ -22,6 +22,27 @@ tensor: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x3]
 ```
 
+You can fill the tensor with specific contents, such as fill all elements to 1
+
+```scala
+scala> tensor.fill(1)
+res1: com.intel.analytics.bigdl.tensor.Tensor[Double] =
+1.0     1.0     1.0
+1.0     1.0     1.0
+[com.intel.analytics.bigdl.tensor.DenseTensor of size 2x3]
+
+scala> tensor
+res2: com.intel.analytics.bigdl.tensor.Tensor[Double] =
+1.0     1.0     1.0
+1.0     1.0     1.0
+[com.intel.analytics.bigdl.tensor.DenseTensor of size 2x3]
+```
+
+You may find that after the fill method was called, the contents of the tensor has been changed rather than return a new tensor.
+
+
+
+
 The input of a module typically is `Tensor`, but sometimes it can be `Table` of `Tensor`. Table is a data structure widely used in BigDL. It contains key-value pairs. For the detailed methods of Table, please refer to [Table Documentation]().
 
 
