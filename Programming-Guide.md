@@ -41,7 +41,7 @@ res2: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 
 You may find that after the fill method was called, the contents of the tensor has been changed rather than returning a new tensor. There are also many other constructors to create tensors, for more details, please refer to [Tensor Page]().
 
-The input of a module typically is `Tensor`, but sometimes it can be `Table` of `Tensor`. Table is a data structure widely used in BigDL, defined in `package com.intel.analytics.bigdl.utils`. It contains key-value pairs. If the key is omitted, the default key will be the index of the elements. For the detailed methods of Table, please refer to [Table Documentation](). There is a syntax sugar to create a `Table` with`T()` constructor. 
+The input of a module typically is `Tensor`, but sometimes it can be `Table` of `Tensor`. Table is a data structure widely used in BigDL, defined in `package com.intel.analytics.bigdl.utils`. It contains key-value pairs. If the key is omitted, the default key will be the index of the elements. For the detailed methods of Table, please refer to [Table Documentation](). There is a syntax sugar to create a `Table` with `T()` constructor. 
 
 For instance, you can create a table containing embedded float tensors like following:
 
@@ -62,10 +62,10 @@ res2: com.intel.analytics.bigdl.utils.Table =
 
 ```
 
-
 Tensor as the main data structure in our neural network graph, it has many operations. If your development need to use some more tensor operations you do not know please refer to [Tensor Page]() 
 
 ## NN
+NN is the abbreviation of neural networks, which is the most important concept in BigDL. It consists of two main parts, one is module and the other one is criterion. Modules can be used to created as the layer of the neural networks, and the 
 [NN page]()
 
 ## DataSet
