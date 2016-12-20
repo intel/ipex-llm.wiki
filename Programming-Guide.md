@@ -21,7 +21,8 @@ tensor: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 0.0     0.0     0.0
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x3]
 ```
-
+where the `Double` means the numeric type of the elements in the tensor, which can also be declared as `Float`. To date, only double and float numeric type are supported.
+ 
 You can fill the tensor with specific contents, such as fill all elements to 1
 
 ```scala
@@ -38,12 +39,26 @@ res2: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x3]
 ```
 
-You may find that after the fill method was called, the contents of the tensor has been changed rather than return a new tensor.
+You may find that after the fill method was called, the contents of the tensor has been changed rather than returning a new tensor. There are also many other constructors to create tensors, for more details, please refer to [Tensor Page]().
 
+The input of a module typically is `Tensor`, but sometimes it can be `Table` of `Tensor`. Table is a data structure widely used in BigDL, defined in `package com.intel.analytics.bigdl.utils`. It contains key-value pairs. If the key is omitted,  For the detailed methods of Table, please refer to [Table Documentation](). There is a syntax sugar to create a `Table` with`T()` constructor. For instance, you can create a table containing embedded float tensors like following:
 
+```scala
+scala> import com.intel.analytics.bigdl.utils.T
+import com.intel.analytics.bigdl.utils.T
 
+scala> T(Tensor[Float](2,2), Tensor[Float](2,2))
+res2: com.intel.analytics.bigdl.utils.Table =
+ {
+        2: 0.0  0.0
+           0.0  0.0
+           [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x2]
+        1: 0.0  0.0
+           0.0  0.0
+           [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x2]
+ }
 
-The input of a module typically is `Tensor`, but sometimes it can be `Table` of `Tensor`. Table is a data structure widely used in BigDL. It contains key-value pairs. For the detailed methods of Table, please refer to [Table Documentation]().
+```
 
 
 Tensor as the main data structure in our neural network graph, it has many operations. If your development need to use some more tensor operations you do not know please refer to [Tensor Page]() 
