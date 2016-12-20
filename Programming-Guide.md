@@ -1,5 +1,5 @@
 <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_HTML" type="text/javascript></script>
-    <script type="text/javascript">
+<script type="text/javascript">
       init_mathjax = function() {
         if (window.MathJax) {
           // MathJax loaded
@@ -25,7 +25,8 @@
           MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
         }
       }
-      init_mathjax();</script>
+      init_mathjax();
+</script>
     
 <p>Recall</p>
 \begin{align*}
