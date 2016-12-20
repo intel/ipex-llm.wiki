@@ -113,6 +113,19 @@ scala> val pipeline = LocalImgReader(RGBImage.NO_SCALE) -> HFlip() -> RGBImgToBa
 pipeline: com.intel.analytics.bigdl.dataset.Transformer[com.intel.analytics.bigdl.dataset.image.LabeledImageLocalPath,com.intel.analytics.bigdl.dataset.Batch[Float]] = com.intel.analytics.bigdl.dataset.ChainedTransformer@7e8dcdaa
 ```
 
+Dataset and Transformer pipeline can be linked, as follows:
+```scala
+val labledImage = (ds -> pipeline).data(looped = false)
+```
+
+Where false means the transformer will not iterate infinitely. The type of `labeledImage` is an `Iterator[Batch[Float]]` which means that it is an iterator of `Batch`es which containing a pair of tensor and label in float numeric form.
+
+The label of the first image can be obtained by 
+```scala
+val result = labledImage.next().labels
+```
+
+
 For more details, see [DataSet Page]().
 
 ## Optimizer
