@@ -66,7 +66,8 @@ Tensor as the main data structure in our neural network graph, it has many opera
 
 ## NN
 NN is the abbreviation of neural networks, which is the most important concept in BigDL. It consists of two main parts, one is `Module` and the other one is `Criterion`. Modules can be used to created as the layer of the neural networks, and the criterion as the objective function to evaluate the networks. They are in the `com.intel.analytics.bigdl.nn` package.
-[NN page]()
+
+For more detailed modules and criterion, please look at the [NN page]()
 
 ## DataSet
 [DataSet Page]()
