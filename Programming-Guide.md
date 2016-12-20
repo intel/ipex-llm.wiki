@@ -71,7 +71,7 @@ First, we can create a linear module like following:
 ```scala
 
 ```
-
+If you see some warnings, you may need to set the environment variable introduced in [environment setting section](https://github.com/intel-analytics/BigDL/wiki/Build-Page#setting-environment-variables)
 
 
 For more detailed modules and criterion, please look at the [NN page]()
