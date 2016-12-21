@@ -201,9 +201,13 @@ By the chain rule, the gradient of `L` with respect to x is:
 Each module in `nn` package knows how to compute the gradient of its output with respect its input -- ∂**z** / ∂**x** implicitly.  ∂L / ∂**x** can also be calculated given ∂L / ∂**z**. By the same token, assume the module has some parameters such as ***θ***, ∂**z** / ∂***θ*** can also be calculated implicitly, and ∂L / ∂***θ*** given ∂L / ∂**z**.
 
 The terminology of the gradient of `nn` modules listed below:
-* ∂L / ∂**x** called **gradInput** in nn, which means the gradient of the loss with respect the input **x** of a module
-* ∂L / ∂**z** called **gradOutput** in nn
-*
+* ∂L / ∂**x** is called **gradInput** in nn, which means the gradient of the loss with respect to the input **x** of a module
+* ∂L / ∂**z** is called **gradOutput** in nn, which means the gradient of the loss with respect to the output(or the input of previous layer) of a module
+* ∂L / ∂***θ*** is called either **gradWeight** or **gradBias** in nn, which means the gradient of the loss with respect to either the weight or bias of a module
+
+Given the **gradOuput**(gradInput of the last layer) ∂L / ∂**z** , the **gradInput** ∂L / ∂**x** will is calculated during the `backward` method of the module is called.
+
+
 
 
 
