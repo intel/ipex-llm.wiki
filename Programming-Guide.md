@@ -214,8 +214,8 @@ gradOutput: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 [com.intel.analytics.bigdl.tensor.DenseTensor$mcF$sp of size 1]
 
 // Let's compute the gradInput of mlp
-// The 'forward' method must be called before calling backward, moreover the provided input for backward must
-// be same as the input of forward
+// The 'forward' method must be called before calling backward, moreover the 
+// provided input for backward must be same as the input of forward
 scala> mlp.backward(input, gradOutput) 
 res10: com.intel.analytics.bigdl.nn.abstractnn.Activity =
 -0.16509464
@@ -224,9 +224,7 @@ res10: com.intel.analytics.bigdl.nn.abstractnn.Activity =
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 3]
 ```
 
-
-
-
+Besides gardInput ∂L/∂**x**, the `backward` also computes the grad **gradWeight** and/or **gradBias** ∂L/∂***θ***. Simultaneously the gradients with respect the weight and bias are accumulated on **gradWeight** and **gradBias** respectively.
 
 ## DataSet
 DataSet is useful when you want to load real data from a folder or do some transformation to the data, which located in `package com.intel.analytics.bigdl.dataset`. Next, we will see an example that shows how to load images and do some transformations. Assume you have an *img* folder, which contains two sub-folders, one is named cat, and the other one is named the dog. The two folders contain images which belong to the corresponding categories. If you want to load the images to tensors with corresponding labels, you can do something as follows:
