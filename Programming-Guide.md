@@ -387,7 +387,7 @@ val state = T("learningRate" -> param.learningRate)
           dataset = (validationSet
             -> GreyImgNormalizer(validationSet)
             -> GreyImgToBatch(param.batchSize)),
-          Array(new Top1Accuracy[Float]))
+          vMethods = Array(new Top1Accuracy))
         .setState(state)
         .setEndWhen(Trigger.maxEpoch(param.maxEpoch))
         .optimize()
