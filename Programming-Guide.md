@@ -318,6 +318,10 @@ For more details, see [DataSet Page]().
 
 
 ## Setting Global Numeric Type
+
+
 ## A Model Example 
-In a module file, we expected the user want to import
+In a module file, we expect the user import `com.intel.analytics.bigdl._` at the top of the file to make some implicit magic works.
+
+
 
