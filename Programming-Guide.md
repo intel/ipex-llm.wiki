@@ -12,7 +12,7 @@ Before starting the programming guide, you may have finished the [Getting Starte
     - [Container Modules](#container-modules)
     - [Backward Pass](#backward-pass)
     - [Table Modules](#table-modules)
-    - [Criteria](#criteria)
+    - [Criterion](#criterion)
   - [DataSet](#dataset)
   - [Optimizer](#optimizer)
 
@@ -110,6 +110,8 @@ mlp: com.intel.analytics.bigdl.nn.Linear[Float] = nn.Linear(3 -> 4)
 If you see some warnings, you may need to set the environment variable introduced in [environment setting section](https://github.com/intel-analytics/BigDL/wiki/Build-Page#setting-environment-variables)
 
 ### Forward Pass
+Users can calculate the output of a module by a forward pass of the input with calling `forward` method, as follows:
+
 ```scala
 scala> import com.intel.analytics.bigdl.tensor.Tensor
 import com.intel.analytics.bigdl.tensor.Tensor
@@ -144,7 +146,7 @@ res6: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 Most modules allow batching of inputs along the first dimension. If your module expects inputs **x ∈ ℝ^{size}**, you can give it an input **x ∈ ℝ^{N * size}**, and it will apply itself to each x along the first dimension of **x**
 
 ```scala
-scala> input.view(1,3).expand(Array(3, 3)) \\ let's batch calls to f
+scala> input.view(1,3).expand(Array(3, 3)) // let's batch calls to f
 res7: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 0.81259125      0.47825485      0.7637864
 0.81259125      0.47825485      0.7637864
@@ -158,7 +160,7 @@ res8: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 0.19579667
 -0.43637234
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 4]
-scala> \\ whenever you can, you should batch; it'll be much faster
+// whenever you can, you should batch; it'll be much faster
 ```
 
 ### Container Modules
@@ -225,6 +227,9 @@ res10: com.intel.analytics.bigdl.nn.abstractnn.Activity =
 ```
 
 Besides gardInput ∂L/∂**x**, the `backward` also computes the grad **gradWeight** and/or **gradBias** ∂L/∂***θ***. Simultaneously the gradients with respect the weight and bias are accumulated on **gradWeight** and **gradBias** respectively.
+
+### Criterion
+Objective functions / cost functions corresponds to the `Criterion` in BigDL. It also has `output` and `gradInput` as core member, and forward and backward methods. The difference is that the forward method has two parameters, the first one is **input** and the other one is **target*, which corresponds to prediction/score and labels/true score respectively. 
 
 ## DataSet
 DataSet is useful when you want to load real data from a folder or do some transformation to the data, which located in `package com.intel.analytics.bigdl.dataset`. Next, we will see an example that shows how to load images and do some transformations. Assume you have an *img* folder, which contains two sub-folders, one is named cat, and the other one is named the dog. The two folders contain images which belong to the corresponding categories. If you want to load the images to tensors with corresponding labels, you can do something as follows:
