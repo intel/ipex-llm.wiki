@@ -1,13 +1,15 @@
 Programming Guide
 ===
 ## Overview
-Before starting the programming guide, you may have finished the [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started). This section will introduce some usage of the main packages of BigDL. To construct pipeline to train a neural network, we need several components. At beginning the data need to be loaded and go through some pre-processing steps locally or in distributed mode by Spark. The classes in [dataset](#dataset) package would take these functions. And the data flows in the neural network are saved as a format of tensors or tables of [tensors](#tensor). Neural Networks can be created by a sequence or graph of modules in the [nn](#nn) package including many useful modules(layers) and criterion(cost functions). In terms of optimization, [optimizers](#optimizer) in optim package can be used to train the neural networks with different optimizDataSetation algorithms. In this page, we introduce the usage of these main components, and at last a simple example will be given.
+Before starting the programming guide, you may have finished the [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started). This section will introduce some usage of the main packages of BigDL. To construct pipelines to train neural networks, we need several components. In the beginning the data need to be loaded and go through some pre-processing steps locally or in distributed mode by Spark. The classes in [dataset](#dataset) package would take the functionalities. And the data flows in the neural network is in a format of tensors or tables of [tensors](#tensor). Neural Networks can be created by a sequence or graph of modules in the [nn](#nn) package including many useful modules(layers) and criterion(cost functions). In terms of optimization, [optimizers](#optimizer) in optim package can be used to train the neural networks with different optimisation algorithms. In this page, we introduce the usage of these main components, and at the end a simple example will be given.
 
 - Useful Packages Introduction
   - [Tensor](#tensor)
   - [NN](#nn)
     - [Module](#module)
       - [Forward Pass](#forward-pass)
+      - [Batching](#batching)
+      - [Container Modules](#container-modules)
       - [Backward Pass](#backward-pass)
       - [Table Modules](#table-modules)
     - [Criteria](#criteria)
@@ -88,7 +90,7 @@ We will use nn.Linear as our first example of a module.
 ```
 f = Linear(inputSize, outputSize)
 ```
-creates a module that computes the function $f: \reals^{size_{in}} \rightarrow \reals^{size_(out)}$ defined by $f(x)= Wx + b$, where $W$ is a $size_{out} * size_{in}$ matrix as function's parameters, which `nn` will automatically initialize to something reasonable.
+creates a module that computes the function f: **ℝ^{size_in} -> ℝ^{size_out)}** defined by `f(x)= Wx + b`, where **W** is a `size_out * size_in` matrix as function's parameters, which `nn` will automatically initialize to something reasonable.
 
 Numeric type declaration can be replaced by import a tensor numeric, see [Setting Global Numeric Type](setting-global-numeric-type).
 
@@ -139,7 +141,7 @@ res6: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 ```
 
 #### Batching
-Most modules allow batching of inputs along the first dimension. If your module expects inputs $x \in \reals^{size}}$, you can give it an input $x \in \reals^{size}}$, and it will apply itself to each x along the first dimension of $X$
+Most modules allow batching of inputs along the first dimension. If your module expects inputs **x ∈ ℝ^{size}**, you can give it an input **x ∈ ℝ^{N * size}**, and it will apply itself to each x along the first dimension of **x**
 
 ```scala
 scala> input.view(1,3).expand(Array(3, 3)) \\ let's batch calls to f
@@ -188,6 +190,13 @@ where `g` is a sum layer of summing the output of `f` together.
 For more detailed modules and criterion, please look at the [NN page]()
 
 #### Backward Pass
+Suppose we have an function `h` that computes the **z** = h(**x**), and then whose output is passed to a loss function L(**z**). For a particular input **z ∈ ℝ^n** of `h`, the output is **z ∈ ℝ^m**. The whole function can be defined as:
+
+      y = L(h(x))
+
+By the chain rule, the gradient of `L` with respect to x is:
+
+      ∂L / ∂x = (∂L / ∂z) * (∂z / ∂x)
 
 
 
