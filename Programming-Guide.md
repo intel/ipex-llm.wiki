@@ -362,6 +362,11 @@ val validationSet = (DataSet.array(load(validationData, validationLabel))
 ```
 
 ```scala
+val model = LeNet5(classNum = 10)
+```
+
+```scala
+val state = T("learningRate" -> param.learningRate)
 ```
 
 ```scala
