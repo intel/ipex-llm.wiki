@@ -84,15 +84,35 @@ f = Linear(inputSize, outputSize)
 ```
 creates a module that computes the function $f: \reals^{size_{in}} \rightarrow \reals^{size_(out)}$ defined by $f(x)= Wx + b$, where $W$ is a $size_{out} * size_{in}$ matrix as function's parameters, which `nn` will automatically initialize to something reasonable.
 
+Numeric type declaration can be replaced by import a tensor numeric, see [Setting Global Numeric Type](setting-global-numeric-type).
+
+We can create a linear module as follows:
+
 ```scala
+scala> import com.intel.analytics.bigdl.numeric.NumericFloat // import global float tensor numeric type
+import com.intel.analytics.bigdl.numeric.NumericFloat
+
 scala> import com.intel.analytics.bigdl.nn._-
 import com.intel.analytics.bigdl.nn._
 
-scala> Linear[Double](2,2)
-res3: com.intel.analytics.bigdl.nn.Linear[Double] = nn.Linear(2 -> 2)
+scala> val mlp = Linear(3,4)
+mlp: com.intel.analytics.bigdl.nn.Linear[Float] = nn.Linear(3 -> 4)
 ```
+
 If you see some warnings, you may need to set the environment variable introduced in [environment setting section](https://github.com/intel-analytics/BigDL/wiki/Build-Page#setting-environment-variables)
 
+#### Forward Pass
+```scala
+scala> import com.intel.analytics.bigdl.tensor.Tensor
+import com.intel.analytics.bigdl.tensor.Tensor
+
+scala> val input = Tensor(3).rand()
+input: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+0.94588965
+0.4192227
+0.04059034
+[com.intel.analytics.bigdl.tensor.DenseTensor$mcF$sp of size 3]
+```
 
 For more detailed modules and criterion, please look at the [NN page]()
 
@@ -149,3 +169,6 @@ For more details, see [DataSet Page]().
 
 ## Optimizer
 [Optimizer Page]()
+
+
+## Setting Global Numeric Type
