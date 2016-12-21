@@ -30,7 +30,7 @@ scala> import com.intel.analytics.bigdl.tensor.Tensor
 import com.intel.analytics.bigdl.tensor.Tensor
 ```
 
-You can create a tensor with given dimension sizes. For example, if you want to create a two-dimensional tensor with size 2 and 3 respectively, you can program like following:
+You can create a tensor with given dimension sizes. For example, if you want to create a two-dimensional tensor with size 2 and 3 respectively, you can program as follows:
 
 ```scala
 scala> val tensor = Tensor[Double](2, 3)
@@ -61,7 +61,7 @@ You may find that after the fill method was called, the contents of the tensor h
 
 The input of a module typically is `Tensor`, but sometimes it can be `Table` of `Tensor`. Table is a data structure widely used in BigDL, defined in `package com.intel.analytics.bigdl.utils`. It contains key-value pairs. If the key is omitted, the default key will be the index of the elements. For the detailed methods of Table, please refer to [Table Documentation](). There is a syntax sugar to create a `Table` with `T()` constructor. 
 
-For instance, you can create a table containing embedded float tensors like following:
+For instance, you can create a table containing embedded float tensors as follows:
 
 ```scala
 scala> import com.intel.analytics.bigdl.utils.T
@@ -196,12 +196,12 @@ Suppose we have an function `h` that computes the **z** = h(**x**), and then who
 
 By the chain rule, the gradient of `L` with respect to x is:
 
-      ∂L / ∂x = (∂L / ∂z) * (∂z / ∂x)
+      ∂L / ∂x = (∂L / ∂z)^T * (∂z / ∂x)
 
-
+Each module in `nn` package knows how to compute the gradient of its output with respect its input -- ∂**z** / ∂**x** implicitly.  ∂L / ∂**x** can also be calculated given ∂L / ∂**z**. By the same token, assume the module has some parameters such as *θ*, ∂**z** / ∂*θ* can also be calculated implicitly, and ∂L / ∂*θ* given ∂L / ∂**z**.
 
 ## DataSet
-DataSet is useful when you want to load real data from a folder or do some transformation to the data, which located in `package com.intel.analytics.bigdl.dataset`. Next, we will see an example that shows how to load images and do some transformations. Assume you have an *img* folder, which contains two sub-folders, one is named cat, and the other one is named the dog. The two folders contain images which belong to the corresponding categories. If you want to load the images to tensors with corresponding labels, you can do something like following:
+DataSet is useful when you want to load real data from a folder or do some transformation to the data, which located in `package com.intel.analytics.bigdl.dataset`. Next, we will see an example that shows how to load images and do some transformations. Assume you have an *img* folder, which contains two sub-folders, one is named cat, and the other one is named the dog. The two folders contain images which belong to the corresponding categories. If you want to load the images to tensors with corresponding labels, you can do something as follows:
 
 First import the useful packages:
 ```scala
