@@ -140,9 +140,9 @@ res6: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 
 #### Batching
 Most modules allow batching of inputs along the first dimension. If your module expects inputs $x \in \reals^{size}}$, you can give it an input $x \in \reals^{size}}$, and it will apply itself to each x along the first dimension of $X$
+
 ```scala
-\\ let's batch calls to f
-scala> input.view(1,3).expand(Array(3, 3))
+scala> input.view(1,3).expand(Array(3, 3)) \\ let's batch calls to f
 res7: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 0.81259125      0.47825485      0.7637864
 0.81259125      0.47825485      0.7637864
@@ -156,7 +156,7 @@ res8: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 0.19579667
 -0.43637234
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 4]
-\\ whenever you can, you should batch; it'll be much faster
+scala> \\ whenever you can, you should batch; it'll be much faster
 ```
 
 #### Container Modules
@@ -183,9 +183,13 @@ res9: com.intel.analytics.bigdl.nn.abstractnn.Activity =
 -1.6273172
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 1]
 ```
-where `g` is a sum layer to sum the output of `f` together. 
+where `g` is a sum layer of summing the output of `f` together. 
 
 For more detailed modules and criterion, please look at the [NN page]()
+
+#### Backward Pass
+
+
 
 ## DataSet
 DataSet is useful when you want to load real data from a folder or do some transformation to the data, which located in `package com.intel.analytics.bigdl.dataset`. Next, we will see an example that shows how to load images and do some transformations. Assume you have an *img* folder, which contains two sub-folders, one is named cat, and the other one is named the dog. The two folders contain images which belong to the corresponding categories. If you want to load the images to tensors with corresponding labels, you can do something like following:
