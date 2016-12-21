@@ -109,7 +109,7 @@ mlp: com.intel.analytics.bigdl.nn.Linear[Float] = nn.Linear(3 -> 4)
 
 If you see some warnings, you may need to set the environment variable introduced in [environment setting section](https://github.com/intel-analytics/BigDL/wiki/Build-Page#setting-environment-variables)
 
-#### Forward Pass
+### Forward Pass
 ```scala
 scala> import com.intel.analytics.bigdl.tensor.Tensor
 import com.intel.analytics.bigdl.tensor.Tensor
@@ -140,7 +140,7 @@ res6: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 4]
 ```
 
-#### Batching
+### Batching
 Most modules allow batching of inputs along the first dimension. If your module expects inputs **x ∈ ℝ^{size}**, you can give it an input **x ∈ ℝ^{N * size}**, and it will apply itself to each x along the first dimension of **x**
 
 ```scala
@@ -161,7 +161,7 @@ res8: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 scala> \\ whenever you can, you should batch; it'll be much faster
 ```
 
-#### Container Modules
+### Container Modules
 Individual modules can be combined using **Container** modules to compute more complicated functions. For instance, the modules `g` and `f` can be composed to get `g(f())` using
 
 ```scala
@@ -189,7 +189,7 @@ where `g` is a sum layer of summing the output of `f` together.
 
 For more detailed modules and criterion, please look at the [NN page]()
 
-#### Backward Pass
+### Backward Pass
 Suppose we have an function `h` that computes the **z** = h(**x**), and then whose output is passed to a loss function L(**z**). For a particular input **z ∈ ℝ^n** of `h`, the output is **z ∈ ℝ^m**. The whole function can be defined as:
 
       y = L(h(x))
