@@ -287,3 +287,6 @@ For more details, see [DataSet Page]().
 
 
 ## Setting Global Numeric Type
+## A Model Example 
+In a module file, we expected the user want to 
+
