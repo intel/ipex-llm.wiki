@@ -231,6 +231,37 @@ Besides gardInput ∂L/∂**x**, the `backward` also computes the grad **gradWei
 ### Criterion
 Objective functions / cost functions corresponds to the `Criterion` in BigDL. It also has `output` and `gradInput` as core member, and forward and backward methods. The difference is that the forward method has two parameters, the first one is **input** and the other one is **target*, which corresponds to prediction/score and labels/true score respectively. 
 
+```scala
+scala> val mse = MSECriterion() // mean square error lost, usually used for regression loss
+mse: com.intel.analytics.bigdl.nn.MSECriterion[Float] = com.intel.analytics.bigdl.nn.MSECriterion@0
+
+scala> val target = Tensor(3).rand() // create a target tensor randomly
+target: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+0.33631626
+0.2535103
+0.94784033
+[com.intel.analytics.bigdl.tensor.DenseTensor$mcF$sp of size 3]
+
+scala> val prediction = Tensor(3).rand() // create a predicted tensor randomly
+prediction: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+0.91918194
+0.6019384
+0.38315287
+[com.intel.analytics.bigdl.tensor.DenseTensor$mcF$sp of size 3]
+
+scala> mse.forward(prediction, target) // use mse to get the loss, returns 1/n sum_i (yhat_i - t_i)^2
+res11: Float = 0.2600022
+
+```
+If you do not want to get the average over the size which means remove the 1/n factor, the sizeAverage parameter of the criterion can be set to false.
+```scala
+scala> mse.sizeAverage = false
+mse.sizeAverage: Boolean = false
+
+scala> mse.forward(prediction, target)
+res13: Float = 0.7800066
+```
+
 ## DataSet
 DataSet is useful when you want to load real data from a folder or do some transformation to the data, which located in `package com.intel.analytics.bigdl.dataset`. Next, we will see an example that shows how to load images and do some transformations. Assume you have an *img* folder, which contains two sub-folders, one is named cat, and the other one is named the dog. The two folders contain images which belong to the corresponding categories. If you want to load the images to tensors with corresponding labels, you can do something as follows:
 
@@ -254,7 +285,7 @@ ds: com.intel.analytics.bigdl.dataset.LocalDataSet[com.intel.analytics.bigdl.dat
 
 As the output of console, the images in the *cat* folder were given label `1`, and the images in the *dog* folder were given the label `2`. The images in the sub-folders will be given the labels according to the alphabetical order of names of the folders. For instance, the 'cat' > 'dog' in alphabetical order, so the image in *cat* folder were given `1`.
 
-Then you may want to transform the `LabeledImageLocalPath` to a Tensor with labels which is defined as a `Bath` class. During that process, some other processing methods maybe needed. We use `Transformers` to do these processes, which can be linked with `->` operators. Assume we need a pipeline which load the images in the path and horizontally flip the input images, finally to a `Bacth`(A pair of a Tensor with a Label). This proposal can be achieved as follows:
+Then you may want to transform the `LabeledImageLocalPath` to a Tensor with labels which is defined as a `Bath` class. During that process, some other processing methods maybe needed. We use `Transformers` to do these processes, which can be linked with `->` operators. Assume we need a pipeline which load the images in the path and horizontally flip the input images, finally to a `Batch`(A pair of a Tensor with a Label). This proposal can be achieved as follows:
 
 ```scala
 scala> import com.intel.analytics.bigdl.dataset.image._
