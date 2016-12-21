@@ -318,7 +318,10 @@ For more details, see [DataSet Page]().
 
 
 ## Setting Global Numeric Type
+We have shown that we can declare a numeric type with explicit type declaration.
+For example, We can create a tensor with `Double` numeric type, which means the elements in the tensor are double numbers, by `val tensor = Tensor[Double]()`. We can also declare a module which pass double tensors by `val m = Linear[Double]()`. 
 
+Instead, we can declare a global numeric type for a file by adding code 'import com.intel.analytics.bigdl.numeric.NumericDouble' or 'import com.intel.analytics.bigdl.numeric.NumericFloat' for defining the global double or float numeric type. Then the imported numeric type will be assigned to all the objects implicitly, which means we can create a tensor by 'val tensor = Tensor()' and a module by 'val m = Linear()'.
 
 ## A Model Example 
 In a module file, we expect the user import `com.intel.analytics.bigdl._` at the top of the file to make some implicit magic works.
