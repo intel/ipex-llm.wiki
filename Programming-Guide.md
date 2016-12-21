@@ -8,6 +8,9 @@ Before starting the programming guide, you may have finished the [Getting Starte
   - [NN](#nn)
     - [Module](#module)
       - [Forward Pass](#forward-pass)
+      - [Backward Pass](#backward-pass)
+      - [Table Modules](#table-modules)
+    - [Criteria](#criteria)
   - [DataSet](#dataset)
   - [Optimizer](#optimizer)
 
@@ -98,7 +101,7 @@ import com.intel.analytics.bigdl.numeric.NumericFloat
 scala> import com.intel.analytics.bigdl.nn._-
 import com.intel.analytics.bigdl.nn._
 
-scala> val mlp = Linear(3,4)
+scala> val mlp = Linear(3,4) // create the module
 mlp: com.intel.analytics.bigdl.nn.Linear[Float] = nn.Linear(3 -> 4)
 ```
 
@@ -109,13 +112,33 @@ If you see some warnings, you may need to set the environment variable introduce
 scala> import com.intel.analytics.bigdl.tensor.Tensor
 import com.intel.analytics.bigdl.tensor.Tensor
 
-scala> val input = Tensor(3).rand()
+scala> val input = Tensor(3).rand() // will input this into the module
 input: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 0.94588965
 0.4192227
 0.04059034
 [com.intel.analytics.bigdl.tensor.DenseTensor$mcF$sp of size 3]
+
+// let's see what f's parameters were initialized to. ('nn' always inits to something reasonable)
+scala> mlp.weight
+res4: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+0.20172831      -0.23427229     -0.07753827
+-0.097959355    -0.31359035     -0.41819313
+-0.16286303     -0.270018       0.08334073
+-0.48007327     0.14067896      -0.1667527
+[com.intel.analytics.bigdl.tensor.DenseTensor of size 4x3]
+
+// to apply f to an input, print the output
+scala> mlp.forward(input) 
+res0: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+-0.01066602
+-0.17208895
+-0.70742124
+-0.4099087
+[com.intel.analytics.bigdl.tensor.DenseTensor of size 4]
 ```
+
+#### Batching
 
 For more detailed modules and criterion, please look at the [NN page]()
 
