@@ -15,7 +15,7 @@ Before starting the programming guide, you may have finished the [Getting Starte
   - [Optimizer](#optimizer)
 
 - Creating Models
-  - [Setting Global Numeric Type]()
+  - [Setting Global Numeric Type](#setting-global-numeric-type)
   - [A Model Example](#a-model-example)
 
 
