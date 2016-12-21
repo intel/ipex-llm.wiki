@@ -92,7 +92,7 @@ f = Linear(inputSize, outputSize)
 ```
 creates a module that computes the function f: **ℝ^{size_in} -> ℝ^{size_out)}** defined by `f(x)= Wx + b`, where **W** is a `size_out * size_in` matrix as function's parameters, which `nn` will automatically initialize to something reasonable.
 
-Numeric type declaration can be replaced by import a tensor numeric, see [Setting Global Numeric Type](setting-global-numeric-type).
+Numeric type declaration can be replaced by importing a tensor numeric, see [Setting Global Numeric Type](setting-global-numeric-type).
 
 We can create a linear module as follows:
 
