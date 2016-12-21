@@ -101,7 +101,7 @@ import com.intel.analytics.bigdl.numeric.NumericFloat
 scala> import com.intel.analytics.bigdl.nn._-
 import com.intel.analytics.bigdl.nn._
 
-scala> val mlp = Linear(3,4) // create the module
+scala> val f = Linear(3,4) // create the module
 mlp: com.intel.analytics.bigdl.nn.Linear[Float] = nn.Linear(3 -> 4)
 ```
 
@@ -114,31 +114,55 @@ import com.intel.analytics.bigdl.tensor.Tensor
 
 scala> val input = Tensor(3).rand() // will input this into the module
 input: com.intel.analytics.bigdl.tensor.Tensor[Float] =
-0.94588965
-0.4192227
-0.04059034
+0.81259125
+0.47825485
+0.7637864
 [com.intel.analytics.bigdl.tensor.DenseTensor$mcF$sp of size 3]
 
 // let's see what f's parameters were initialized to. ('nn' always inits to something reasonable)
-scala> mlp.weight
-res4: com.intel.analytics.bigdl.tensor.Tensor[Float] =
-0.20172831      -0.23427229     -0.07753827
--0.097959355    -0.31359035     -0.41819313
--0.16286303     -0.270018       0.08334073
--0.48007327     0.14067896      -0.1667527
+scala> f.weight
+res5: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+-0.008662592    0.543819        -0.028795477
+-0.30469555     -0.3909278      -0.10871882
+0.114964925     0.1411745       0.35646403
+-0.16590376     -0.19962183     -0.18782845
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 4x3]
 
 // to apply f to an input, print the output
-scala> mlp.forward(input) 
-res0: com.intel.analytics.bigdl.tensor.Tensor[Float] =
--0.01066602
--0.17208895
--0.70742124
--0.4099087
+scala> f.forward(input) 
+res6: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+-0.33441877
+-1.0523229
+0.19579667
+-0.43637234
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 4]
 ```
 
 #### Batching
+Most modules allow batching of inputs along the first dimension. If your module expects inputs $x \in \reals^{size}}$, you can give it an input $x \in \reals^{size}}$, and it will apply itself to each x along the first dimension of $X$
+```scala
+\\ let's batch calls to f
+scala> input.view(1,3).expand(Array(3, 3))
+res7: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+0.81259125      0.47825485      0.7637864
+0.81259125      0.47825485      0.7637864
+0.81259125      0.47825485      0.7637864
+[com.intel.analytics.bigdl.tensor.DenseTensor of size 3x3]
+
+scala> f.forward(input)
+res8: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+-0.33441877
+-1.0523229
+0.19579667
+-0.43637234
+[com.intel.analytics.bigdl.tensor.DenseTensor of size 4]
+\\ whenever you can, you should batch; it'll be much faster
+```
+
+#### Container Modules
+Individual modules can be combined using 'Container' modules to compute more complicated functions. For instance, the modules g and f can be composed to get g(f()) using
+
+nn.Sequential()
 
 For more detailed modules and criterion, please look at the [NN page]()
 
