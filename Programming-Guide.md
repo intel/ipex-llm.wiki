@@ -78,9 +78,14 @@ Tensor as the main data structure in our neural network graph, it has many opera
 ## NN
 NN is the abbreviation of neural networks, which is the most important concept in BigDL. It consists of two main parts, one is `Module` and the other one is `Criterion`. Modules can be used to created as the layer of the neural networks, and the criterion as the objective function to evaluate the networks. They are in the `com.intel.analytics.bigdl.nn` package. A simple example is given here.
 
-First, we can create a linear module like following:
+We will use nn.Linear as our first example of a module.
+```
+f = Linear(inputSize, outputSize)
+```
+creates a module that computes the function $f: \reals^{size_{in}} \rightarrow \reals^{size_(out)}$ defined by $f(x)= Wx + b$, where $W$ is a $size_{out} * size_{in}$ matrix as function's parameters, which `nn` will automatically initialize to something reasonable.
+
 ```scala
-scala> import com.intel.analytics.bigdl.nn._
+scala> import com.intel.analytics.bigdl.nn._-
 import com.intel.analytics.bigdl.nn._
 
 scala> Linear[Double](2,2)
