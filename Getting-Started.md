@@ -1,5 +1,10 @@
 Getting Started
 ===
+
+* [Interactive programming with the BigDL Shell](interactive-programming-with-the-bigdl-shell)
+* [Local](local)
+* [Spark](spark)
+
 ## Interactive programming with the BigDL Shell
 In order to make the user quick start by hand, the interactive session is supported. 
 Users can do experiments with interactive programming by enter the following command on the terminal.
