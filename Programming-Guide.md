@@ -326,5 +326,26 @@ Instead, we can declare a global numeric type for a file by adding code 'import 
 ## A Model Example 
 In a module file, we expect the user import `com.intel.analytics.bigdl._` at the top of the file to make some implicit magic works.
 
+```scala
+import com.intel.analytics.bigdl._
+import com.intel.analytics.bigdl.nn._
 
+object LeNet5 {
+  def apply(classNum: Int): Module[Float] = {
+    val model = Sequential[Float]()
+    model.add(Reshape(Array(1, 28, 28)))
+      .add(SpatialConvolution(1, 6, 5, 5))
+      .add(Tanh())
+      .add(SpatialMaxPooling(2, 2, 2, 2))
+      .add(Tanh())
+      .add(SpatialConvolution(6, 12, 5, 5))
+      .add(SpatialMaxPooling(2, 2, 2, 2))
+      .add(Reshape(Array(12 * 4 * 4)))
+      .add(Linear(12 * 4 * 4, 100))
+      .add(Tanh())
+      .add(Linear(100, classNum))
+      .add(LogSoftMax())
+  }
+}
+```
 
