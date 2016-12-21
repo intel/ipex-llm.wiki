@@ -6,7 +6,7 @@ Before starting the programming guide, you may have finished the [Getting Starte
 - Useful Packages Introduction
   - [Tensor](#tensor)
   - [NN](#nn)
-    - [Module](module)
+    - [Module](#module)
   - [DataSet](#dataset)
   - [Optimizer](#optimizer)
 
