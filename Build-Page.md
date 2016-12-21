@@ -5,7 +5,7 @@ BigDL is available from Maven Central. You can use it in your applications by ad
 ```pom
 <dependency>
     <groupId>com.intel.analytics.bigdl</groupId>
-    <artifactId>bigdl-parent_0.1</artifactId>
+    <artifactId>bigdl-0.1</artifactId>
     <version>0.1.0</version>
 </dependency>
 ```
