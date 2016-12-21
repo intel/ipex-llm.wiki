@@ -98,7 +98,7 @@ We can create a linear module as follows:
 scala> import com.intel.analytics.bigdl.numeric.NumericFloat // import global float tensor numeric type
 import com.intel.analytics.bigdl.numeric.NumericFloat
 
-scala> import com.intel.analytics.bigdl.nn._-
+scala> import com.intel.analytics.bigdl.nn._
 import com.intel.analytics.bigdl.nn._
 
 scala> val f = Linear(3,4) // create the module
@@ -160,9 +160,30 @@ res8: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 ```
 
 #### Container Modules
-Individual modules can be combined using 'Container' modules to compute more complicated functions. For instance, the modules g and f can be composed to get g(f()) using
+Individual modules can be combined using **Container** modules to compute more complicated functions. For instance, the modules `g` and `f` can be composed to get `g(f())` using
 
+```scala
 nn.Sequential()
+```
+
+```scala
+scala> val g = Sum()
+g: com.intel.analytics.bigdl.nn.Sum[Float] = nn.Sum
+
+scala> val mlp = Sequential().add(f).add(g)
+mlp: com.intel.analytics.bigdl.nn.Sequential[Float] =
+nn.Sequential {
+  [input -> (1) -> (2) -> output]
+  (1): nn.Linear(3 -> 4)
+  (2): nn.Sum
+}
+
+scala> mlp.forward(input)
+res9: com.intel.analytics.bigdl.nn.abstractnn.Activity =
+-1.6273172
+[com.intel.analytics.bigdl.tensor.DenseTensor of size 1]
+```
+where `g` is a sum layer to sum the output of `f` together. 
 
 For more detailed modules and criterion, please look at the [NN page]()
 
