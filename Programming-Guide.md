@@ -198,7 +198,14 @@ By the chain rule, the gradient of `L` with respect to x is:
 
       ∂L / ∂x = (∂L / ∂z)^T * (∂z / ∂x)
 
-Each module in `nn` package knows how to compute the gradient of its output with respect its input -- ∂**z** / ∂**x** implicitly.  ∂L / ∂**x** can also be calculated given ∂L / ∂**z**. By the same token, assume the module has some parameters such as *θ*, ∂**z** / ∂*θ* can also be calculated implicitly, and ∂L / ∂*θ* given ∂L / ∂**z**.
+Each module in `nn` package knows how to compute the gradient of its output with respect its input -- ∂**z** / ∂**x** implicitly.  ∂L / ∂**x** can also be calculated given ∂L / ∂**z**. By the same token, assume the module has some parameters such as ***θ***, ∂**z** / ∂***θ*** can also be calculated implicitly, and ∂L / ∂***θ*** given ∂L / ∂**z**.
+
+The terminology of the gradient of `nn` modules listed below:
+* ∂L / ∂**x** called **gradInput** in nn, which means the gradient of the loss with respect the input **x** of a module
+* ∂L / ∂**z** called **gradOutput** in nn
+*
+
+
 
 ## DataSet
 DataSet is useful when you want to load real data from a folder or do some transformation to the data, which located in `package com.intel.analytics.bigdl.dataset`. Next, we will see an example that shows how to load images and do some transformations. Assume you have an *img* folder, which contains two sub-folders, one is named cat, and the other one is named the dog. The two folders contain images which belong to the corresponding categories. If you want to load the images to tensors with corresponding labels, you can do something as follows:
