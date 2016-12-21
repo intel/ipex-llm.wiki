@@ -59,7 +59,7 @@ res2: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 
 You may find that after the fill method was called, the contents of the tensor has been changed rather than returning a new tensor. There are also many other constructors to create tensors, for more details, please refer to [Tensor Page]().
 
-The input of a module typically is `Tensor`, but sometimes it can be `Table` of `Tensor`. Table is a data structure widely used in BigDL, defined in `package com.intel.analytics.bigdl.utils`. It contains key-value pairs. If the key is omitted, the default key will be the index of the elements. For the detailed methods of Table, please refer to [Table Documentation](). There is a syntax sugar to create a `Table` with `T()` constructor. 
+The input type of a module typically is `Tensor`, but sometimes it can be `Table` of `Tensor`. Table is a data structure widely used in BigDL, defined in `package com.intel.analytics.bigdl.utils`. It contains key-value pairs. If the key is omitted, the default key will be the index of the elements. For the detailed methods of Table, please refer to [Table Documentation](). There is a syntax sugar to create a `Table` with `T()` constructor. 
 
 For instance, you can create a table containing embedded float tensors as follows:
 
@@ -288,5 +288,5 @@ For more details, see [DataSet Page]().
 
 ## Setting Global Numeric Type
 ## A Model Example 
-In a module file, we expected the user want to 
+In a module file, we expected the user want to import
 
