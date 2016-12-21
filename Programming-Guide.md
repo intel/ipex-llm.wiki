@@ -320,12 +320,12 @@ For more details, see [DataSet Page]().
 We have shown that we can declare a numeric type with explicit type declaration.
 For example, We can create a tensor with `Double` numeric type, which means the elements in the tensor are double numbers, by `val tensor = Tensor[Double]()`. We can also declare a module which pass double tensors by `val m = Linear[Double]()`. 
 
-Instead, we can declare a global numeric type for a file by adding code `import com.intel.analytics.bigdl.numeric.NumericDouble` or `import com.intel.analytics.bigdl.numeric.NumericFloat` for defining the global double or float numeric type. Then the imported numeric type will be assigned to all the objects implicitly, which means we can create a tensor by `val tensor = Tensor()` and a module by `val m = Linear()`.
+Instead, we can declare a global numeric type for a file by adding code `import com.intel.analytics.bigdl.numeric.NumericDouble` or `import com.intel.analytics.bigdl.numeric.NumericFloat` to define the global double or float numeric type. Then the imported numeric type will be assigned to all the objects implicitly, which means we can create a tensor by `val tensor = Tensor()` and a module by `val m = Linear()`.
 
 ## A Model Example 
 In a module file, we expect the user import `com.intel.analytics.bigdl._` at the top of the file to make some implicit magic works.
 
-In this section, 
+In this section, LeNet will be as an example to show how to create and train a module. LetNet can programed with BigDL as follows:
 
 ```scala
 import com.intel.analytics.bigdl._
@@ -350,3 +350,35 @@ object LeNet5 {
 }
 ```
 
+```scala
+val trainData = Paths.get(param.folder, "/train-images.idx3-ubyte")
+val trainLabel = Paths.get(param.folder, "/train-labels.idx1-ubyte")
+val validationData = Paths.get(param.folder, "/t10k-images.idx3-ubyte")
+val validationLabel = Paths.get(param.folder, "/t10k-labels.idx1-ubyte")
+val trainSet = (DataSet.array(load(trainData, trainLabel))
+          -> SampleToGreyImg(28, 28))
+val validationSet = (DataSet.array(load(validationData, validationLabel))
+          -> SampleToGreyImg(28, 28))
+```
+
+```scala
+   Engine.setCoreNumber(param.coreNumber)
+   val optimizer = new LocalOptimizer[Float](
+        model = model,
+        dataset = trainSet -> GreyImgNormalizer(trainSet) -> GreyImgToBatch(param.batchSize),
+        criterion = new ClassNLLCriterion[Float]())
+```
+
+
+```scala
+     optimizer
+        .setValidation(
+          trigger = Trigger.everyEpoch,
+          dataset = (validationSet
+            -> GreyImgNormalizer(validationSet)
+            -> GreyImgToBatch(param.batchSize)),
+          Array(new Top1Accuracy[Float]))
+        .setState(state)
+        .setEndWhen(Trigger.maxEpoch(param.maxEpoch))
+        .optimize()
+```
