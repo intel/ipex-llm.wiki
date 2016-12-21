@@ -7,6 +7,7 @@ Before starting the programming guide, you may have finished the [Getting Starte
   - [Tensor](#tensor)
   - [NN](#nn)
     - [Module](#module)
+      - [Forward Pass](#forward-pass)
   - [DataSet](#dataset)
   - [Optimizer](#optimizer)
 
