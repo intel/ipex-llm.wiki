@@ -207,7 +207,20 @@ The terminology of the gradient of `nn` modules listed below:
 
 Given the **gradOuput**(gradInput of the last layer) ∂L / ∂**z** , the **gradInput** ∂L / ∂**x** will is calculated during the `backward` method of the module is called.
 
+```scala
+scala> val gradOutput = Tensor(1).rand()
+gradOutput: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+0.45318696
+[com.intel.analytics.bigdl.tensor.DenseTensor$mcF$sp of size 1]
 
+scala> mlp.backward(input, gradOutput)
+res10: com.intel.analytics.bigdl.nn.abstractnn.Activity =
+-0.16509464
+0.04280074
+0.014103759
+[com.intel.analytics.bigdl.tensor.DenseTensor of size 3]
+
+```
 
 
 
