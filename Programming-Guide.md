@@ -362,11 +362,16 @@ val validationSet = (DataSet.array(load(validationData, validationLabel))
 ```
 
 ```scala
-   Engine.setCoreNumber(param.coreNumber)
-   val optimizer = new LocalOptimizer[Float](
+```
+
+```scala
+      Engine.setCoreNumber(param.coreNumber)
+      val optimizer = new LocalOptimizer(
         model = model,
-        dataset = trainSet -> GreyImgNormalizer(trainSet) -> GreyImgToBatch(param.batchSize),
-        criterion = new ClassNLLCriterion[Float]())
+        dataset = (trainSet
+          -> GreyImgNormalizer(trainSet)
+          -> GreyImgToBatch(param.batchSize)),
+        criterion = ClassNLLCriterion[Float]())
 ```
 
 
