@@ -350,41 +350,51 @@ object LeNet5 {
 }
 ```
 
+In order to train a model, the data set should be loaded first. As presented before, we `DataSet` to load the data and transformers to transform the data into the format we want. 
+
+ 
 ```scala
+// get the path of data
 val trainData = Paths.get(param.folder, "/train-images.idx3-ubyte")
 val trainLabel = Paths.get(param.folder, "/train-labels.idx1-ubyte")
 val validationData = Paths.get(param.folder, "/t10k-images.idx3-ubyte")
 val validationLabel = Paths.get(param.folder, "/t10k-labels.idx1-ubyte")
+
+// load the data and transform them to Image
 val trainSet = (DataSet.array(load(trainData, trainLabel))
           -> SampleToGreyImg(28, 28))
 val validationSet = (DataSet.array(load(validationData, validationLabel))
           -> SampleToGreyImg(28, 28))
 ```
+where the `load` function is designed for the specific *MINIST* data set, which can be found in object `com.intel.analytics.bigdl.models.lenet.Utils`.
+
+Next we need to create the model and set the learning rate
 
 ```scala
-val model = LeNet5(classNum = 10)
+val model = LeNet5(classNum = 10) // create the LeNet5 model and set class number to 10
+val state = T("learningRate" -> param.learningRate) // set the learning rate
 ```
 
-```scala
-val state = T("learningRate" -> param.learningRate)
-```
+An optimizer is used to train the data set automatically locally or in distributed mode on Spark.
 
 ```scala
-      Engine.setCoreNumber(param.coreNumber)
+      Engine.setCoreNumber(param.coreNumber) // set the core number used to train the model
+
+      // create an optimizer to train the model
       val optimizer = new LocalOptimizer(
         model = model,
+        // train set need to be transformed to the specific tensor format we need by transformers
         dataset = (trainSet
-          -> GreyImgNormalizer(trainSet)
-          -> GreyImgToBatch(param.batchSize)),
+          -> GreyImgNormalizer(trainSet) // normalize the grey image
+          -> GreyImgToBatch(param.batchSize)), // image to (tensors, labels)
         criterion = ClassNLLCriterion[Float]())
-```
 
-
-```scala
+     // set the validation set for optimizer 
      optimizer
         .setValidation(
-          trigger = Trigger.everyEpoch,
-          dataset = (validationSet
+          trigger = Trigger.everyEpoch,  // validation triggered once for each epoch
+          // train set need to be transformed to the specific tensor format we need by transformers
+          dataset = (validationSet 
             -> GreyImgNormalizer(validationSet)
             -> GreyImgToBatch(param.batchSize)),
           vMethods = Array(new Top1Accuracy))
