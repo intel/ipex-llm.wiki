@@ -316,20 +316,21 @@ val result = labledData.next().data
 For more details, see [DataSet Page]().
 
 ## Optimizer
-An optimizer is used to train the data set automatically locally or in distributed mode on Spark. In order to train data set conveniently, an important component `optimizer`s are provided, which are in `package com.intel.analytics.bigdl.optim`.
+BigDL allows user to train the data set automatically locally or in distributed mode on Spark. In order to train data set conveniently, an important component `optimizer`s are provided, which are in `package com.intel.analytics.bigdl.optim`. The user need to pass the model, dataset and criterion to the optimizer and then set some training configuration.
 
 ```scala
 scala> import com.intel.analytics.bigdl.optim.LocalOptimizer
 import com.intel.analytics.bigdl.optim.LocalOptimizer
 
-val optimizer = new LocalOptimizer(
-      Sequential()
-        .add(Select(2, 1))
-        .add(Select(2, 1))
-        .add(Linear(10, 10))
-        .add(SoftMax()),
-      ds -> LocalImgReader(RGBImage.NO_SCALE) -> HFlip() -> RGBImgCropper(10,10) -> RGBImgToBatch(1) ,
-      ClassNLLCriterion[Float]())
+scala> val optimizer = new LocalOptimizer(
+     |       model = Sequential()
+     |         .add(Select(2, 1))
+     |         .add(Select(2, 1))
+     |         .add(Linear(10, 10))
+     |         .add(SoftMax()),
+     |       dataset = ds -> LocalImgReader(RGBImage.NO_SCALE) -> HFlip() -> RGBImgCropper(10,10) -> RGBImgToBatch(1) ,
+     |       criterion = ClassNLLCriterion[Float]())
+
 ```
 
 For more details, see [Optimizer Page]()
