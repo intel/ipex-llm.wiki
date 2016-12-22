@@ -290,8 +290,11 @@ Then you may want to transform the `LabeledImageLocalPath` to a Tensor with labe
 scala> import com.intel.analytics.bigdl.dataset.image._
 import com.intel.analytics.bigdl.dataset.image._
 
-scala> val pipeline = LocalImgReader(RGBImage.NO_SCALE) -> HFlip() -> RGBImgToBatch(1)
-pipeline: com.intel.analytics.bigdl.dataset.Transformer[com.intel.analytics.bigdl.dataset.image.LabeledImageLocalPath,com.intel.analytics.bigdl.dataset.Batch[Float]] = com.intel.analytics.bigdl.dataset.ChainedTransformer@7e8dcdaa
+scala> val pipeline = (LocalImgReader(RGBImage.NO_SCALE)
+     |         -> HFlip()
+     |         -> RGBImgCropper(10,10)
+     |         -> RGBImgToBatch(1))
+pipeline: com.intel.analytics.bigdl.dataset.Transformer[com.intel.analytics.bigdl.dataset.image.LabeledImageLocalPath,com.intel.analytics.bigdl.dataset.Batch[Float]] = com.intel.analytics.bigdl.dataset.ChainedTransformer@7a791e8b
 ```
 
 Dataset and Transformer pipeline can be linked, as follows:
@@ -313,9 +316,23 @@ val result = labledData.next().data
 For more details, see [DataSet Page]().
 
 ## Optimizer
+An optimizer is used to train the data set automatically locally or in distributed mode on Spark. In order to train data set conveniently, an important component `optimizer`s are provided, which are in `package com.intel.analytics.bigdl.optim`.
 
-[Optimizer Page]()
+```scala
+scala> import com.intel.analytics.bigdl.optim.LocalOptimizer
+import com.intel.analytics.bigdl.optim.LocalOptimizer
 
+val optimizer = new LocalOptimizer(
+      Sequential()
+        .add(Select(2, 1))
+        .add(Select(2, 1))
+        .add(Linear(10, 10))
+        .add(SoftMax()),
+      ds -> LocalImgReader(RGBImage.NO_SCALE) -> HFlip() -> RGBImgCropper(10,10) -> RGBImgToBatch(1) ,
+      ClassNLLCriterion[Float]())
+```
+
+For more details, see [Optimizer Page]()
 
 ## Setting Global Numeric Type
 We have shown that we can declare a numeric type with explicit type declaration.
