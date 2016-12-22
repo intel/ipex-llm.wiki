@@ -296,19 +296,19 @@ pipeline: com.intel.analytics.bigdl.dataset.Transformer[com.intel.analytics.bigd
 
 Dataset and Transformer pipeline can be linked, as follows:
 ```scala
-val labledImage = (ds -> pipeline).data(looped = false)
+val labledData = (ds -> pipeline).data(looped = false)
 ```
 
 Where false means the transformer will not iterate infinitely. The type of `labeledImage` is an `Iterator[Batch[Float]]` which means that it is an iterator of `Batch`es which containing a pair of tensor and label in float numeric form.
 
 The label of the first image can be obtained by: 
 ```scala
-val result = labledImage.next().labels
+val result = labledData.next().labels
 ```
 
 The data in tensor format of the first image can be obtained by: 
 ```scala
-val result = labledImage.next().data
+val result = labledData.next().data
 ```
 For more details, see [DataSet Page]().
 
