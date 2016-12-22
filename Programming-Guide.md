@@ -389,16 +389,18 @@ An optimizer is used to train the data set automatically locally or in distribut
           -> GreyImgToBatch(param.batchSize)), // image to (tensors, labels)
         criterion = ClassNLLCriterion[Float]())
 
-     // set the validation set for optimizer 
+     // set some configurations for optimizer 
      optimizer
+        // set validation set
         .setValidation(
           trigger = Trigger.everyEpoch,  // validation triggered once for each epoch
-          // train set need to be transformed to the specific tensor format we need by transformers
+          // validation set need to be transformed to the specific tensor format we need by transformers
           dataset = (validationSet 
             -> GreyImgNormalizer(validationSet)
             -> GreyImgToBatch(param.batchSize)),
           vMethods = Array(new Top1Accuracy))
-        .setState(state)
-        .setEndWhen(Trigger.maxEpoch(param.maxEpoch))
+        // set state which means some training parameters and configuration such as learning rate
+        .setState(state) 
+        .setEndWhen(Trigger.maxEpoch(param.maxEpoch)) // the training stops when it is up ot the maxEpoch
         .optimize()
 ```
