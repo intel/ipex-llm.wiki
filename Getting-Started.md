@@ -7,6 +7,7 @@ Getting Started
 
 ## Interactive programming with the Scala Shell
 In order to make the user quick start by hand, the interactive session is supported. 
+Before running the shell, users are expected have set the environment variable by sourcing a script, please refer to [Setting Environment Variables](https://github.com/intel-analytics/BigDL/wiki/Build-Page#setting-environment-variables)
 Users can do experiments with interactive programming by enter the following command on the terminal.
 ```{r, engine='sh'}
 $ scala -cp bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar
