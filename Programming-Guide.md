@@ -324,11 +324,11 @@ import com.intel.analytics.bigdl.optim.LocalOptimizer
 
 scala> val optimizer = new LocalOptimizer(
      |       model = Sequential()
-     |         .add(Select(2, 1))
-     |         .add(Select(2, 1))
+     |         .add(Select(2, 1))  // Select the 1 layer of image, which is the 1 index in second dimension
+     |         .add(Select(2, 1))  // Select the 1 row of the layer, which is the 1 index in second dimension
      |         .add(Linear(10, 10))
      |         .add(SoftMax()),
-     |       dataset = ds -> LocalImgReader(RGBImage.NO_SCALE) -> HFlip() -> RGBImgCropper(10,10) -> RGBImgToBatch(1) ,
+     |       dataset = ds -> pipeline, // the ds and pipeline are defined in the DataSet section
      |       criterion = ClassNLLCriterion[Float]())
 
 ```
