@@ -89,7 +89,7 @@ We will use nn.Linear as our first example of a module.
 ```
 f = Linear(inputSize, outputSize)
 ```
-creates a module that computes the function f: **ℝ^{size_in} -> ℝ^{size_out)}** defined by `f(x)= Wx + b`, where **W** is a `size_out * size_in` matrix as function's parameters, which `nn` will automatically initialize to something reasonable.
+creates a module that computes the function f: **ℝ^{size_in} -> ℝ^{size_out)** defined by `f(x)= Wx + b`, where **W** is a `size_out * size_in` matrix as function's parameters, which `nn` will automatically initialize to something reasonable.
 
 Numeric type declaration can be replaced by importing a tensor numeric, see [Setting Global Numeric Type](setting-global-numeric-type).
 
@@ -313,6 +313,7 @@ val result = labledImage.next().data
 For more details, see [DataSet Page]().
 
 ## Optimizer
+
 [Optimizer Page]()
 
 
@@ -404,3 +405,4 @@ An optimizer is used to train the data set automatically locally or in distribut
         .setEndWhen(Trigger.maxEpoch(param.maxEpoch)) // the training stops when it is up ot the maxEpoch
         .optimize()
 ```
+To see the complete, please refer to `package com.intel.analytics.bigdl.models.lenet`.
