@@ -52,7 +52,7 @@ Once the build process has been done, you can start by [Getting Started](https:/
 ## Before running a BigDL program
 We need to do something before we run a BigDL program
 
-#### Setting Environment Variables.
+### Setting Environment Variables.
 Because of using MKL-blas and multi-threading, you need to set the environment variables by means of running the provided script in `PATH_To_BigDL`/scripts/bigdl.sh with following command:
 ```{r, engine='sh'}
 $ source PATH_To_BigDL/scripts/bigdl.sh
