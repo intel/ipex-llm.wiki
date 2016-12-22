@@ -5,7 +5,7 @@ Getting Started
 * [Local](#local)
 * [Spark](#spark)
 
-## Interactive programming with the BigDL Shell
+## Interactive programming with the Scala Shell
 In order to make the user quick start by hand, the interactive session is supported. 
 Users can do experiments with interactive programming by enter the following command on the terminal.
 ```{r, engine='sh'}
