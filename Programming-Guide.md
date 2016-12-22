@@ -329,15 +329,20 @@ scala> val optimizer = new LocalOptimizer(
      |         .add(Linear(10, 10))
      |         .add(SoftMax()),
      |       dataset = ds -> pipeline, // the ds and pipeline are defined in the DataSet section
-     |       criterion = ClassNLLCriterion[Float]())\
+     |       criterion = ClassNLLCriterion[Float]())
 ```
 
-We can set some configuration for optimizers, such as learning rate, optimization methods, when to end and so on. For more configuration setting, please refer to the [Optimizer Page]()
+We can set some configuration for optimizers, such as learning rate, optimization methods, when to end and so on. For more configuration settings, please refer to the [Optimizer Page]()
 
 ```scala
 scala> (optimizer
      |       .setState(T("learningRate" -> 0.01)) // set learning rate
      |       .setOptimMethod(new Adagrad[Float]())) // set optimization methods, default is SGD(stochastic gradient descendent)
+```
+
+To run the optimizer, just call the optimize() function as follows:
+```scala
+val result = optimizer.optimize()
 ```
 
 For more details, see [Optimizer Page]()
