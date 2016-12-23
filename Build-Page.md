@@ -6,7 +6,7 @@ BigDL is available from Maven Central. You can use it in your applications by ad
 <dependency>
     <groupId>com.intel.analytics.bigdl</groupId>
     <artifactId>bigdl-0.1</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -30,7 +30,7 @@ Note that this kind of build will skip the build of native code, and pulled the 
 
 If you want to build the the native code by yourself, it can be done with the following code as Full Bulid:
 
-1.  Download [Intel MKL](https://software.intel.com/en-us/intel-mkl) and install it in your linux box
+1.  Download [Intel MKL](https://software.intel.com/en-us/intel-mkl) and install **Intel@Parallel Studio XE** in your linux box
 
 2.  Prepare MKL build environment by the following code:
     ```{r, engine='sh'}
