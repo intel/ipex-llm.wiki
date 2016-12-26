@@ -33,7 +33,7 @@ Note that the instructions above will skip the build of native library code, and
 
 If you want to build the the native library code by yourself, it can be done following the steps below as Full Build:
 
-1.  Download [Intel MKL](https://software.intel.com/en-us/intel-mkl) and install **Intel@Parallel Studio XE** in your Linux box
+1.  Download [Intel MKL](https://software.intel.com/en-us/intel-mkl) and install [Intel Parallel Studio XE](https://software.intel.com/en-us/qualify-for-free-software/opensourcecontributor) in your Linux box
 
 2.  Prepare MKL build environment as follows:
     ```{r, engine='sh'}
