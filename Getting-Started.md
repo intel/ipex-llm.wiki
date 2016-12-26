@@ -46,6 +46,7 @@ For more details on the BigDL APIs, please refer to the [Programming Guide](http
 // TODO
 
 ## Next Steps
-In addition to this manual, there are various other resources that may help new users get started with BigDL. You can looks the [Tutorials with Demos](https://github.com/intel-analytics/BigDL/wiki/Tutorial) that shows how to create practical neural networks in several minutes or [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide). The Programming Guide contains package documentations and how to use them. Model examples are available at [Example Page](https://github.com/intel-analytics/BigDL/wiki/Example-Page).
-
-If you have a question, please come join the [BigDL users mailing list]() -- TO DO
+* To learn how to create practical neural networks using BigDL in a couple of minutes, please refer to the [Tutorials Page](https://github.com/intel-analytics/BigDL/wiki/Tutorial)
+* For more examples of building complex deep learning models and applications using BigDL, please refer to the [Example Page](https://github.com/intel-analytics/BigDL/wiki/Example-Page) 
+* For the detailed descriptions of BigDL APIs, please refer to the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide) 
+* And join the [BigDL users mailing list](**TODO**) for more information and discussions on BigDL
