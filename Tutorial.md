@@ -1,5 +1,3 @@
-Tutorial
-==
 This page shows how to program a simple neural network with BigDL.
 
 ## Learn BigDL in 3 Minutes
