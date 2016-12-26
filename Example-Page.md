@@ -1,5 +1,3 @@
-Example Page
-===
 This page shows some models built with BigDL, which can also run locally or with Spark. 
 
 * [LeNet](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet)
