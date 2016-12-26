@@ -1,7 +1,7 @@
 This page shows how to run a BigDL program, including 
 * [Interactive Scala Shell](#interactive-scala-shell)
-* [Local (single node)](#local)
-* [Spark (local mode and cluster mode))](#spark)
+* [Local (single node)](#local-single-node)
+* [Spark (local mode and cluster mode)](#spark-local-mode-and-cluster-mode)
 
 ## Before running a BigDL program
 Before running a BigDL program, we first need to set proper environment variables.
@@ -26,7 +26,7 @@ Type in expressions for evaluation. Or try :help.
 scala> 
 ```
 
-The following code is an example of using interactive session:
+To experiment with the ````Tensor```` APIs in BigDL, you may then try:
 ```scala
 scala> import com.intel.analytics.bigdl.tensor.Tensor
 import com.intel.analytics.bigdl.tensor.Tensor
@@ -37,24 +37,15 @@ res9: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 1.0     1.0
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x2]
 ```
-To exit the interactive session, type ^-c -- the control key together with the c key, or type `:q` or `sys.exit`.
+For more details on the BigDL APIs, please refer to the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide).
 
-To evaluate expressions written in a source file file.scala, write dofile "file.scala".
-
-To run code in a file non-interactively, you can give it as the first argument to the `scala -cp bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar` such as 
-```{r, engine='sh'}
-$ scala -cp bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar file.scala
-```
-
-For more API introduction please refer the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide)
-
-## Local
+## Local (single node)
 // TODO
 
-## Spark
+## Spark (local mode and cluster mode)
 // TODO
 
-### Next steps:
+## Next Steps
 In addition to this manual, there are various other resources that may help new users get started with BigDL. You can looks the [Tutorials with Demos](https://github.com/intel-analytics/BigDL/wiki/Tutorial) that shows how to create practical neural networks in several minutes or [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide). The Programming Guide contains package documentations and how to use them. Model examples are available at [Example Page](https://github.com/intel-analytics/BigDL/wiki/Example-Page).
 
 If you have a question, please come join the [BigDL users mailing list]() -- TO DO
