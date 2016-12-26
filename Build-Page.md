@@ -29,7 +29,7 @@ After that, you can find that the three jar packages in `PATH_To_BigDL`/target/,
 
 ### Full Build
 
-Note that the instructions above will skip the build of native library code, and pulled the corresponding library from our nexus website. (**TODO: verify nexus website?**)
+Note that the instructions above will skip the build of native library code, and pulled the corresponding library from nexus website. (**TODO: verify nexus website?**)
 
 If you want to build the the native library code by yourself, it can be done following the steps below as Full Build:
 
