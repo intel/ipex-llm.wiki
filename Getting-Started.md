@@ -1,16 +1,17 @@
-This page shows how to run a program with BigDL, including 
+This page shows how to run a BigDL program, including 
 * [Interactive Scala Shell](#interactive-scala-shell)
 * [Local (single node)](#local)
 * [Spark (local mode and cluster mode))](#spark)
 
 ## Before running a BigDL program
-We need to do something before we run a BigDL program
+Before running a BigDL program, we first need to set proper environment variables.
 
 ### Setting Environment Variables.
-Because of using MKL-blas and multi-threading, you need to set the environment variables by means of running the provided script in `PATH_To_BigDL`/scripts/bigdl.sh with following command:
+To achieve high performance, BigDL uses Intel MKL and multi-threaded programming; therefore, you need to first set the environment variables by running the provided script in `PATH_To_BigDL`/scripts/bigdl.sh as follows:
 ```{r, engine='sh'}
 $ source PATH_To_BigDL/scripts/bigdl.sh
 ```
+Alternatively, you can also use the `PATH_To_BigDL`/scripts/bigdl.sh script to launch your BigDL program.
 
 ## Interactive Scala shell
 In order to make the user quick start by hand, the interactive session is supported. 
