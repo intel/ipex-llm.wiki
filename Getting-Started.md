@@ -1,4 +1,7 @@
-This page shows how to run a program with BigDL. 
+This page shows how to run a program with BigDL. There are three ways to run a BigDL program, which are:
+* [Interactive programming with the BigDL Shell](#interactive-programming-with-the-bigdl-shell)
+* [Local](#local)
+* [Spark](#spark)
 
 ## Before running a BigDL program
 We need to do something before we run a BigDL program
@@ -9,14 +12,9 @@ Because of using MKL-blas and multi-threading, you need to set the environment v
 $ source PATH_To_BigDL/scripts/bigdl.sh
 ```
 
-There are three ways to run a BigDL program, which are:
-* [Interactive programming with the BigDL Shell](#interactive-programming-with-the-bigdl-shell)
-* [Local](#local)
-* [Spark](#spark)
-
 ## Interactive programming with the Scala Shell
 In order to make the user quick start by hand, the interactive session is supported. 
-Before running the shell, users are expected have set the environment variable by sourcing a script, please refer to [Setting Environment Variables](https://github.com/intel-analytics/BigDL/wiki/Build-Page#setting-environment-variables)
+Before running the shell, users are expected have set the environment variable by sourcing a script, please refer to [Setting Environment Variables](https://github.com/intel-analytics/BigDL/wiki/Getting-Started#setting-environment-variables)
 Users can do experiments with interactive programming by enter the following command on the terminal.
 ```{r, engine='sh'}
 $ scala -cp bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar
