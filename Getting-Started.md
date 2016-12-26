@@ -1,4 +1,15 @@
-This page shows how to run a program with BigDL. There are three ways to run a BigDL program, which are:
+This page shows how to run a program with BigDL. 
+
+## Before running a BigDL program
+We need to do something before we run a BigDL program
+
+### Setting Environment Variables.
+Because of using MKL-blas and multi-threading, you need to set the environment variables by means of running the provided script in `PATH_To_BigDL`/scripts/bigdl.sh with following command:
+```{r, engine='sh'}
+$ source PATH_To_BigDL/scripts/bigdl.sh
+```
+
+There are three ways to run a BigDL program, which are:
 * [Interactive programming with the BigDL Shell](#interactive-programming-with-the-bigdl-shell)
 * [Local](#local)
 * [Spark](#spark)
