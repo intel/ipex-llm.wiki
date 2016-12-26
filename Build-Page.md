@@ -24,7 +24,10 @@ Once downloaded, you can build BigDL into a jar package with the following comma
 ```{r, engine='sh'}
 $ mvn clean package -DskipTests
 ```
-After that, you can find that the jar package in `PATH_To_BigDL`/target/bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar, where `PATH_To_BigDL` is the path to the directory of the BigDL.
+After that, you can find that the three jar packages in `PATH_To_BigDL`/target/, where `PATH_To_BigDL` is the path to the directory of the BigDL. They are:
+* **bigdl-0.1.0-SNAPSHOT.jar** This is a jar package without any dependency in it.
+* **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar** This jar package contains all dependencies excluding spark 
+* **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar** This jar package contains all dependencies including spark 
 
 Note that this kind of build will skip the build of native code, and pulled the corresponding part from our nexus website.
 
