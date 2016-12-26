@@ -21,7 +21,7 @@ Use BigDL if you need a deep learning library that:
 - Allows to run on both single and distributed machines
 
 ## Using BigDL
-If you want to use BigDL, please refer to the [Build Page](https://github.com/intel-analytics/BigDL/wiki/Build-Page) before starting. Start learning BigDL from our [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started) guid. BigDL is an open-source project, so you can also get started with the code on [GitHub repo](https://github.com/intel-analytics/BigDL).
+If you want to use BigDL, please refer to the [Build Page](https://github.com/intel-analytics/BigDL/wiki/Build-Page) before starting. Start learning BigDL from our [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started) guide. BigDL is an open-source project, so you can also get started with the code on [GitHub repo](https://github.com/intel-analytics/BigDL).
 
 #### Acknowledgements
 // ToDo
