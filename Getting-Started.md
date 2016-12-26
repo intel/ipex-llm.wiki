@@ -1,6 +1,6 @@
 Getting Started
 ===
-
+This page shows how to run a program with BigDL. There are three ways to run a BigDL program, which are:
 * [Interactive programming with the BigDL Shell](#interactive-programming-with-the-bigdl-shell)
 * [Local](#local)
 * [Spark](#spark)
@@ -49,6 +49,6 @@ For more API introduction please refer the [Programming Guide](https://github.co
 // TODO
 
 ### Next steps:
-In addition to this manual, there are various other resources that may help new users get started with BigDL. You can looks the [Tutorials with Demos]() or [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide). The Programming Guide contains package documentations and how to use them.
+In addition to this manual, there are various other resources that may help new users get started with BigDL. You can looks the [Tutorials with Demos](https://github.com/intel-analytics/BigDL/wiki/Tutorial) that shows how to create practical neural networks in several minutes or [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide). The Programming Guide contains package documentations and how to use them. Model examples are available at [Example Page](https://github.com/intel-analytics/BigDL/wiki/Example-Page).
 
 If you have a question, please come join the [BigDL users mailing list]() -- TO DO
