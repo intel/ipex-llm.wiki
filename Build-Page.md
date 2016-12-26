@@ -7,6 +7,7 @@ BigDL is available from Maven Central. You can use it in your applications by ad
     <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
+(**TODO: Spark Version Supported?**)
 
 ## Download
 BigDL source code is available on [GitHub](https://github.com/intel-analytics/BigDL)
@@ -26,6 +27,8 @@ After that, you can find that the three jar packages in `PATH_To_BigDL`/target/,
 * **bigdl-0.1.0-SNAPSHOT.jar** This is a jar package without any dependency in it.
 * **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar** This jar package contains all dependencies except Spark 
 * **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar** This jar package contains all dependencies including Spark 
+
+(**TODO: Spark Version Supported?**)
 
 ### Full Build
 
