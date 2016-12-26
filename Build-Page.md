@@ -11,7 +11,7 @@ BigDL is available from Maven Central. You can use it in your applications by ad
 ```
 
 ## Download
-BigDL is available on [GitHub](https://github.com/intel-analytics/BigDL)
+BigDL source code is available on [GitHub](https://github.com/intel-analytics/BigDL)
 
 ```{r, engine='sh'}
 $ git clone https://github.com/intel-analytics/BigDL.git
