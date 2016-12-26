@@ -24,10 +24,12 @@ $ mvn clean package -DskipTests
 ```
 After that, you can find that the three jar packages in `PATH_To_BigDL`/target/, where `PATH_To_BigDL` is the path to the directory of the BigDL. They are:
 * **bigdl-0.1.0-SNAPSHOT.jar** This is a jar package without any dependency in it.
-* **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar** This jar package contains all dependencies excluding spark 
-* **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar** This jar package contains all dependencies including spark 
+* **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar** This jar package contains all dependencies except Spark 
+* **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar** This jar package contains all dependencies including Spark 
 
-Note that this kind of build will skip the build of native code, and pulled the corresponding part from our nexus website.
+### Full Build
+
+Note that the instructions above will skip the build of native code, and pulled the corresponding part from our nexus website.
 
 If you want to build the the native code by yourself, it can be done with the following code as Full Bulid:
 
