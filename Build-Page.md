@@ -1,5 +1,3 @@
-Build Page
-===
 ## Linking
 BigDL is available from Maven Central. You can use it in your applications by adding the following lines to your maven pom definition:
 ```xml
