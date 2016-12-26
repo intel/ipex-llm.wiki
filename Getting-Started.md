@@ -1,5 +1,3 @@
-Getting Started
-===
 This page shows how to run a program with BigDL. There are three ways to run a BigDL program, which are:
 * [Interactive programming with the BigDL Shell](#interactive-programming-with-the-bigdl-shell)
 * [Local](#local)
