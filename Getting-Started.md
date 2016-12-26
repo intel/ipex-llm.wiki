@@ -11,16 +11,14 @@ To achieve high performance, BigDL uses Intel MKL and multi-threaded programming
 ```{r, engine='sh'}
 $ source PATH_To_BigDL/scripts/bigdl.sh
 ```
-Alternatively, you can also use the `PATH_To_BigDL`/scripts/bigdl.sh script to launch your BigDL program.
+Alternatively, you can also use the `PATH_To_BigDL`/scripts/bigdl.sh script to launch your BigDL program; see the details below.
 
 ## Interactive Scala shell
-In order to make the user quick start by hand, the interactive session is supported. 
-Before running the shell, users are expected have set the environment variable by sourcing a script, please refer to [Setting Environment Variables](https://github.com/intel-analytics/BigDL/wiki/Getting-Started#setting-environment-variables)
-Users can do experiments with interactive programming by enter the following command on the terminal.
+You can quickly experiment with BigDL codes using the interactive Scala shell by running:
 ```{r, engine='sh'}
 $ scala -cp bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar
 ```
-Then you can see something like this:
+Then you can see something like:
 ```{r, engine='sh'}
 Welcome to Scala 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_91).
 Type in expressions for evaluation. Or try :help.
