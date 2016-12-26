@@ -1,5 +1,3 @@
-Programming Guide
-===
 ## Overview
 Before starting the programming guide, you may have finished the [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started). This section will introduce some usage of the main packages of BigDL. To construct pipelines to train neural networks, we need several components. In the beginning the data need to be loaded and go through some pre-processing steps locally or in distributed mode by Spark. The classes in [dataset](#dataset) package would take the functionalities. And the data flows in the neural network is in a format of tensors or tables of [tensors](#tensor). Neural Networks can be created by a sequence or graph of modules in the [nn](#nn) package including many useful modules(layers) and criterion(cost functions). In terms of optimization, [optimizers](#optimizer) in optim package can be used to train the neural networks with different optimisation algorithms. In this page, we introduce the usage of these main components, and at the end a simple example will be given.
 
