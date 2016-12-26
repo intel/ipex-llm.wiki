@@ -29,9 +29,9 @@ After that, you can find that the three jar packages in `PATH_To_BigDL`/target/,
 
 ### Full Build
 
-Note that the instructions above will skip the build of native code, and pulled the corresponding part from our nexus website.
+Note that the instructions above will skip the build of native library code, and pulled the corresponding library from our nexus website.
 
-If you want to build the the native code by yourself, it can be done with the following code as Full Bulid:
+If you want to build the the native library code by yourself, it can be following the steps below as Full Bulid:
 
 1.  Download [Intel MKL](https://software.intel.com/en-us/intel-mkl) and install **Intel@Parallel Studio XE** in your linux box
 
