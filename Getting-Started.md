@@ -26,7 +26,7 @@ Type in expressions for evaluation. Or try :help.
 scala> 
 ```
 
-To experiment with the ````Tensor```` APIs in BigDL, you may then try:
+For instance, to experiment with the ````Tensor```` APIs in BigDL, you may then try:
 ```scala
 scala> import com.intel.analytics.bigdl.tensor.Tensor
 import com.intel.analytics.bigdl.tensor.Tensor
@@ -49,4 +49,4 @@ For more details on the BigDL APIs, please refer to the [Programming Guide](http
 * To learn how to create practical neural networks using BigDL in a couple of minutes, please refer to the [Tutorials Page](https://github.com/intel-analytics/BigDL/wiki/Tutorial)
 * For more examples of building complex deep learning models and applications using BigDL, please refer to the [Example Page](https://github.com/intel-analytics/BigDL/wiki/Example-Page) 
 * For the detailed descriptions of BigDL APIs, please refer to the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide) 
-* And join the [BigDL users mailing list](**TODO**) for more information and discussions on BigDL
+* You may join the [BigDL users mailing list](**TODO**) for more questions and discussions on BigDL, and raise issues and feature requests at the [Issue Page](https://github.com/intel-analytics/BigDL/issues).
