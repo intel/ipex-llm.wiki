@@ -56,7 +56,7 @@ After that, we _**create the ````Optimizer````**_ (either a distributed or local
     criterion = ClassNLLCriterion[Float]())
 ````
 
-Finally (after optionally specifying the validation data and methods for the ````Optimizer````), we _**train the model by calling ````Optimizer.optimize````**_:
+Finally (after optionally specifying the validation data and methods for the ````Optimizer````), we _**train the model by calling ````Optimizer.optimize()````**_:
 ````scala
   optimizer
     .setValidation(
