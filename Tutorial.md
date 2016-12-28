@@ -1,6 +1,73 @@
-This page shows how to program a simple neural network with BigDL.
+This page shows how to build simple deep learning programs using BigDL, including:
 
-## Learn BigDL in 3 Minutes
-// To Do
+1. Train LeNet on MNIST - the "hello world" for deep learning
+2. Use BigDL together with Spark RDD transformation pipelines
+3. Use BigDL together with Spark DataFrame and ML pipelines
 
-If you want learn about the main component of BigDL and learn how to use them, please refer to [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide).
+## Train LeNet on MNIST
+This tutorial is an explanation of what is happening in the [lenet](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet/Train.scala) example, which trains [LeNet](http://yann.lecun.com/exdb/lenet/) on the [MNIST data](http://yann.lecun.com/exdb/mnist/) using BigDL.
+
+A BigDL program start with _**initializing the ````Engine````**_ (including the number of worker nodes, the number of physical cores on each worker, and whether it runs on Spark or in local mode):
+````scala
+      val sc = Engine.init(param.nodeNumber, param.coreNumber, param.env == "spark").map(conf => {
+        conf.setAppName("Train Lenet on MNIST")
+          .set("spark.akka.frameSize", 64.toString)
+          .set("spark.task.maxFailures", "1")
+        new SparkContext(conf)
+      })
+````
+If the program runs on Spark, ````Engine.init()```` will return a ````SparkConf```` with proper configurations populated, which can then be used to create the ````SparkContext````; otherwise, the program will run in local mode and ````Engine.init()```` will return a ````None````.
+
+After the initialization, we need to:
+
+1. _**Create the LeNet model**_ by calling the [````LeNet5()````](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet/Model.scala), which creates the LeNet-5 convolutional network model as follows:
+
+  ````scala
+    val model = Sequential()
+    model.add(Reshape(Array(1, 28, 28)))
+      .add(SpatialConvolution(1, 6, 5, 5))
+      .add(Tanh())
+      .add(SpatialMaxPooling(2, 2, 2, 2))
+      .add(Tanh())
+      .add(SpatialConvolution(6, 12, 5, 5))
+      .add(SpatialMaxPooling(2, 2, 2, 2))
+      .add(Reshape(Array(12 * 4 * 4)))
+      .add(Linear(12 * 4 * 4, 100))
+      .add(Tanh())
+      .add(Linear(100, classNum))
+      .add(LogSoftMax())
+  ````
+2. Load the data by _**creating the ````DataSet````**_ (either a distributed or local one depending on whether it runs on Spark or not), and then _**applying a series of ````Transformer````**_ (e.g., ````SampleToGreyImg````, ````GreyImgNormalizer```` and ````GreyImgToBatch````):
+
+  ````scala
+    val trainSet = (if (sc.isDefined) {
+        DataSet.array(load(trainData, trainLabel), sc.get, param.nodeNumber)
+      } else {
+        DataSet.array(load(trainData, trainLabel))
+      }) -> SampleToGreyImg(28, 28) -> GreyImgNormalizer(trainMean, trainStd) -> GreyImgToBatch(
+        param.batchSize)
+  ````
+
+After that, we _**create the ````Optimizer````**_ (either a distributed or local one depending on whether it runs on Spark or not) by specifying the ````DataSet````, the model and the ````Criterion```` (which, given input and target, computes gradient per given loss function):
+````scala
+  val optimizer = Optimizer(
+    model = model,
+    dataset = trainSet,
+    criterion = ClassNLLCriterion[Float]())
+````
+
+Finally (after optionally specifying the validation data and methods for the ````Optimizer````), we _**train the model by calling ````Optimizer.optimize````**_:
+````scala
+  optimizer
+    .setValidation(
+      trigger = Trigger.everyEpoch,
+      dataset = validationSet,
+      vMethods = Array(new Top1Accuracy))
+    .setState(state)
+    .setEndWhen(Trigger.maxEpoch(param.maxEpoch))
+    .optimize()
+````
+
+## Spark RDD
+
+## ML pipeline
