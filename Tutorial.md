@@ -71,7 +71,7 @@ Finally (after optionally specifying the validation data and methods for the ```
 ## Working with Spark RDD
 This tutorial describes the [text_classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification) example, which builds a text classifier using a simple convolutional neural network (CNN) model.
 
-After importing ````com.intel.analytics.bigdl._```` and _**initializing the ````Engine````**_, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) broadcasts the pre-trained world embedding, and loads the input data using RDD tranformations, and randomly split the processed data  (````vectorizedRdd````) into training data (````trainingRDD````) and validation data (````valRDD````):
+After importing ````com.intel.analytics.bigdl._```` and _**initializing the ````Engine````**_, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) broadcasts the pre-trained world embedding, and loads the input data using RDD tranformations, and randomly splits the processed data  (````vectorizedRdd````) into training data (````trainingRDD````) and validation data (````valRDD````):
 ````scala
   val word2Vec = sc.broadcast(buildWord2Vec())
   // For large dataset, you might want to get such RDD[(String, Float)] from HDFS
@@ -91,7 +91,7 @@ The [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/s
   val valDataSet = DataSet.rdd(valRDD, param.nodeNum) -> batching
 ````
 
-After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) builds the CNN model, creates the ````Optimizer````, and finally trains the model (using ````Adagrad```` as the optimization method, and setting relevant hyper parameters in ````state````)
+After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) builds the CNN model, creates the ````Optimizer````, and finally trains the model (using ````Adagrad```` as the optimization method, and setting relevant hyper parameters in ````state````):
 ````scala
   val optimizer = Optimizer(
      model = buildModel(classNum),
