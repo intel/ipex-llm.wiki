@@ -1,7 +1,7 @@
 This page shows how to build simple deep learning programs using BigDL, including:
 
 1. [Training LeNet on MNIST](#training-lenet-on-mnist) - the "hello world" for deep learning
-2. Working with Spark RDD transformations
+2. [Working with Spark RDD transformations](#working-with-spark-rdd)
 3. Working with Spark DataFrame and ML pipelines
 
 ## Training LeNet on MNIST
