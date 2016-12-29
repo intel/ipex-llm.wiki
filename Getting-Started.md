@@ -46,3 +46,6 @@ For more details on the BigDL APIs, please refer to the [Programming Guide](http
 // TODO
 
 ## Next Steps
+* you can check out the [Document Page](https://github.com/intel-analytics/BigDL/wiki/Document) (including Tutorials, Examples, Programming Guide, etc.)
+* You can join the [BigDL Google Group](https://groups.google.com/forum/#!forum/bigdl-user-group) (or subscribe to the [mail list](mailto:bigdl-user-group+subscribe@googlegroups.com)) for more questions and discussions on BigDL
+* You can post bug reports and feature requests at the [Issue Page](https://github.com/intel-analytics/BigDL/issues)
