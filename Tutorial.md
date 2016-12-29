@@ -1,20 +1,20 @@
 This page shows how to build simple deep learning programs using BigDL, including:
 
-1. Train LeNet on MNIST - the "hello world" for deep learning
-2. Use BigDL together with Spark RDD transformation pipelines
-3. Use BigDL together with Spark DataFrame and ML pipelines
+1. Training LeNet on MNIST - the "hello world" for deep learning
+2. Working with Spark RDD transformations
+3. Working with Spark DataFrame and ML pipelines
 
-## Train LeNet on MNIST
+## Training LeNet on MNIST
 This tutorial is an explanation of what is happening in the [lenet](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet/Train.scala) example, which trains [LeNet](http://yann.lecun.com/exdb/lenet/) on the [MNIST data](http://yann.lecun.com/exdb/mnist/) using BigDL.
 
-A BigDL program start with _**initializing the ````Engine````**_ (including the number of worker nodes, the number of physical cores on each worker, and whether it runs on Spark or in local mode):
+A BigDL program start with ````import com.intel.analytics.bigdl._```` and then _**initializing the ````Engine````**_ (including the number of worker nodes, the number of physical cores on each worker, and whether it runs on Spark or in local mode):
 ````scala
-      val sc = Engine.init(param.nodeNumber, param.coreNumber, param.env == "spark").map(conf => {
-        conf.setAppName("Train Lenet on MNIST")
-          .set("spark.akka.frameSize", 64.toString)
-          .set("spark.task.maxFailures", "1")
-        new SparkContext(conf)
-      })
+  val sc = Engine.init(param.nodeNumber, param.coreNumber, param.env == "spark").map(conf => {
+    conf.setAppName("Train Lenet on MNIST")
+      .set("spark.akka.frameSize", 64.toString)
+      .set("spark.task.maxFailures", "1")
+    new SparkContext(conf)
+  })
 ````
 If the program runs on Spark, ````Engine.init()```` will return a ````SparkConf```` with proper configurations populated, which can then be used to create the ````SparkContext````; otherwise, the program will run in local mode and ````Engine.init()```` will return a ````None````.
 
