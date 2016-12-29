@@ -20,4 +20,4 @@ You may want to write your deep learning programs using BigDL if:
 * To learn how to install and build BigDL, you can check out the [Build Page](https://github.com/intel-analytics/BigDL/wiki/Build-Page)
 * To learn how run BigDL programs (as either a local Java program or a Spark program), you can check out the [Getting Started Page](https://github.com/intel-analytics/BigDL/wiki/Getting-Started)
 * For more details, you can check out the [Document Page](https://github.com/intel-analytics/BigDL/wiki/Document)
-* You may join the [BigDL Google Group](https://groups.google.com/forum/#!forum/bigdl-user-group) for more questions and discussions on BigDL, and post bug reports and feature requests at the [Issue Page](https://github.com/intel-analytics/BigDL/issues).
+* You may join the [BigDL Google Group](https://groups.google.com/forum/#!forum/bigdl-user-group) for more questions and discussions on BigDL, and post bug reports and feature requests at the [Issue Page](https://github.com/intel-analytics/BigDL/issues)
