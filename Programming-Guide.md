@@ -4,6 +4,7 @@ Before starting the programming guide, you may have checked out the [Getting Sta
 * Module
 * Criterion
 * DataSet
+  * MiniBatch
 * Optimizer
 * Validator
 
