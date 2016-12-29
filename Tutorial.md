@@ -69,8 +69,18 @@ Finally (after optionally specifying the validation data and methods for the ```
 ````
 
 ## Working with Spark RDD
-This tutorial describes [text classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification) using a simple convolutional neural network model.
+This tutorial describes the [text_classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification) example, which builds a text classifier using a simple convolutional neural network model.
 
-is an explanation of what is happening in the [lenet](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet/Train.scala) example, which trains [LeNet](http://yann.lecun.com/exdb/lenet/) on the [MNIST data](http://yann.lecun.com/exdb/mnist/) using BigDL.
+After importing ````com.intel.analytics.bigdl._```` and then _**initializing the ````Engine````**_, the program first broadcast the pre-trained world embedding and then load the input data as RDD:
+````scala
+  val word2Vec = sc.broadcast(buildWord2Vec())
+  // For large dataset, you might want to get such RDD[(String, Float)] from HDFS
+  val dataRdd = sc.parallelize(loadRawData(), param.nodeNum)
+  val word2Meta = sc.broadcast(analyzeTexts(dataRdd))
+  val vectorizedRdd = dataRdd.map {case (text, label) => (toTokens(text, word2Meta.value), label)}
+      .map {case (tokens, label) => (shaping(tokens, sequenceLen), label)}
+      .map {case (tokens, label) =>
+        (vectorization(tokens, embeddingDim, word2Vec.value), label)}
 
+````
 ## ML pipeline
