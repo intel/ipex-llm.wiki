@@ -1,29 +1,3 @@
-## What is BigDL?
-BigDL is an open-source deep learning framework with wide support for machine learning algorithms running on large-scale distributed systems. As a deep learning library of Spark, it makes practical deep learning easy and fast, thanks to the scalable language, Scala and the large-scale data processing engine, Spark. BigDL was originally developed by researchers and engineers working on Big Data Technologies team.
-
-## Why BigDL?
-* **Ease of Use** A model is understood as a sequence or graph of standalone modules that can be plugged together with maximum flexibility while implementing complex neutral networks. Users can declaratively specify neural network architectures that compute their forward and backward passes automatically. Arbitrary graphs of neural network can be built and paralleled in an efficient approach.
-
-* **Speed** MKL-blas is built in for the default numeric calculation, which has been optimized greatly for CPU. Huge data set can be trained with Lightning-fast cluster computing attributed to the seamless integration with Spark.
-
-* **Easy extensibility** // TO DO
-
-* **Work with Scala** The code is written in Scala without separate models configuration files in a declarative format. The user can write code in a scalable format and debug easily, additionally easily integrated with Spark pipelines.
-
-* **Community**　Join our community of brewers on the [BigDL-users group](https://groups.google.com/forum/#!forum/bigdl-user-group).
-
-Use BigDL if you need a deep learning library that:
-- Allows to develop practical neural networks seamlessly integrated with Spark
-- Allows fast prototyping
-- Supports both convolutional networks and recurrent networks
-- Allows to run on both single and distributed machines
-
-## Using BigDL
-If you want to use BigDL, please refer to the [Build Page](https://github.com/intel-analytics/BigDL/wiki/Build-Page) before starting. Start learning BigDL from our [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started) guide. BigDL is an open-source project, so you can also get started with the code on [GitHub repo](https://github.com/intel-analytics/BigDL).
-
-#### Acknowledgements
-// ToDo
-
 ## Overview
 Before starting the programming guide, you may have finished the [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started). This section will introduce some usage of the main packages of BigDL. To construct pipelines to train neural networks, we need several components. In the beginning the data need to be loaded and go through some pre-processing steps locally or in distributed mode by Spark. The classes in [dataset](#dataset) package would take the functionalities. And the data flows in the neural network is in a format of tensors or tables of [tensors](#tensor). Neural Networks can be created by a sequence or graph of modules in the [nn](#nn) package including many useful modules(layers) and criterion(cost functions). In terms of optimization, [optimizers](#optimizer) in optim package can be used to train the neural networks with different optimisation algorithms. In this page, we introduce the usage of these main components, and at the end a simple example will be given.
 
