@@ -108,5 +108,28 @@ object LeNet5 {
 }
 ```
 
+##Criterion
+Modeled after the [Criterion](https://github.com/torch/nn/blob/master/doc/criterion.md) class in [Torch](http://torch.ch/), the ```Criterion``` class in BigDL will compute loss and gradient (given prediction and target).
+```scala
+scala> val mse = MSECriterion() // mean square error lost, usually used for regression loss
+mse: com.intel.analytics.bigdl.nn.MSECriterion[Float] = com.intel.analytics.bigdl.nn.MSECriterion@0
 
+scala> val target = Tensor(3).rand() // create a target tensor randomly
+target: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+0.33631626
+0.2535103
+0.94784033
+[com.intel.analytics.bigdl.tensor.DenseTensor$mcF$sp of size 3]
+
+scala> val prediction = Tensor(3).rand() // create a predicted tensor randomly
+prediction: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+0.91918194
+0.6019384
+0.38315287
+[com.intel.analytics.bigdl.tensor.DenseTensor$mcF$sp of size 3]
+
+scala> mse.forward(prediction, target) // use mse to get the loss, returns 1/n sum_i (yhat_i - t_i)^2
+res11: Float = 0.2600022
+
+```
 
