@@ -91,20 +91,20 @@ The [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/s
   val valDataSet = DataSet.rdd(valRDD, param.nodeNum) -> batching
 ````
 
-After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) builds the CNN model, creates the ````Optimizer````, and finally trains the model:
+After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) builds the CNN model, creates the ````Optimizer````, and finally trains the model (using ````Adagrad```` as the optimization method, and setting relevant hyper parameters in ````state````)
 ````scala
- val optimizer = Optimizer(
-    model = buildModel(classNum),
-    dataset = trainingDataSet,
-    criterion = new ClassNLLCriterion[Float]()
-  )
-  val state = T("learningRate" -> 0.01, "learningRateDecay" -> 0.0002)
-  optimizer
-    .setState(state)
-    .setOptimMethod(new Adagrad())
-    .setValidation(Trigger.everyEpoch, valDataSet, Array(new Top1Accuracy[Float]))
-    .setEndWhen(Trigger.maxEpoch(2))
-    .optimize()
+  val optimizer = Optimizer(
+     model = buildModel(classNum),
+     dataset = trainingDataSet,
+     criterion = new ClassNLLCriterion[Float]()
+   )
+   val state = T("learningRate" -> 0.01, "learningRateDecay" -> 0.0002)
+   optimizer
+     .setState(state)
+     .setOptimMethod(new Adagrad())
+     .setValidation(Trigger.everyEpoch, valDataSet, Array(new Top1Accuracy[Float]))
+     .setEndWhen(Trigger.maxEpoch(2))
+     .optimize()
 ````
 
 ##ML pipeline
