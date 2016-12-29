@@ -40,3 +40,73 @@ res2: com.intel.analytics.bigdl.utils.Table =
  }
 
 ```
+
+##Module
+Modeled after the [nn](https://github.com/torch/nn) package in [Torch](http://torch.ch/), the ```Module``` class in BigDL represents individual layers of the neural network (such as ```ReLU```, ```Linear```, ```SpatialConvolution```, ```Sequential```, etc.).
+
+###Create modules
+For instance, we can create a ```Linear``` module as follows:
+```scala
+scala> import com.intel.analytics.bigdl.numeric.NumericFloat // import global float tensor numeric type
+import com.intel.analytics.bigdl.numeric.NumericFloat
+
+scala> import com.intel.analytics.bigdl.nn._
+import com.intel.analytics.bigdl.nn._
+
+scala> val f = Linear(3,4) // create the module
+mlp: com.intel.analytics.bigdl.nn.Linear[Float] = nn.Linear(3 -> 4)
+
+// let's see what f's parameters were initialized to. ('nn' always inits to something reasonable)
+scala> f.weight
+res5: com.intel.analytics.bigdl.tensor.Tensor[Float] =
+-0.008662592    0.543819        -0.028795477
+-0.30469555     -0.3909278      -0.10871882
+0.114964925     0.1411745       0.35646403
+-0.16590376     -0.19962183     -0.18782845
+[com.intel.analytics.bigdl.tensor.DenseTensor of size 4x3]
+```
+
+###Build complex networks
+We can use the ```Container``` module (e.g., ```Sequential```, ```Concat```, ```ConcatTable```, etc.) to combine individual models to build complex networks, for instance
+```scala
+scala> val g = Sum()
+g: com.intel.analytics.bigdl.nn.Sum[Float] = nn.Sum
+
+scala> val mlp = Sequential().add(f).add(g)
+mlp: com.intel.analytics.bigdl.nn.Sequential[Float] =
+nn.Sequential {
+  [input -> (1) -> (2) -> output]
+  (1): nn.Linear(3 -> 4)
+  (2): nn.Sum
+}
+```
+
+###Create neural network models
+We can create neural network models, e.g., [LeNet-5](http://yann.lecun.com/exdb/lenet/), using different ```Module``` as follows:
+
+```scala
+import com.intel.analytics.bigdl._
+import com.intel.analytics.bigdl.numeric.NumericFloat
+import com.intel.analytics.bigdl.nn._
+
+object LeNet5 {
+  def apply(classNum: Int): Module[Float] = {
+    val model = Sequential()
+    model.add(Reshape(Array(1, 28, 28)))
+      .add(SpatialConvolution(1, 6, 5, 5))
+      .add(Tanh())
+      .add(SpatialMaxPooling(2, 2, 2, 2))
+      .add(Tanh())
+      .add(SpatialConvolution(6, 12, 5, 5))
+      .add(SpatialMaxPooling(2, 2, 2, 2))
+      .add(Reshape(Array(12 * 4 * 4)))
+      .add(Linear(12 * 4 * 4, 100))
+      .add(Tanh())
+      .add(Linear(100, classNum))
+      .add(LogSoftMax())
+  }
+}
+```
+
+
+
