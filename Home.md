@@ -10,8 +10,14 @@ BigDL is a distributed deep learning library for Apache Spark; with BigDL, users
 
 ## Why BigDL?
 You may want to write your deep learning programs using BigDL if:
-* You want to analyze a large amount of data on the Big Data (Hadoop/Spark) cluster where the data are stored (in, say, HDFS, HBase, Hive, etc.).
+* You want to analyze a large amount of data on the same Big Data (Hadoop/Spark) cluster where the data are stored (in, say, HDFS, HBase, Hive, etc.).
 
 * You want to add deep learning functionalities (either training or prediction) to your Big Data (Spark) programs and/or workflow.
 
-* You want to leverage existing Big Data (Hadoop/Spark) clusters to run your deep learning applications, which can be dynamically shared with other workloads (e.g., ETL, data warehouse, feature engineering, classical machine learning, graph analytics, etc.)
+* You want to leverage existing Big Data (Hadoop/Spark) clusters to run your deep learning applications, which can be then dynamically shared with other workloads (e.g., ETL, data warehouse, feature engineering, classical machine learning, graph analytics, etc.)
+
+## How to use BigDL?
+* To learn how to install and build BigDL, you can check out the [Build Page](https://github.com/intel-analytics/BigDL/wiki/Build-Page)
+* To learn how run BigDL programs (as either a local Java program or a Spark program), you can check out the [Getting Started page](https://github.com/intel-analytics/BigDL/wiki/Getting-Started)
+* For more details, you can check out the [Document Page] https://github.com/intel-analytics/BigDL/wiki/Document
+* You may join the [BigDL users mailing list](**TODO**) for more questions and discussions on BigDL, and post bug reports and feature requests at the [Issue Page](https://github.com/intel-analytics/BigDL/issues).
