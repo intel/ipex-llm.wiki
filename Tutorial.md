@@ -68,6 +68,9 @@ Finally (after optionally specifying the validation data and methods for the ```
     .optimize()
 ````
 
-## Spark RDD
+## Working with Spark RDD
+This tutorial describes [text classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification) using a simple convolutional neural network model.
+
+is an explanation of what is happening in the [lenet](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet/Train.scala) example, which trains [LeNet](http://yann.lecun.com/exdb/lenet/) on the [MNIST data](http://yann.lecun.com/exdb/mnist/) using BigDL.
 
 ## ML pipeline
