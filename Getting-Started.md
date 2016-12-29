@@ -1,7 +1,7 @@
 This page shows how to run a BigDL program, including 
 * [Interactive Scala Shell](#interactive-scala-shell)
-* [Local (single node)](#local-single-node)
-* [Spark (local mode and cluster mode)](#spark-local-mode-and-cluster-mode)
+* [Local Java Program (single node)](#local-single-node)
+* [Spark Program (local mode and cluster mode)](#spark-local-mode-and-cluster-mode)
 
 ## Before running a BigDL program
 Before running a BigDL program, we first need to set proper environment variables.
@@ -39,10 +39,10 @@ res9: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 ```
 For more details on the BigDL APIs, please refer to the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide).
 
-## Local (single node)
+## Local Java Program (single node)
 // TODO
 
-## Spark (local mode and cluster mode)
+## Spark Program (local mode and cluster mode)
 // TODO
 
 ## Next Steps
