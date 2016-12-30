@@ -128,5 +128,15 @@ After importing ````com.intel.analytics.bigdl._```` and _**initializing the ````
   }
 ```
 
-It then create ```DLClassifer```, a [Spark ML pipelines ```Transformer```](https://spark.apache.org/docs/latest/ml-pipeline.html#transformers) that predicts the input value based on the specified model:
+It then create ```DLClassifer```, a Spark ML pipelines [Transformer](https://spark.apache.org/docs/latest/ml-pipeline.html#transformers) that predicts the input value based on the specified deep learning model:
+```scala
+  val model = loadModel(param)
+  val valTrans = new DLClassifier()
+    .setInputCol("features")
+    .setOutputCol("predict")
 
+  val paramsTrans = ParamMap(
+    valTrans.modelTrain -> model,
+    valTrans.batchShape ->
+    Array(param.batchSize, 3, imageSize, imageSize))
+```
