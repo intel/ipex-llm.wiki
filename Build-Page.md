@@ -19,8 +19,9 @@ $ git clone https://github.com/intel-analytics/BigDL.git
 ## Build
 Maven 3 is needed to build BigDL, you can download it from the [maven website](https://maven.apache.org/download.cgi) 
 
-### Build with script
-Highly recommended approach.
+### Build with ```make-dist.sh```
+It is highly recommended that you build BigDL using the [make-dist.sh script](https://github.com/intel-analytics/BigDL/blob/master/make-dist.sh).
+
 Once downloaded, you can build BigDL into a package with the following commands:
 ```{r, engine='sh'}
 $ bash make-dist.sh
