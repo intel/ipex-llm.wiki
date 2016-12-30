@@ -110,7 +110,7 @@ After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/d
 ````
 
 ##Working with Spark DataFrame and ML pipeline
-This tutorial describes the [image_classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/imageclassification) example, which loads a BigDL ([Inception](http://arxiv.org/abs/1409.4842)) model or Torch ([Resnet](https://arxiv.org/abs/1512.03385)) model that is trained on [ImageNet](http://image-net.org/download-images) data, and then applies the loaded model to predict the contents of a set of images using BigDL and Spark ML pipeline(https://spark.apache.org/docs/1.6.3/ml-guide.html).
+This tutorial describes the [image_classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/imageclassification) example, which loads a BigDL ([Inception](http://arxiv.org/abs/1409.4842)) model or Torch ([Resnet](https://arxiv.org/abs/1512.03385)) model that is trained on [ImageNet](http://image-net.org/download-images) data, and then applies the loaded model to predict the contents of a set of images using BigDL and Spark [ML pipeline](https://spark.apache.org/docs/1.6.3/ml-guide.html).
 
 After importing ````com.intel.analytics.bigdl._```` and _**initializing the ````Engine````**_, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) first [loads](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) the specified model:
 
@@ -141,4 +141,18 @@ It then create ```DLClassifer```, a Spark ML pipelines [Transformer](https://spa
     Array(param.batchSize, 3, imageSize, imageSize))
 ```
 
-After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) loads the input images into a [DataFrame](https://spark.apache.org/docs/1.6.3/ml-guide.html#dataframe), and then
+After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) loads the input images into a [DataFrame](https://spark.apache.org/docs/1.6.3/ml-guide.html#dataframe), and then predicts the class of each each image using the ```DLClassifer```:
+```scala
+  val valRDD = sc.parallelize(imageSet).repartition(partitionNum)
+  val transf = RowToByteRecords() ->
+      SampleToBGRImg() ->
+      BGRImgCropper(imageSize, imageSize) ->
+      BGRImgNormalizer(testMean, testStd) ->
+      BGRImgToImageVector()
+
+  val valDF = transformDF(sqlContext.createDataFrame(valRDD), transf)
+
+  valTrans.transform(valDF, paramsTrans)
+      .select("imageName", "predict")
+      .show(param.showNum)
+```
