@@ -109,4 +109,24 @@ After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/d
     .optimize()
 ````
 
-##ML pipeline
+##Working with Spark DataFrames and ML pipelines
+This tutorial describes the [image_classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/imageclassification) example, which loads a BigDL ([Inception](http://arxiv.org/abs/1409.4842)) model or Torch ([Resnet](https://arxiv.org/abs/1512.03385)) model that is trained on [ImageNet](http://image-net.org/download-images) data, and then applies the loaded model to predict the contents of a set of images using BigDL and Spark ML pipelines.
+
+After importing ````com.intel.analytics.bigdl._```` and _**initializing the ````Engine````**_, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) first [loads](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) the specified model:
+
+```scala
+  def loadModel[@specialized(Float, Double) T : ClassTag](param : PredictParams)
+    (implicit ev: TensorNumeric[T]): Module[T] = {
+    val model = param.modelType match {
+      case TorchModel =>
+        Module.loadTorch[T](param.modelPath)
+      case BigDlModel =>
+        Module.load[T](param.modelPath)
+      case _ => throw new IllegalArgumentException(s"${param.modelType}")
+    }
+    model
+  }
+```
+
+It then create ```DLClassifer```, a [Spark ML pipelines ```Transformer```](https://spark.apache.org/docs/latest/ml-pipeline.html#transformers) that predicts the input value based on the specified model:
+
