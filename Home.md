@@ -1,5 +1,5 @@
 * [Overview](https://github.com/intel-analytics/BigDL/blob/master/README.md)
-* [BigDL Google Group](https://groups.google.com/forum/#!forum/bigdl-user-group) and [mail list](mailto:bigdl-user-group+subscribe@googlegroups.com))
+* [BigDL Google Group](https://groups.google.com/forum/#!forum/bigdl-user-group) and [Mail List](mailto:bigdl-user-group+subscribe@googlegroups.com)
 * [Document](https://github.com/intel-analytics/BigDL/wiki/Document)
   * [Build Page](https://github.com/intel-analytics/BigDL/wiki/Build-Page)
   * [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started)
