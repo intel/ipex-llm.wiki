@@ -19,6 +19,12 @@ $ git clone https://github.com/intel-analytics/BigDL.git
 ## Build
 Maven 3 is needed to build BigDL, you can download it from the [maven website](https://maven.apache.org/download.cgi). 
 
+After installing Maven 3, please set a environment variable MAVEN_OPTS:
+
+`export MAVEN_OPTS="-Xmx2g -XX:ReservedCodeCacheSize=512m"`
+
+When compiling with Java 7, an additional option “-XX:MaxPermSize=1G” is required. 
+
 ### Build with `make-dist.sh`
 It is highly recommended that you build BigDL using the [make-dist.sh script](https://github.com/intel-analytics/BigDL/blob/master/make-dist.sh).
 
