@@ -109,8 +109,8 @@ After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/d
     .optimize()
 ````
 
-##Working with Spark DataFrames and ML pipelines
-This tutorial describes the [image_classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/imageclassification) example, which loads a BigDL ([Inception](http://arxiv.org/abs/1409.4842)) model or Torch ([Resnet](https://arxiv.org/abs/1512.03385)) model that is trained on [ImageNet](http://image-net.org/download-images) data, and then applies the loaded model to predict the contents of a set of images using BigDL and Spark ML pipelines.
+##Working with Spark DataFrame and ML pipeline
+This tutorial describes the [image_classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/imageclassification) example, which loads a BigDL ([Inception](http://arxiv.org/abs/1409.4842)) model or Torch ([Resnet](https://arxiv.org/abs/1512.03385)) model that is trained on [ImageNet](http://image-net.org/download-images) data, and then applies the loaded model to predict the contents of a set of images using BigDL and Spark ML pipeline(https://spark.apache.org/docs/1.6.3/ml-guide.html).
 
 After importing ````com.intel.analytics.bigdl._```` and _**initializing the ````Engine````**_, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) first [loads](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) the specified model:
 
@@ -128,7 +128,7 @@ After importing ````com.intel.analytics.bigdl._```` and _**initializing the ````
   }
 ```
 
-It then create ```DLClassifer```, a Spark ML pipelines [Transformer](https://spark.apache.org/docs/latest/ml-pipeline.html#transformers) that predicts the input value based on the specified deep learning model:
+It then create ```DLClassifer```, a Spark ML pipelines [Transformer](https://spark.apache.org/docs/1.6.3/ml-pipeline.html#transformers) that predicts the input value based on the specified deep learning model:
 ```scala
   val model = loadModel(param)
   val valTrans = new DLClassifier()
@@ -140,3 +140,5 @@ It then create ```DLClassifer```, a Spark ML pipelines [Transformer](https://spa
     valTrans.batchShape ->
     Array(param.batchSize, 3, imageSize, imageSize))
 ```
+
+After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) loads the input images into a [DataFrame](https://spark.apache.org/docs/1.6.3/ml-guide.html#dataframe), and then
