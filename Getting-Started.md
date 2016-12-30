@@ -48,18 +48,24 @@ Steps to train a vgg model on Cifar10 dataset
 2. Run this command to start the training.
 
 ```bash
-./dist/bin/bigdl.sh -- java -cp dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar com.intel.analytics.bigdl.models.vgg.Train --core physical_core_number --node 1 --env local -f cifar10_folder/
+./dist/bin/bigdl.sh -- \
+java -cp dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar \
+com.intel.analytics.bigdl.models.vgg.Train \
+--core physical_core_number \
+--node 1 \
+--env local \
+-f cifar10_folder
 ```
 
 In the above command:
 
-* --core How many cores of your machine will be used in the training. Note that the core number should be physical core number. If your machine turn on hyper threading, one physical core will map to two OS core.
+* --core: How many cores of your machine will be used in the training. Note that the core number should be physical core number. If your machine turn on hyper threading, one physical core will map to two OS core.
 
-* --node Node number. When you run as Java local program, it should be 1.
+* --node: Node number. When you run as Java local program, it should be 1.
 
-* --env It can be local/spark. In this case, it is local
+* --env: It can be local/spark. In this case, it is local
 
-* -f folder where your put the cifar10 data set
+* -f: folder where your put the cifar10 data set
 
 ## Spark Program (local mode and cluster mode)
 Steps to train a vgg model on Cifar10 dataset
@@ -69,20 +75,27 @@ Steps to train a vgg model on Cifar10 dataset
 2. Run this command to start the training.
 
 ```bash
-./dist/bin/bigdl.sh -- spark-submit --class com.intel.analytics.bigdl.models.vgg.Train dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar  --core core_number_per_node --node node_number --env spark -f cifar10_folder/ -b batch_size
+./dist/bin/bigdl.sh -- \
+spark-submit --class com.intel.analytics.bigdl.models.vgg.Train \
+dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar \
+--core core_number_per_node \
+--node node_number \
+--env spark \
+-f cifar10_folder/ \
+-b batch_size
 ```
 
 In the above command:
 
-* --core How many cores of each node will be used in the training. Note that the core number should be physical core number. If your machine turn on hyper threading, one physical core will map to two OS core.
+* --core: How many cores of each node will be used in the training. Note that the core number should be physical core number. If your machine turn on hyper threading, one physical core will map to two OS core.
 
-* --node Node number.
+* --node: Node number.
 
-* --env It can be local/spark. In this case, it is spark
+* --env: It can be local/spark. In this case, it is spark
 
-* -f Where your put the cifar10 data set. Note that this is a local folder. Because cifar10 data set is small(about 120M), we just put it in a local folder and the data will be send from driver to workers.
+* -f: Where your put the cifar10 data set. Note that this is a local folder. Because cifar10 data set is small(about 120M), we just put it in a local folder and the data will be send from driver to workers.
 
-* -b Batch size. The batch size should be divided by the total core number of the cluster.
+* -b: Batch size. The batch size should be divided by the total core number of the cluster.
 
 ## Known issues
 * On CentOS 6 and 7, please increase the max user processes to a larger value (e.g., 514585); otherwise, you may see errors like "unable to create new native thread".
