@@ -10,6 +10,7 @@ Before starting the programming guide, you may have checked out the [Getting Sta
 * DataSet
   * Transformer
   * MiniBatch
+* Engine
 * Optimizer
 * Validator
 
