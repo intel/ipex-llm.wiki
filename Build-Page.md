@@ -37,7 +37,7 @@ Use `-P 2.0` to specify the spark-2.0 version, for example:
 ```{r, engine='sh'}
 $ bash make-dist.sh -P 2.0
 ```
-This option is also work with [Build with Maven](https://github.com/intel-analytics/BigDL/wiki/Build-Page#build-with-maven).
+This option works with [Build with Maven](https://github.com/intel-analytics/BigDL/wiki/Build-Page#build-with-maven) too.
 
 ### Build with Maven
 ```{r, engine='sh'}
