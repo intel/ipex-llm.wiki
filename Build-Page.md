@@ -7,7 +7,7 @@ BigDL is available from Maven Central. You can use it in your applications by ad
     <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
-Note: the BigDL lib in Maven Central only supports Spark 1.5.x and 1.6.x; you will need to build BigDL yourself for Spark 2.x support (see details below).
+Note: the BigDL lib in Maven Central only supports Spark 1.5.x and 1.6.x; you will need to build BigDL yourself for Spark 2.0 support (see details below).
 
 ## Download
 BigDL source code is available at [GitHub](https://github.com/intel-analytics/BigDL)
@@ -31,8 +31,8 @@ After that, you can find a `dist` folder, which contains all the needed files to
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar** This jar package contains all dependencies except Spark.
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar** This jar package contains all dependencies including Spark. 
 
-#### Build for Spark 2.x
-The instructions above will build BigDL with Spark 1.5.x and 1.6.x; for Spark 2.x, pass `-P 2.0` to the `make-dist.sh` script:
+#### Build for Spark 2.0
+The instructions above will build BigDL with Spark 1.5.x and 1.6.x; for Spark 2.0, pass `-P 2.0` to the `make-dist.sh` script:
 ```{r, engine='sh'}
 $ bash make-dist.sh -P 2.0
 ```
@@ -46,6 +46,8 @@ $ bash make-dist.sh -P full-build
 ```
 
 ### Build with Maven
+To build BigDL directly using Maven, run the command below:
+
 ```{r, engine='sh'}
 $ mvn clean package -DskipTests
 ```
