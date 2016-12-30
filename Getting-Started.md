@@ -111,6 +111,7 @@ You can run the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/sr
 * Currently, BigDl will load all the training and validation data into memory during training. You may encounter errors if when it runs out of memory.
 
 ## Next Steps
+* To learn how to create practical neural networks using BigDL in a couple of minutes, you can check out the [Tutorials Page](https://github.com/intel-analytics/BigDL/wiki/Tutorials)
 * you can check out the [Document Page](https://github.com/intel-analytics/BigDL/wiki/Document) for more details (including Tutorials, Examples, Programming Guide, etc.)
 * You can join the [BigDL Google Group](https://groups.google.com/forum/#!forum/bigdl-user-group) (or subscribe to the [mail list](mailto:bigdl-user-group+subscribe@googlegroups.com)) for more questions and discussions on BigDL
 * You can post bug reports and feature requests at the [Issue Page](https://github.com/intel-analytics/BigDL/issues)
