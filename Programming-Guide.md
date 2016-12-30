@@ -2,9 +2,13 @@
 Before starting the programming guide, you may have checked out the [Getting Started Page](https://github.com/intel-analytics/BigDL/wiki/Getting-Started) and the [Tutorial page](https://github.com/intel-analytics/BigDL/wiki/Tutorial). This section will introduce the BigDL concepts and APIs for building deep learning applications on Spark.
 * [Tensor](#tensor)
 * [Table](#table)
-* Module
-* Criterion
+* [Module](#module)
+  * [Create modules](#create-modules)
+  * [Construct complex networks](#construct-complex-networks)
+  * [Build neural network models](#build-neural-network-models)
+* [Criterion](#criterion)
 * DataSet
+  * Transformer
   * MiniBatch
 * Optimizer
 * Validator
@@ -66,7 +70,7 @@ res5: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 4x3]
 ```
 
-###Build complex networks
+###Construct complex networks
 We can use the ```Container``` module (e.g., ```Sequential```, ```Concat```, ```ConcatTable```, etc.) to combine individual models to build complex networks, for instance
 ```scala
 scala> val g = Sum()
@@ -81,7 +85,7 @@ nn.Sequential {
 }
 ```
 
-###Create neural network models
+###Build neural network models
 We can create neural network models, e.g., [LeNet-5](http://yann.lecun.com/exdb/lenet/), using different ```Module``` as follows:
 
 ```scala
