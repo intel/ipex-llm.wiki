@@ -2,12 +2,12 @@ This page shows how to build simple deep learning programs using BigDL, includin
 
 1. [Training LeNet on MNIST](#training-lenet-on-mnist) - the "hello world" for deep learning
 2. [Working with Spark RDD transformations](#working-with-spark-rdd)
-3. Working with Spark DataFrame and ML pipelines
+3. [Working with Spark DataFrame and ML pipeline](#working-with-spark-dataframe-and-ml-pipeline)
 
 ## Training LeNet on MNIST
 This tutorial is an explanation of what is happening in the [lenet](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet/Train.scala) example, which trains [LeNet](http://yann.lecun.com/exdb/lenet/) on the [MNIST data](http://yann.lecun.com/exdb/mnist/) using BigDL.
 
-A BigDL program start with ````import com.intel.analytics.bigdl._```` and then _**initializing the ````Engine````**_ (including the number of worker nodes, the number of physical cores on each worker, and whether it runs on Spark or in local mode):
+A BigDL program start with ````import com.intel.analytics.bigdl._```` and then _**initializing the ````Engine````**_ (including the number of executor nodes, the number of physical cores on each executor, and whether it runs on Spark or as  a local Java program):
 ````scala
   val sc = Engine.init(param.nodeNumber, param.coreNumber, param.env == "spark").map(conf => {
     conf.setAppName("Train Lenet on MNIST")
@@ -16,7 +16,7 @@ A BigDL program start with ````import com.intel.analytics.bigdl._```` and then _
     new SparkContext(conf)
   })
 ````
-If the program runs on Spark, ````Engine.init()```` will return a ````SparkConf```` with proper configurations populated, which can then be used to create the ````SparkContext````; otherwise, the program will run in local mode and ````Engine.init()```` will return a ````None````.
+If the program runs on Spark, ````Engine.init()```` will return a ````SparkConf```` with proper configurations populated, which can then be used to create the ````SparkContext````; otherwise, the program will run as a local Java program and ````Engine.init()```` will return ````None````.
 
 After the initialization, we need to:
 
@@ -37,7 +37,7 @@ After the initialization, we need to:
       .add(Linear(100, classNum))
       .add(LogSoftMax())
   ````
-2. Load the data by _**creating the ````DataSet````**_ (either a distributed or local one depending on whether it runs on Spark or not), and then _**applying a series of ````Transformer````**_ (e.g., ````SampleToGreyImg````, ````GreyImgNormalizer```` and ````GreyImgToBatch````):
+2. Load the data by _**creating the [```DataSet```](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/dataset)**_ (either a distributed or local one depending on whether it runs on Spark or not), and then _**applying a series of [```Transformer```](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/dataset)**_ (e.g., ````SampleToGreyImg````, ````GreyImgNormalizer```` and ````GreyImgToBatch````):
 
   ````scala
     val trainSet = (if (sc.isDefined) {
@@ -48,7 +48,7 @@ After the initialization, we need to:
         param.batchSize)
   ````
 
-After that, we _**create the ````Optimizer````**_ (either a distributed or local one depending on whether it runs on Spark or not) by specifying the ````DataSet````, the model and the ````Criterion```` (which, given input and target, computes gradient per given loss function):
+After that, we _**create the [```Optimizer```](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/optim)**_ (either a distributed or local one depending on whether it runs on Spark or not) by specifying the ````DataSet````, the model and the ````Criterion```` (which, given input and target, computes gradient per given loss function):
 ````scala
   val optimizer = Optimizer(
     model = model,
@@ -71,7 +71,7 @@ Finally (after optionally specifying the validation data and methods for the ```
 ## Working with Spark RDD
 This tutorial describes the [text_classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification) example, which builds a text classifier using a simple convolutional neural network (CNN) model.
 
-After importing ````com.intel.analytics.bigdl._```` and _**initializing the ````Engine````**_, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) broadcasts the pre-trained world embedding, and loads the input data using RDD tranformations, and randomly splits the processed data  (````vectorizedRdd````) into training data (````trainingRDD````) and validation data (````valRDD````):
+After importing ```com.intel.analytics.bigdl._``` and initializing the ```Engine```, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) broadcasts the pre-trained world embedding, and loads the input data using RDD tranformations, and randomly splits the processed data  (```vectorizedRdd```) into training data (```trainingRDD```) and validation data (```valRDD```):
 ````scala
   // For large dataset, you might want to get such RDD[(String, Float)] from HDFS
   val dataRdd = sc.parallelize(loadRawData(), param.partitionNum)
@@ -112,7 +112,7 @@ After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/d
 ##Working with Spark DataFrame and ML pipeline
 This tutorial describes the [image_classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/imageclassification) example, which loads a BigDL ([Inception](http://arxiv.org/abs/1409.4842)) model or Torch ([Resnet](https://arxiv.org/abs/1512.03385)) model that is trained on [ImageNet](http://image-net.org/download-images) data, and then applies the loaded model to predict the contents of a set of images using BigDL and Spark [ML pipeline](https://spark.apache.org/docs/1.6.3/ml-guide.html).
 
-After importing ````com.intel.analytics.bigdl._```` and _**initializing the ````Engine````**_, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) first [loads](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) the specified model:
+After importing ```com.intel.analytics.bigdl._``` and initializing the ```Engine```, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) first [loads](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) the specified model:
 
 ```scala
   def loadModel[@specialized(Float, Double) T : ClassTag](param : PredictParams)
