@@ -31,7 +31,7 @@ After that, you can find a `dist` folder, which contains all the needed files to
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar** This jar package contains all dependencies except Spark.
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar** This jar package contains all dependencies including Spark. 
 
-### Build with Spark 2.x
+#### Build for Spark 2.x
 The instructions above will build BigDL with Spark 1.5.x and 1.6.x; for Spark 2.x, pass `P 2.0` to the `make-dist.sh` script:
 ```{r, engine='sh'}
 $ bash make-dist.sh -P 2.0
