@@ -17,7 +17,7 @@ $ git clone https://github.com/intel-analytics/BigDL.git
 ```
 
 ## Build
-Maven 3 is needed to build BigDL, you can download it from the [maven website](https://maven.apache.org/download.cgi) 
+Maven 3 is needed to build BigDL, you can download it from the [maven website](https://maven.apache.org/download.cgi). 
 
 ### Build with `make-dist.sh`
 It is highly recommended that you build BigDL using the [make-dist.sh script](https://github.com/intel-analytics/BigDL/blob/master/make-dist.sh).
@@ -31,10 +31,8 @@ After that, you can find a `dist` folder, which contains all the needed files to
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar** This jar package contains all dependencies except Spark.
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar** This jar package contains all dependencies including Spark. 
 
-### Build with Spark Version
-BigDL support both spark 1.5 and 2.0. 
-Note that `make-dist.sh` use `-P 1.5-plus` to specify spark-1.5 by default.
-Use `-P 2.0` to specify the spark-2.0 version, for example:
+### Build with Spark 2.x
+The instructions above will build BigDL with Spark 1.5.x and 1.6.x; for Spark 2.x, pass `P 2.0` to the `make-dist.sh` script:
 ```{r, engine='sh'}
 $ bash make-dist.sh -P 2.0
 ```
