@@ -25,8 +25,8 @@ Once downloaded, you can build BigDL into a package with the following commands:
 ```{r, engine='sh'}
 $ bash make-dist.sh
 ```
-After that, you can find a folder `dist`, contains all the execution package. With the `dist` folder, you can run BigDL on any other supported platform.
-* **dist/bin/bigdl.sh** A script to setup environment parameter.
+After that, you can find a folder `dist`, who has all the BigDL packages. With the `dist` folder, you can run BigDL on any other supported platform. The files in `dist` contain:
+* **dist/bin/bigdl.sh** A script to setup environment variables.
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar** This jar package contains all dependencies except Spark.
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar** This jar package contains all dependencies including Spark. 
 
