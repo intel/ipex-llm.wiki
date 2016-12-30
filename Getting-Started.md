@@ -70,6 +70,8 @@ Steps to train a vgg model on Cifar10 dataset
   * It is expected that each executor (or container) has the same number of cores (```Engine.coreNumber```)
   * The mini-batch size is expected to be a multiple of ```nodeNumber* coreNumber```
 
+* Currently, BigDl will load all the training and validation data into memory during training. You may encounter errors if when it runs out of memory.
+
 ## Next Steps
 * you can check out the [Document Page](https://github.com/intel-analytics/BigDL/wiki/Document) for more details (including Tutorials, Examples, Programming Guide, etc.)
 * You can join the [BigDL Google Group](https://groups.google.com/forum/#!forum/bigdl-user-group) (or subscribe to the [mail list](mailto:bigdl-user-group+subscribe@googlegroups.com)) for more questions and discussions on BigDL
