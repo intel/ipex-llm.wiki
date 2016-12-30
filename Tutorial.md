@@ -73,14 +73,16 @@ This tutorial describes the [text_classification](https://github.com/intel-analy
 
 After importing ````com.intel.analytics.bigdl._```` and _**initializing the ````Engine````**_, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) broadcasts the pre-trained world embedding, and loads the input data using RDD tranformations, and randomly splits the processed data  (````vectorizedRdd````) into training data (````trainingRDD````) and validation data (````valRDD````):
 ````scala
-  val word2Vec = sc.broadcast(buildWord2Vec())
   // For large dataset, you might want to get such RDD[(String, Float)] from HDFS
-  val dataRdd = sc.parallelize(loadRawData(), param.nodeNum)
-  val word2Meta = sc.broadcast(analyzeTexts(dataRdd))
-  val vectorizedRdd = dataRdd.map {case (text, label) => (toTokens(text, word2Meta.value), label)}
+  val dataRdd = sc.parallelize(loadRawData(), param.partitionNum)
+  val (word2Meta, word2Vec) = analyzeTexts(dataRdd)
+  val word2MetaBC = sc.broadcast(word2Meta)
+  val word2VecBC = sc.broadcast(word2Vec)
+  val vectorizedRdd = dataRdd
+      .map {case (text, label) => (toTokens(text, word2MetaBC.value), label)}
       .map {case (tokens, label) => (shaping(tokens, sequenceLen), label)}
-      .map {case (tokens, label) =>
-        (vectorization(tokens, embeddingDim, word2Vec.value), label)}
+      .map {case (tokens, label) => (vectorization(
+        tokens, embeddingDim, word2VecBC.value), label)}
   val Array(trainingRDD, valRDD) = vectorizedRdd.randomSplit(
     Array(trainingSplit, 1 - trainingSplit))
 ````
@@ -94,17 +96,17 @@ The [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/s
 After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) builds the CNN model, creates the ````Optimizer````, and finally trains the model (using ````Adagrad```` as the optimization method, and setting relevant hyper parameters in ````state````):
 ````scala
   val optimizer = Optimizer(
-     model = buildModel(classNum),
-     dataset = trainingDataSet,
-     criterion = new ClassNLLCriterion[Float]()
-   )
-   val state = T("learningRate" -> 0.01, "learningRateDecay" -> 0.0002)
-   optimizer
-     .setState(state)
-     .setOptimMethod(new Adagrad())
-     .setValidation(Trigger.everyEpoch, valDataSet, Array(new Top1Accuracy[Float]))
-     .setEndWhen(Trigger.maxEpoch(2))
-     .optimize()
+    model = buildModel(classNum),
+    dataset = trainingDataSet,
+    criterion = new ClassNLLCriterion[Float]()
+  )
+  val state = T("learningRate" -> 0.01, "learningRateDecay" -> 0.0002)
+  optimizer
+    .setState(state)
+    .setOptimMethod(new Adagrad())
+    .setValidation(Trigger.everyEpoch, valDataSet, Array(new Top1Accuracy[Float]))
+    .setEndWhen(Trigger.maxEpoch(2))
+    .optimize()
 ````
 
 ##ML pipeline
