@@ -42,6 +42,28 @@ The instructions above will build BigDL with Spark 1.5.x or 1.6.x; for Spark 2.0
 ```{r, engine='sh'}
 $ bash make-dist.sh -P 2.0
 ```
+
+#### Full Build
+
+Note that the instructions above will skip the build of native library code, and pulled the corresponding library from Maven Central. That the instructions above will skip the build of native library code, and pull the corresponding library from Maven Central. If you want to build the the native library code by yourself, follow the steps below:
+
+1.  Download and install [Intel Parallel Studio XE](https://software.intel.com/en-us/intel-parallel-studio-xe) in your Linux box.
+
+2.  Prepare MKL build environment as follows:
+    ```{r, engine='sh'}
+    $ source PATH_TO_MKL/bin/mklvars.sh intel64
+    ```
+    where the `PATH_TO_MKL` is the installation directory of the MKL.
+    If the Intel MKL is not installed to the default path `/opt/intel`, please link your libiomp5.so to project with the following command:
+    ```{r, engine='sh'}
+    $ ln -sf PATH_TO_INTEL_HOME/lib/intel64/libiomp5.so  PATH_To_BigDL/native/jni/src/main/resources/intel64
+    ```
+3. Full build
+   Pass `-P full-build` to the `make-dist.sh` script:
+   ```{r, engine='sh'}
+   $ bash make-dist.sh -P full-build
+   ```
+
 ### Build with Maven
 To build BigDL directly using Maven, run the command below:
 
