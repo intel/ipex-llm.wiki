@@ -19,11 +19,11 @@ $ git clone https://github.com/intel-analytics/BigDL.git
 ## Build
 Maven 3 is needed to build BigDL, you can download it from the [maven website](https://maven.apache.org/download.cgi). 
 
-After installing Maven 3, please set a environment variable MAVEN_OPTS:
+After installing Maven 3, please set the environment variable MAVEN_OPTS as follows:
 ```{r, engine='sh'}
 $ export MAVEN_OPTS="-Xmx2g -XX:ReservedCodeCacheSize=512m"
 ```
-When compiling with Java 7, an additional option “-XX:MaxPermSize=1G” is required. 
+When compiling with Java 7, you need to add the option “-XX:MaxPermSize=1G”. 
 
 ### Build with `make-dist.sh`
 It is highly recommended that you build BigDL using the [make-dist.sh script](https://github.com/intel-analytics/BigDL/blob/master/make-dist.sh).
@@ -33,24 +33,15 @@ Once downloaded, you can build BigDL with the following commands:
 $ bash make-dist.sh
 ```
 After that, you can find a `dist` folder, which contains all the needed files to run a BigDL program. The files in `dist` include:
-* **dist/bin/bigdl.sh** A script to setup environment variables.
-* **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar** This jar package contains all dependencies except Spark.
-* **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar** This jar package contains all dependencies including Spark. 
+* **dist/bin/bigdl.sh**: A script used to set up proper environment variables and launch the BigDL program.
+* **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar**: This jar package contains all dependencies except Spark.
+* **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar**: This jar package contains all dependencies including Spark. 
 
 #### Build for Spark 2.0
-The instructions above will build BigDL with Spark 1.5.x and 1.6.x; for Spark 2.0, pass `-P 2.0` to the `make-dist.sh` script:
+The instructions above will build BigDL with Spark 1.5.x or 1.6.x; for Spark 2.0, pass `-P 2.0` to the `make-dist.sh` script:
 ```{r, engine='sh'}
 $ bash make-dist.sh -P 2.0
 ```
-This option works with [Build with Maven](https://github.com/intel-analytics/BigDL/wiki/Build-Page#build-with-maven) too.
-
-#### Full Build
-That the instructions above will skip the build of native library code, and pull the corresponding library from Maven Central. If you want to build the the native library code by yourself, you need to first install [Intel Parallel Studio XE](https://software.intel.com/en-us/intel-parallel-studio-xe) in your Linux box, and then pass `-P full-build` to the `make-dist.sh` script:
-script:
-```{r, engine='sh'}
-$ bash make-dist.sh -P full-build
-```
-
 ### Build with Maven
 To build BigDL directly using Maven, run the command below:
 
@@ -58,32 +49,12 @@ To build BigDL directly using Maven, run the command below:
 $ mvn clean package -DskipTests
 ```
 After that, you can find that the three jar packages in `PATH_To_BigDL`/target/, where `PATH_To_BigDL` is the path to the directory of the BigDL. They are:
-* **bigdl-0.1.0-SNAPSHOT.jar** This is a jar package without any dependency in it.
-* **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar** This jar package contains all dependencies except Spark 
-* **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar** This jar package contains all dependencies including Spark 
+* **bigdl-0.1.0-SNAPSHOT.jar**: This is a jar package without any dependency
+* **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar**: This jar package contains all dependencies except Spark 
+* **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar**: This jar package contains all dependencies including Spark 
 
-### Full Build
+Similarly, to support Spark 2.0 and/or full build, you will need to pass `-P 2.0` and/or `-P full-build` to Maven.
 
-Note that the instructions above will skip the build of native library code, and pulled the corresponding library from Maven Central.
-
-If you want to build the the native library code by yourself, it can be done following the steps below as Full Build:
-
-1.  Download install [Intel Parallel Studio XE](https://software.intel.com/en-us/intel-parallel-studio-xe) in your Linux box, BigDL need icc to build the native code.
-
-2.  Prepare MKL build environment as follows:
-    ```{r, engine='sh'}
-    $ source PATH_TO_MKL/bin/mklvars.sh intel64
-    ```
-    where the `PATH_TO_MKL` is the installation directory of the MKL.
-    If the Intel MKL is not installed to the default path `/opt/intel`, please link your libiomp5.so to project with the following command:
-    ```{r, engine='sh'}
-    $ ln -sf PATH_TO_INTEL_HOME/lib/intel64/libiomp5.so  PATH_To_BigDL/native/jni/src/main/resources/intel64
-    ```
-
-3.  Full build
-    ```{r, engine='sh'}
-    $ mvn clean package -DskipTests -P full-build
-    ```
-
-Once the build process has been done, you can start by [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started) page
+## Next Steps
+Once the build process is finished, you can check out the [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started) page
 
