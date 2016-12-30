@@ -75,5 +75,5 @@ After that, you can find that the three jar packages in `PATH_To_BigDL`/target/,
 Note that the instructions will build BigDL with Spark 1.5.x or 1.6.x, and skip the build of native library code. Similarly, to support Spark 2.0 and/or full build, you will need to pass `-P 2.0` and/or `-P full-build` to Maven.
 
 ## Next Steps
-To learn how to run BigDL programs (as either a local Java program or a Spark program), you can check out the [Getting Started Page](https://github.com/intel-analytics/BigDL/wiki/Getting-Started)
+To learn how to run BigDL programs (as either a local Java program or a Spark program), you can check out the [Getting Started Page](https://github.com/intel-analytics/BigDL/wiki/Getting-Started).
 
