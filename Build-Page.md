@@ -31,12 +31,13 @@ After that, you can find a folder `dist`, contains all the execution package. Wi
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar** This jar package contains all dependencies including Spark. 
 
 ### Build with Spark Version
-BigDL support both spark 1.5 and 2.0. Make-dist.sh use `-P 1.5-plus` to specify spark-1.5 by default.
+BigDL support both spark 1.5 and 2.0. 
+Note that `make-dist.sh` use `-P 1.5-plus` to specify spark-1.5 by default.
 Use `-P 2.0` to specify the spark-2.0 version, for example:
 ```{r, engine='sh'}
 $ bash make-dist.sh -P 2.0
 ```
-This option is also work with [Build with Maven](https://github.com/intel-analytics/BigDL/wiki/Build-Page#Build-with-Maven).
+This option is also work with [Build with Maven](https://github.com/intel-analytics/BigDL/wiki/Build-Page#build-with-maven).
 
 ### Build with Maven
 ```{r, engine='sh'}
@@ -53,14 +54,14 @@ Note that the instructions above will skip the build of native library code, and
 
 If you want to build the the native library code by yourself, it can be done following the steps below as Full Build:
 
-1.  Download [Intel MKL](https://software.intel.com/en-us/intel-mkl) and install [Intel Parallel Studio XE](https://software.intel.com/en-us/qualify-for-free-software/opensourcecontributor) in your Linux box
+1.  Download install [Intel Parallel Studio XE](https://software.intel.com/en-us/intel-parallel-studio-xe) in your Linux box, BigDL need icc to build the native code.
 
 2.  Prepare MKL build environment as follows:
     ```{r, engine='sh'}
     $ source PATH_TO_MKL/bin/mklvars.sh intel64
     ```
     where the `PATH_TO_MKL` is the installation directory of the MKL.
-    If the Intel MKL is not installed to the default `path /opt/intel`, please link your libiomp5.so to project with the following command:
+    If the Intel MKL is not installed to the default path `/opt/intel`, please link your libiomp5.so to project with the following command:
     ```{r, engine='sh'}
     $ ln -sf PATH_TO_INTEL_HOME/lib/intel64/libiomp5.so  PATH_To_BigDL/native/jni/src/main/resources/intel64
     ```
