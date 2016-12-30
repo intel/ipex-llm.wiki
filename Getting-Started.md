@@ -3,6 +3,7 @@ This page shows how to run a BigDL program, including
 * [Local Java Program (single node)](#local-java-program-single-node)
 * [Spark Program (local mode and cluster mode)](#spark-program-local-mode-and-cluster-mode)
 * [Known Issues](#known-issues)
+* [Next Steps](#next-steps)
 
 ## Before running a BigDL program
 Before running a BigDL program, we first need to set proper environment variables.
