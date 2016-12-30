@@ -41,11 +41,11 @@ res9: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 For more details on the BigDL APIs, please refer to the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide).
 
 ## Local Java Program (single node)
-Steps to train a vgg model on Cifar10 dataset
+You may run the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) as a local Java program running on a single machine as follows:
 
-1. Download data from [here](https://www.cs.toronto.edu/%7Ekriz/cifar.html). Remember choose the binary version.
+1. Download the CIFAR-10 data from [here](https://www.cs.toronto.edu/%7Ekriz/cifar.html). Remember to choose the binary version.
 
-2. Run this command to start the training.
+2. Use the `bigdl.sh` script to launch the example as a local Java program follows:
 
 ```bash
 ./dist/bin/bigdl.sh -- \
@@ -75,7 +75,7 @@ Steps to train a vgg model on Cifar10 dataset
 
 1. Download data from [here](https://www.cs.toronto.edu/%7Ekriz/cifar.html). Remember choose the binary version.
 
-2. Run this command to start the training.
+2. Use the `bigdl.sh` script to launch the Run this command to start the training.
 
 ```bash
 ./dist/bin/bigdl.sh -- \
