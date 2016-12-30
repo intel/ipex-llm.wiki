@@ -47,12 +47,20 @@ Steps to train a vgg model on Cifar10 dataset
 
 2. Run this command to start the training.
 
-```scala
+```bash
 ./dist/bin/bigdl.sh -- java -cp dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar com.intel.analytics.bigdl.models.vgg.Train --core #physical_core_number --node 1 --env local -f cifar10_folder/
 ```
 
 ## Spark Program (local mode and cluster mode)
-// TODO
+Steps to train a vgg model on Cifar10 dataset
+
+1. Download data from [here](https://www.cs.toronto.edu/%7Ekriz/cifar.html). Remember choose the binary version.
+
+2. Run this command to start the training.
+
+```bash
+./dist/bin/bigdl.sh -- spark-submit --class com.intel.analytics.bigdl.models.vgg.Train dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar  --core #core_number_per_node --node #node_number --env spark -f cifar10_folder/ -b batch_size(it should be divided by the total core number, we suggest total_core_number * 4)
+```
 
 ## Known issues
 * On CentOS 6 and 7, please increase the max user processes to a larger value (e.g., 514585); otherwise, you may see errors like "unable to create new native thread".
