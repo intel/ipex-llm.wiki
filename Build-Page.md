@@ -3,7 +3,7 @@ BigDL is available from Maven Central. You can use it in your applications by ad
 ```xml
 <dependency>
     <groupId>com.intel.analytics.bigdl</groupId>
-    <artifactId>bigdl-0.1</artifactId>
+    <artifactId>bigdl</artifactId>
     <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
