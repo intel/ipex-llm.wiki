@@ -32,11 +32,18 @@ After that, you can find a `dist` folder, which contains all the needed files to
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar** This jar package contains all dependencies including Spark. 
 
 #### Build for Spark 2.x
-The instructions above will build BigDL with Spark 1.5.x and 1.6.x; for Spark 2.x, pass `P 2.0` to the `make-dist.sh` script:
+The instructions above will build BigDL with Spark 1.5.x and 1.6.x; for Spark 2.x, pass `-P 2.0` to the `make-dist.sh` script:
 ```{r, engine='sh'}
 $ bash make-dist.sh -P 2.0
 ```
 This option works with [Build with Maven](https://github.com/intel-analytics/BigDL/wiki/Build-Page#build-with-maven) too.
+
+#### Full Build
+That the instructions above will skip the build of native library code, and pull the corresponding library from Maven Central. If you want to build the the native library code by yourself, you need to first install [Intel Parallel Studio XE](https://software.intel.com/en-us/intel-parallel-studio-xe) in your Linux box, and then pass `-P full-build` to the `make-dist.sh` script:
+script:
+```{r, engine='sh'}
+$ bash make-dist.sh -P full-build
+```
 
 ### Build with Maven
 ```{r, engine='sh'}
