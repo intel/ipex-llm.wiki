@@ -57,9 +57,10 @@ Steps to train a vgg model on Cifar10 dataset
 ## Known issues
 * On CentOS 6 and 7, please increase the max user processes to a larger value (e.g., 514585); otherwise, you may see errors like "unable to create new native thread".
 
-* Currently, BigDL uses synchronous mini-batch SGD in model training, and it will launch a single Spark task (running in multi-threaded mode) on each worker (node) when processing a mini-batch.
-  * It is expected that each node (or container) has the same number of cores
-  * The mini-batch size is expected to be a multiple of ```nodeNum * coreNum```
+* Currently, BigDL uses synchronous mini-batch SGD in model training, and it will launch a single Spark task (running in multi-threaded mode) on each executor (or container) when processing a mini-batch.
+  * It is expected that ```Engine.nodeNumber``` is set to the number of executors (or containers) in the cluster
+  * It is expected that each executor (or container) has the same number of cores (```Engine.coreNumber```)
+  * The mini-batch size is expected to be a multiple of ```nodeNumber* coreNumber```
 
 ## Next Steps
 * you can check out the [Document Page](https://github.com/intel-analytics/BigDL/wiki/Document) for more details (including Tutorials, Examples, Programming Guide, etc.)
