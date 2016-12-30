@@ -41,7 +41,15 @@ res9: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 For more details on the BigDL APIs, please refer to the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide).
 
 ## Local Java Program (single node)
-// TODO
+Steps to train a vgg model on Cifar10 dataset
+
+1. Download data from [here](https://www.cs.toronto.edu/%7Ekriz/cifar.html). Remember choose the binary version.
+
+2. Run this command to start the training.
+
+```scala
+./dist/bin/bigdl.sh -- java -cp dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar com.intel.analytics.bigdl.models.vgg.Train --core #physical_core_number --node 1 --env local -f cifar10_folder/
+```
 
 ## Spark Program (local mode and cluster mode)
 // TODO
