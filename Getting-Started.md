@@ -68,7 +68,7 @@ You may run the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/sr
 
   * -f: The folder where your put the CIFAR-10 data set
 
-  * -b: The mini-batch size. It is expected that mini-batch size is a multiple of `node_number * core_number`. In this example, `node_number` is 1 and the mini-batch size is suggested to be set to `core_number * 4`
+  * -b: The mini-batch size. It is expected that the mini-batch size is a multiple of `node_number * core_number`. In this example, `node_number` is 1 and the mini-batch size is suggested to be set to `core_number * 4`
 
 ## Spark Program (local mode and cluster mode)
 You can run the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) as a standard Spark program (running either in local mode or cluster mode) as follows:
@@ -98,7 +98,7 @@ You can run the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/sr
 
   * -f: The folder where your put the CIFAR-10 data set. Note in this example, this is just a local file folder on the Spark driver; as the CIFAR-10 data is somewhat small (about 120MB), we will directly send it from the driver to executors in the example.
 
-  * -b: The mini-batch size. It is expected that mini-batch size is a multiple of `node_number * core_number_per_node`. In this example, the mini-batch size is suggested to set to `node_number * core_number_per_node * 4`
+  * -b: The mini-batch size. It is expected that the mini-batch size is a multiple of `node_number * core_number_per_node`. In this example, the mini-batch size is suggested to be set to `node_number * core_number_per_node * 4`
 
 ## Known issues
 * On CentOS 6 and 7, please increase the max user processes to a larger value (e.g., 514585); otherwise, you may see errors like "unable to create new native thread".
