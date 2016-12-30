@@ -80,7 +80,8 @@ You can run the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/sr
 
   ```bash
   ./dist/bin/bigdl.sh -- \
-  spark-submit --class com.intel.analytics.bigdl.models.vgg.Train \
+  spark-submit --master MASTER \
+  --class com.intel.analytics.bigdl.models.vgg.Train \
   dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar \
   --core core_number_per_node \
   --node node_number \
