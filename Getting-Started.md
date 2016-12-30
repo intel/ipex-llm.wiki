@@ -48,7 +48,7 @@ Steps to train a vgg model on Cifar10 dataset
 2. Run this command to start the training.
 
 ```bash
-./dist/bin/bigdl.sh -- java -cp dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar com.intel.analytics.bigdl.models.vgg.Train --core #physical_core_number --node 1 --env local -f cifar10_folder/
+./dist/bin/bigdl.sh -- java -cp dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar com.intel.analytics.bigdl.models.vgg.Train --core physical_core_number --node 1 --env local -f cifar10_folder/
 ```
 
 ## Spark Program (local mode and cluster mode)
@@ -59,7 +59,7 @@ Steps to train a vgg model on Cifar10 dataset
 2. Run this command to start the training.
 
 ```bash
-./dist/bin/bigdl.sh -- spark-submit --class com.intel.analytics.bigdl.models.vgg.Train dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar  --core #core_number_per_node --node #node_number --env spark -f cifar10_folder/ -b batch_size(it should be divided by the total core number, we suggest total_core_number * 4)
+./dist/bin/bigdl.sh -- spark-submit --class com.intel.analytics.bigdl.models.vgg.Train dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar  --core core_number_per_node --node node_number --env spark -f cifar10_folder/ -b batch_size(it should be divided by the total core number, we suggest total_core_number * 4)
 ```
 
 ## Known issues
