@@ -2,6 +2,7 @@ This page shows how to run a BigDL program, including
 * [Interactive Scala Shell](#interactive-scala-shell)
 * [Local Java Program (single node)](#local-java-program-single-node)
 * [Spark Program (local mode and cluster mode)](#spark-program-local-mode-and-cluster-mode)
+* Known issues
 
 ## Before running a BigDL program
 Before running a BigDL program, we first need to set proper environment variables.
@@ -44,6 +45,13 @@ For more details on the BigDL APIs, please refer to the [Programming Guide](http
 
 ## Spark Program (local mode and cluster mode)
 // TODO
+
+## Known issues
+* On CentOS 6 and 7, please increase the max user processes to a larger value (e.g., 514585); otherwise, you may see errors like "unable to create new native thread".
+
+* Currently, BigDL uses synchronous mini-batch SGD in model training, and it will launch a single Spark task (running in multi-threaded mode) on each worker (node) when processing a mini-batch.
+  * It is expected that each node (or container) has the same number of cores
+  * The mini-batch size is expected to be a multiple of ```nodeNum * coreNum```
 
 ## Next Steps
 * you can check out the [Document Page](https://github.com/intel-analytics/BigDL/wiki/Document) for more details (including Tutorials, Examples, Programming Guide, etc.)
