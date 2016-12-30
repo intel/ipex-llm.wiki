@@ -42,7 +42,7 @@ res9: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 For more details on the BigDL APIs, please refer to the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide).
 
 ## Local Java Program (single node)
-You may run the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) as a local Java program that runs on a single node (machine) as follows:
+You may run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) training, as a local Java program that runs on a single node (machine) as follows:
 
 1. Download the CIFAR-10 data from [here](https://www.cs.toronto.edu/%7Ekriz/cifar.html). Remember to choose the binary version.
 
@@ -72,7 +72,7 @@ You may run the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/sr
   * -b: The mini-batch size. It is expected that the mini-batch size is a multiple of `node_number * core_number`. In this example, `node_number` is 1 and the mini-batch size is suggested to be set to `core_number * 4`
 
 ## Spark Program (local mode and cluster mode)
-You can run the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) as a standard Spark program (running either in local mode or cluster mode) as follows:
+You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) training, as a standard Spark program (running either in local mode or cluster mode) as follows:
 
 1. Download the CIFAR-10 data from [here](https://www.cs.toronto.edu/%7Ekriz/cifar.html). Remember to choose the binary version.
 
@@ -80,8 +80,7 @@ You can run the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/sr
 
   ```bash
   ./dist/bin/bigdl.sh -- \
-  spark-submit --master MASTER \
-  --class com.intel.analytics.bigdl.models.vgg.Train \
+  spark-submit --class com.intel.analytics.bigdl.models.vgg.Train \
   dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar \
   --core core_number_per_node \
   --node node_number \
