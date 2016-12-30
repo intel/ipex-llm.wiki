@@ -54,7 +54,8 @@ com.intel.analytics.bigdl.models.vgg.Train \
 --core physical_core_number \
 --node 1 \
 --env local \
--f cifar10_folder
+-f cifar10_folder \
+-b batch_size
 ```
 
 In the above command:
@@ -66,6 +67,8 @@ In the above command:
 * --env: It can be local/spark. In this case, it is local
 
 * -f: folder where your put the cifar10 data set
+
+* -b: Batch size. The batch size should be divided by the core number. We suggest one core run 4 samples, which is batch size = core number * 4
 
 ## Spark Program (local mode and cluster mode)
 Steps to train a vgg model on Cifar10 dataset
@@ -95,7 +98,7 @@ In the above command:
 
 * -f: Where your put the cifar10 data set. Note that this is a local folder. Because cifar10 data set is small(about 120M), we just put it in a local folder and the data will be send from driver to workers.
 
-* -b: Batch size. The batch size should be divided by the total core number of the cluster.
+* -b: Batch size. The batch size should be divided by the total core number. We suggest one core run 4 samples, which is batch size = node number * core number * 4
 
 ## Known issues
 * On CentOS 6 and 7, please increase the max user processes to a larger value (e.g., 514585); otherwise, you may see errors like "unable to create new native thread".
