@@ -128,7 +128,7 @@ After importing ```com.intel.analytics.bigdl._``` and initializing the ```Engine
   }
 ```
 
-It then create ```DLClassifer```, a Spark ML pipelines [Transformer](https://spark.apache.org/docs/1.6.3/ml-pipeline.html#transformers) that predicts the input value based on the specified deep learning model:
+It then create ```DLClassifer``` (a Spark ML pipelines [Transformer](https://spark.apache.org/docs/1.6.3/ml-pipeline.html#transformers)) that predicts the input value based on the specified deep learning model:
 ```scala
   val model = loadModel(param)
   val valTrans = new DLClassifier()
@@ -141,7 +141,7 @@ It then create ```DLClassifer```, a Spark ML pipelines [Transformer](https://spa
     Array(param.batchSize, 3, imageSize, imageSize))
 ```
 
-After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/sparkml/DLClassifier.scala) loads the input images into a [DataFrame](https://spark.apache.org/docs/1.6.3/ml-guide.html#dataframe), and then predicts the class of each each image using the ```DLClassifer```:
+After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/imageclassification/ImagePredictor.scala)  loads the input images into a [DataFrame](https://spark.apache.org/docs/1.6.3/ml-guide.html#dataframe), and then predicts the class of each each image using the ```DLClassifer```:
 ```scala
   val valRDD = sc.parallelize(imageSet).repartition(partitionNum)
   val transf = RowToByteRecords() ->
