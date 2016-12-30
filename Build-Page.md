@@ -70,12 +70,9 @@ To build BigDL directly using Maven, run the command below:
 ```{r, engine='sh'}
 $ mvn clean package -DskipTests
 ```
-After that, you can find that the three jar packages in `PATH_To_BigDL`/target/, where `PATH_To_BigDL` is the path to the directory of the BigDL. They are:
-* **bigdl-0.1.0-SNAPSHOT.jar**: This is a jar package without any dependency
-* **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar**: This jar package contains all dependencies except Spark 
-* **bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar**: This jar package contains all dependencies including Spark 
+After that, you can find that the three jar packages in `PATH_To_BigDL`/target/, where `PATH_To_BigDL` is the path to the directory of the BigDL. 
 
-Similarly, to support Spark 2.0 and/or full build, you will need to pass `-P 2.0` and/or `-P full-build` to Maven.
+Note that the instructions will build BigDL with Spark 1.5.x or 1.6.x, and skip the build of native library code. Similarly, to support Spark 2.0 and/or full build, you will need to pass `-P 2.0` and/or `-P full-build` to Maven.
 
 ## Next Steps
 Once the build process is finished, you can check out the [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started) page
