@@ -1,8 +1,8 @@
 This page shows how to build simple deep learning programs using BigDL, including:
 
 1. [Training LeNet on MNIST](#training-lenet-on-mnist) - the "hello world" for deep learning
-2. [Working with Spark RDD transformations](#working-with-spark-rdd)
-3. [Working with Spark DataFrame and ML pipeline](#working-with-spark-dataframe-and-ml-pipeline)
+2. [Text Classification - Working with Spark RDD transformations](#text-classification---working-with-spark-rdd)
+3. [Image Classification - Working with Spark DataFrame and ML pipeline](#image-classification---working-with-spark-dataframe-and-ml-pipeline)
 
 ## Training LeNet on MNIST
 This tutorial is an explanation of what is happening in the [lenet](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet/Train.scala) example, which trains [LeNet](http://yann.lecun.com/exdb/lenet/) on the [MNIST data](http://yann.lecun.com/exdb/mnist/) using BigDL.
@@ -68,7 +68,7 @@ Finally (after optionally specifying the validation data and methods for the ```
     .optimize()
 ````
 
-## Working with Spark RDD
+## Text Classification - Working with Spark RDD
 This tutorial describes the [text_classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification) example, which builds a text classifier using a simple convolutional neural network (CNN) model.
 
 After importing ```com.intel.analytics.bigdl._``` and initializing the ```Engine```, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) broadcasts the pre-trained world embedding, and loads the input data using RDD tranformations, and randomly splits the processed data  (```vectorizedRdd```) into training data (```trainingRDD```) and validation data (```valRDD```):
@@ -109,7 +109,7 @@ After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/d
     .optimize()
 ````
 
-##Working with Spark DataFrame and ML pipeline
+##Image Classification - Working with Spark DataFrame and ML pipeline
 This tutorial describes the [image_classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/imageclassification) example, which loads a BigDL ([Inception](http://arxiv.org/abs/1409.4842)) model or Torch ([Resnet](https://arxiv.org/abs/1512.03385)) model that is trained on [ImageNet](http://image-net.org/download-images) data, and then applies the loaded model to predict the contents of a set of images using BigDL and Spark [ML pipeline](https://spark.apache.org/docs/1.6.3/ml-guide.html).
 
 After importing ```com.intel.analytics.bigdl._``` and initializing the ```Engine```, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/imageclassification/ImagePredictor.scala) first [loads](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/imageclassification/MlUtils.scala) the specified model:
