@@ -47,7 +47,7 @@ $ bash make-dist.sh -P 2.0
 
 Note that the instructions above will skip the build of native library code, and pulled the corresponding library from Maven Central. That the instructions above will skip the build of native library code, and pull the corresponding library from Maven Central. If you want to build the the native library code by yourself, follow the steps below:
 
-1.  Download and install [Intel Parallel Studio XE](https://software.intel.com/en-us/intel-parallel-studio-xe) in your Linux box.
+1.  Download and install [Intel Parallel Studio XE](https://software.intel.com//qualify-for-free-software/opensourcecontributor) in your Linux box.
 
 2.  Prepare MKL build environment as follows:
     ```{r, engine='sh'}
