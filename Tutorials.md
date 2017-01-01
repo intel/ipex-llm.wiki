@@ -1,8 +1,8 @@
 This page shows how to build simple deep learning programs using BigDL, including:
 
 1. [Training LeNet on MNIST](#training-lenet-on-mnist) - the "hello world" for deep learning
-2. [Text Classification - Working with Spark RDD transformations](#text-classification---working-with-spark-rdd)
-3. [Image Classification - Working with Spark DataFrame and ML pipeline](#image-classification---working-with-spark-dataframe-and-ml-pipeline)
+2. [Text Classification](#text-classification---working-with-spark-rdd) - working with Spark RDD transformations
+3. [Image Classification](#image-classification---working-with-spark-dataframe-and-ml-pipeline) - working with Spark DataFrame and ML pipeline
 
 ## Training LeNet on MNIST
 This tutorial is an explanation of what is happening in the [lenet](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet/Train.scala) example, which trains [LeNet](http://yann.lecun.com/exdb/lenet/) on the [MNIST data](http://yann.lecun.com/exdb/mnist/) using BigDL.
