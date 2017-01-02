@@ -6,14 +6,14 @@ This page shows how to run a BigDL program, including
 * [Next Steps](#next-steps)
 
 ## Before running a BigDL program
-Before running a BigDL program, we first need to set proper environment variables.
+Before running a BigDL program, you need to set proper environment variables first.
 
 ### Setting Environment Variables.
-To achieve high performance, BigDL uses Intel MKL and multi-threaded programming; therefore, you need to first set the environment variables by running the provided script in `PATH_To_BigDL`/scripts/bigdl.sh as follows:
+To achieve high performance, BigDL uses Intel MKL and multi-threaded programming; therefore, you need to first set the environment variables by running the provided script in `PATH_To_BigDL/scripts/bigdl.sh` as follows:
 ```{r, engine='sh'}
 $ source PATH_To_BigDL/scripts/bigdl.sh
 ```
-Alternatively, you can also use the `PATH_To_BigDL`/scripts/bigdl.sh script to launch your BigDL program; see the details below.
+Alternatively, you can also use the `PATH_To_BigDL/scripts/bigdl.sh` script to launch your BigDL program; see the details below.
 
 ## Interactive Scala shell
 You can quickly experiment with BigDL codes using the interactive Scala shell by running:
@@ -63,7 +63,7 @@ You may run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
 
   * --core: The number of _**physical**_ cores of your machine used in the training.
 
-  * --node: The number of nodes (machines) used in the training. As it is run as a local Java program, it is set to 1.
+  * --node: The number of nodes (machines) used in the training. As the example runs as a local Java program in this case, it is set to 1.
 
   * --env: Either "local" or "spark". In this case, it is set to "local"
 
@@ -72,7 +72,7 @@ You may run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
   * -b: The mini-batch size. It is expected that the mini-batch size is a multiple of `node_number * core_number`. In this example, `node_number` is 1 and the mini-batch size is suggested to be set to `core_number * 4`
 
 ## Spark Program (local mode and cluster mode)
-You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) training, as a standard Spark program (running either in local mode or cluster mode) as follows:
+You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) training, as a standard Spark program (running in either local mode or cluster mode) as follows:
 
 1. Download the CIFAR-10 data from [here](https://www.cs.toronto.edu/%7Ekriz/cifar.html). Remember to choose the binary version.
 
@@ -107,9 +107,9 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
 * Currently, BigDL uses synchronous mini-batch SGD in model training, and it will launch a single Spark task (running in multi-threaded mode) on each executor (or container) when processing a mini-batch.
   * It is expected that ```Engine.nodeNumber``` is set to the number of executors (or containers) in the cluster
   * It is expected that each executor (or container) has the same number of cores (```Engine.coreNumber```)
-  * The mini-batch size is expected to be a multiple of ```nodeNumber* coreNumber```
+  * The mini-batch size is expected to be a multiple of ```nodeNumber * coreNumber```
 
-* Currently, BigDl will load all the training and validation data into memory during training. You may encounter errors if when it runs out of memory.
+* Currently, BigDl will load all the training and validation data into memory during training. You may encounter errors if it runs out of memory.
 
 ## Next Steps
 * To learn how to create practical neural networks using BigDL in a couple of minutes, you can check out the [Tutorials Page](https://github.com/intel-analytics/BigDL/wiki/Tutorials)
