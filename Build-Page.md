@@ -54,6 +54,7 @@ The instructions above will build BigDL with Spark 1.5.x or 1.6.x; for Spark 2.0
 ```{r, engine='sh'}
 $ bash make-dist.sh -P 2.0
 ```
+It is highly recommended to use _**Java 8**_ when building for Spark 2.0; otherwise you may observed very poor performance.
 
 #### Full Build
 
@@ -85,7 +86,7 @@ $ mvn clean package -DskipTests
 ```
 After that, you can find that the three jar packages in `PATH_To_BigDL`/target/, where `PATH_To_BigDL` is the path to the directory of the BigDL. 
 
-Note that the instructions above will build BigDL with Spark 1.5.x or 1.6.x, and skip the build of native library code. Similarly, to support Spark 2.0 and/or full build, you will need to pass `-P 2.0` and/or `-P full-build` to Maven.
+Note that the instructions above will build BigDL with Spark 1.5.x or 1.6.x, and skip the build of native library code. Similarly, to support Spark 2.0 and/or full build, you will need to pass `-P 2.0` and/or `-P full-build` to Maven. (Again, it is highly recommended to use _**Java 8**_ when building for Spark 2.0; otherwise you may observed very poor performance.)
 
 ## Next Steps
 To learn how to run BigDL programs (as either a local Java program or a Spark program), you can check out the [Getting Started Page](https://github.com/intel-analytics/BigDL/wiki/Getting-Started).
