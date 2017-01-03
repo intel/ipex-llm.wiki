@@ -104,7 +104,7 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
 ## Known issues
 * On CentOS 6 and 7, please increase the max user processes to a larger value (e.g., 514585); otherwise, you may see errors like "unable to create new native thread".
 
-* You may observed very poor performance when running BigDL for Spark 2.0 with Java 7; it is highly recommended to use Java 8 when building BigDL for Spark 2.0.
+* You may observed very poor performance when running BigDL for Spark 2.0 with Java 7; it is highly recommended to use Java 8 when building and running BigDL for Spark 2.0.
 
 * Currently, BigDL uses synchronous mini-batch SGD in model training, and it will launch a single Spark task (running in multi-threaded mode) on each executor (or container) when processing a mini-batch.
   * It is expected that ```Engine.nodeNumber``` is set to the number of executors (or containers) in the cluster
