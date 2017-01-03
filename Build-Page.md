@@ -1,13 +1,25 @@
 ## Linking
-BigDL is available from Maven Central. You can use it in your applications by adding the following lines to your maven pom definition:
+Currently, BigDL is hosting on [SonaType](https://oss.sonatype.org/content/groups/public/com/intel/analytics/bigdl/). You can use it in your applications by adding the following lines to your maven pom definition:
 ```xml
 <dependency>
     <groupId>com.intel.analytics.bigdl</groupId>
     <artifactId>bigdl</artifactId>
     <version>0.1.0-SNAPSHOT</version>
 </dependency>
+...
+<repository>
+    <id>sonatype</id>
+    <name>sonatype repository</name>
+    <url>https://oss.sonatype.org/content/groups/public/</url>
+    <releases>
+        <enabled>true</enabled>
+    </releases>
+    <snapshots>
+        <enabled>true</enabled>
+    </snapshots>
+</repository>
 ```
-Note: the BigDL lib in Maven Central only supports Spark 1.5.x and 1.6.x; you will need to build BigDL yourself for Spark 2.0 support (see details below).
+Note: the BigDL lib in the repo only supports Spark 1.5.x and 1.6.x; you will need to build BigDL yourself for Spark 2.0 support (see details below).
 
 ## Download
 BigDL source code is available at [GitHub](https://github.com/intel-analytics/BigDL)
