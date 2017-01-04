@@ -58,7 +58,7 @@ It is highly recommended to use _**Java 8**_ when building for Spark 2.0; otherw
 
 #### Full Build
 
-Note that the instructions above will skip the build of native library code, and pulled the corresponding library from Maven Central. That the instructions above will skip the build of native library code, and pull the corresponding library from Maven Central. If you want to build the the native library code by yourself, follow the steps below:
+Note that the instructions above will skip the build of native library code, and pulled the corresponding library from Maven Central. If you want to build the the native library code by yourself, follow the steps below:
 
 1.  Download and install [Intel Parallel Studio XE](https://software.intel.com//qualify-for-free-software/opensourcecontributor) in your Linux box.
 
