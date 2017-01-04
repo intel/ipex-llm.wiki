@@ -113,7 +113,7 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
 
 * Currently, BigDl will load all the training and validation data into memory during training. You may encounter errors if it runs out of memory.
 
-* Please use default Java serializer instead of Kryo because of [Kryo Issue 341](https://github.com/EsotericSoftware/kryo/issues/341). The issue has been fixed in Kryo 4.0. However, Spark 2.0 uses Kryo 3.0.3.
+* On Spark 2.0, please use default Java serializer instead of Kryo because of [Kryo Issue 341](https://github.com/EsotericSoftware/kryo/issues/341). The issue has been fixed in Kryo 4.0. However, Spark 2.0 uses Kryo 3.0.3. Spark 1.5/1.6 doesn't suffer this problem.
 
 ## Next Steps
 * To learn how to create practical neural networks using BigDL in a couple of minutes, you can check out the [Tutorials Page](https://github.com/intel-analytics/BigDL/wiki/Tutorials)
