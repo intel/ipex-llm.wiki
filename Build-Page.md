@@ -54,7 +54,7 @@ The instructions above will build BigDL with Spark 1.5.x or 1.6.x; for Spark 2.0
 ```{r, engine='sh'}
 $ bash make-dist.sh -P spark_2.0
 ```
-Note that build with spark 1.5/1.6 will use scala 2.10 and build with spark 2.0 will use scala 2.11. Two profiles scala_2.10 and scala_2.11 allow you to modify this.
+Note that build with spark 1.5/1.6 will use scala 2.10 and build with spark 2.0 will use scala 2.11. Two profiles `scala_2.10` and `scala_2.11` allow you to modify this.
 
 It is highly recommended to use _**Java 8**_ when building for Spark 2.0; otherwise you may observed very poor performance.
 
