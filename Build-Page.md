@@ -89,7 +89,7 @@ $ mvn clean package -DskipTests
 ```
 After that, you can find that the three jar packages in `PATH_To_BigDL`/target/, where `PATH_To_BigDL` is the path to the directory of the BigDL. 
 
-Note that the instructions above will build BigDL with Spark 1.5.x or 1.6.x (using Scala 2.10), and skip the build of native library code. Similar, you may customize the default behaviors by passing the following parameters to maven:
+Note that the instructions above will build BigDL with Spark 1.5.x or 1.6.x (using Scala 2.10), and skip the build of native library code. Similarly, you may customize the default behaviors by passing the following parameters to maven:
 
  * `-P spark_2.0`: build for Spark 2.0 (using Scala 2.11). (Again, it is highly recommended to use _**Java 8**_ when running with Spark 2.0; otherwise you may observe very poor performance.)
  * `-P full-build`: full build
