@@ -39,7 +39,7 @@ res9: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 1.0     1.0
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x2]
 ```
-For more details on the BigDL APIs, please refer to the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide).
+For more details about the BigDL APIs, please refer to the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide).
 
 ## Local Java Program (single node)
 You may run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) training, as a local Java program that runs on a single node (machine) as follows:
@@ -104,14 +104,14 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
 ## Known issues
 * On CentOS 6 and 7, please increase the max user processes to a larger value (e.g., 514585); otherwise, you may see errors like "unable to create new native thread".
 
-* You may observed very poor performance when running BigDL for Spark 2.0 with Java 7; it is highly recommended to use Java 8 when building and running BigDL for Spark 2.0.
+* You may observe very poor performance when running BigDL for Spark 2.0 with Java 7; it is highly recommended to use Java 8 when building and running BigDL for Spark 2.0.
 
 * Currently, BigDL uses synchronous mini-batch SGD in model training, and it will launch a single Spark task (running in multi-threaded mode) on each executor (or container) when processing a mini-batch.
   * It is expected that ```Engine.nodeNumber``` is set to the number of executors (or containers) in the cluster
   * It is expected that each executor (or container) has the same number of cores (```Engine.coreNumber```)
   * The mini-batch size is expected to be a multiple of ```nodeNumber * coreNumber```
 
-* Currently, BigDl will load all the training and validation data into memory during training. You may encounter errors if it runs out of memory.
+* Currently, BigDL will load all the training and validation data into memory during training. You may encounter errors if it runs out of memory.
 
 * On Spark 2.0, please use default Java serializer instead of Kryo because of [Kryo Issue 341](https://github.com/EsotericSoftware/kryo/issues/341). The issue has been fixed in Kryo 4.0. However, Spark 2.0 uses Kryo 3.0.3. Spark 1.5/1.6 doesn't suffer this problem.
 
