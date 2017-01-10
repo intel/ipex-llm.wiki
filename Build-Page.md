@@ -50,13 +50,14 @@ After that, you can find a `dist` folder, which contains all the needed files to
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar**: This jar package contains all dependencies including Spark. 
 
 #### Build for Spark 2.0
-The instructions above will build BigDL with Spark 1.5.x or 1.6.x; for Spark 2.0, pass `-P spark_2.0` to the `make-dist.sh` script:
+The instructions above will build BigDL with Spark 1.5.x or 1.6.x (using Scala 2.10); to build for Spark 2.0 (which uses Scala 2.11 by default), pass `-P spark_2.0` to the `make-dist.sh` script:
 ```{r, engine='sh'}
 $ bash make-dist.sh -P spark_2.0
 ```
-Note that build with spark 1.5/1.6 will use scala 2.10 and build with spark 2.0 will use scala 2.11. Two profiles `scala_2.10` and `scala_2.11` allow you to modify this.
-
 It is highly recommended to use _**Java 8**_ when building for Spark 2.0; otherwise you may observe very poor performance.
+
+#### Build using Scala 2.10 or 2.11 ####
+By default, `make-dist.sh` uses Scala 2.10 for Spark 1.5.x or 1.6.x, and Scala 2.11 for Spark 2.0. To override the default behaviors, you can pass `-P scala_2.10` or `-P scala_2.11` to `make-dist.sh` as appropriate.
 
 #### Full Build
 
@@ -88,7 +89,7 @@ $ mvn clean package -DskipTests
 ```
 After that, you can find that the three jar packages in `PATH_To_BigDL`/target/, where `PATH_To_BigDL` is the path to the directory of the BigDL. 
 
-Note that the instructions above will build BigDL with Spark 1.5.x or 1.6.x, and skip the build of native library code. Similarly, to support Spark 2.0 and/or full build, you will need to pass `-P spark_2.0` and/or `-P full-build` to Maven. (Again, it is highly recommended to use _**Java 8**_ when building for Spark 2.0; otherwise you may observe very poor performance.)
+Note that the instructions above will build BigDL with Spark 1.5.x or 1.6.x (using Scala 2.0), and skip the build of native library code. Similarly, to support Spark 2.0 and/or full build, you will need to pass `-P spark_2.0` and/or `-P full-build` to Maven. (Again, it is highly recommended to use _**Java 8**_ when building for Spark 2.0; otherwise you may observe very poor performance.)
 
 ## Next Steps
 To learn how to run BigDL programs (as either a local Java program or a Spark program), you can check out the [Getting Started Page](https://github.com/intel-analytics/BigDL/wiki/Getting-Started).
