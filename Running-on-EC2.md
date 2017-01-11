@@ -49,7 +49,7 @@ You can refer to the [Inception v1](https://github.com/intel-analytics/BigDL/tre
 ```
 If the download fails with error "Unable to establish SSL connection." please check your network connection and retry this later.
 
-* Pass the location of the location of the downloaded images to the training, e.g.,
+* Pass the location of the location of the downloaded images (hdfs://HDFS-NAMENODE:9000/seq) to the training, e.g.,
 ```bash
 nohup bash ./run.example.sh --model inception-v1  \
          --spark-url spark://SPARK-MASTER:7077    \
