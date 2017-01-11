@@ -128,7 +128,7 @@ After importing ```com.intel.analytics.bigdl._``` and initializing the ```Engine
   }
 ```
 
-It then create ```DLClassifer``` (a Spark ML pipelines [Transformer](https://spark.apache.org/docs/1.6.3/ml-pipeline.html#transformers)) that predicts the input value based on the specified deep learning model:
+It then creates ```DLClassifer``` (a Spark ML pipelines [Transformer](https://spark.apache.org/docs/1.6.3/ml-pipeline.html#transformers)) that predicts the input value based on the specified deep learning model:
 ```scala
   val model = loadModel(param)
   val valTrans = new DLClassifier()
