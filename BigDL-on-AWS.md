@@ -34,6 +34,8 @@ BigDL provides one AMI "BigDL Client" for users which packaged with Oracle JDK 8
 ./download.sh ip-172-31-31-149 
 ```
 
+If the downloads fail with error "Unable to establish SSL connection." please check your network and retry this later.
+
 * Train: train inception: 
 ```bash
 nohup bash ./run.example.sh --model inception --class train --spark-url spark://ip-172-31-31-149.us-west-2.compute.internal:7077 --cores 32 --memory 200g --nodes 4 --batch-size 512 --learning-rate 0.0898 --hdfs-data-dir hdfs://ip-172-31-31-149:9000/seq > incep.log 2>&1 &
