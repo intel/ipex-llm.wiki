@@ -1,16 +1,14 @@
-# 1. AMI
+## 1. AMI
 To make it easier to try out BigDL examples on EC2, a public AMI for running BigDL examples is provided. It will automatically retrieve the latest BigDL package, download the necessary input data, and then run the specified BigDL example (using Java 8). The details of the public AMI are shown in the table below.
 
 |BigDL version |AMI version|Date        |AMI ID      |AMI Name         |
 |--------------|-----------|------------|------------|-----------------|
 |0.1.0-SNAPSHOT|0.1S       |Jan 10, 2017|ami-97bb09f7|BigDL Client 0.1S|
 
-# 2. Prepare Spark cluster
-* Start with Spark ec2 script, please refer to https://github.com/amplab/spark-ec2/tree/branch-2.0#launching-a-cluster
-* Start by hand:
-  - Launch several instances on AWS, configure their security groups so that Spark master and slaves can communicate with each other
-  - On master node, start Spark master by ./sbin/start-master.sh
-  - On all slave nodes, start Spark slave by ./sbin/start-slave.sh spark://master.internal.ip:7077
+## 2. Before You Start
+Before running the BigDL examples, you need to launch a Spark cluster on EC2; you may refer to https://github.com/amplab/spark-ec2 for more instructions.
+
+In addition, to run the Inception-v1 example, you also need to start a HDFS cluster on EC2 to store the input image data.
 
 # 3. Run BigDL examples
 ## Start all examples from one script "run.example.sh" with following parameters:
