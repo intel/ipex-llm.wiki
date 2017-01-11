@@ -7,6 +7,5 @@
   * [Tutorials](https://github.com/intel-analytics/BigDL/wiki/Tutorials)
   * [Examples](https://github.com/intel-analytics/BigDL/wiki/Examples)
   * [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide)
-  * [BigDL on AWS](https://github.com/intel-analytics/BigDL/wiki/BigDL-on-AWS)
   * [Configurations](https://github.com/intel-analytics/BigDL/wiki/Configurations)
   * [Known Issues](https://github.com/intel-analytics/BigDL/wiki/Getting-Started#known-issues)
