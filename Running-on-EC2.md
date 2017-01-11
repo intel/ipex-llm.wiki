@@ -32,7 +32,7 @@ You can run BigDL examples using the `run.example.sh` script in home directory o
   * `-f|--hdfs-data-dir` HDFS directory for the input images (for the "inception-v1" model training only)
 
 * Optional parameters:
-  * `-e|--max-epoch` the maximum number of epoch (i.e., going through all the input data once) used in the training; default to 90 if not specified
+  * `-e|--max-epoch` the maximum number of epochs (i.e., going through all the input data once) used in the training; default to 90 if not specified
 
   * `-p|--spark` by default the example will run with Spark 1.5 or 1.6; to use Spark 2.0, please specify "spark_2.0" here (it is highly recommended to use _**Java 8**_ when running BigDL for Spark 2.0, otherwise you may observe very poor performance)
 
