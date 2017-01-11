@@ -39,7 +39,7 @@ You can run BigDL examples using the `run.example.sh` script in home directory o
   * `-l|--learning-rate` by default the the example will use an initial learning rate of "0.01"; you can specify a different value here.
 
 After the training, you can check the log files and generated models in following path:
-* training log: /home/ubuntu/incep.log
+* training log: /home/ubuntu/incep.log (file name depends on which file you redirect ./run.example.sh's output)
 * models for lenet: /home/ubuntu/lenet_model/
 * models for vgg: /home/ubuntu/vgg_model/
 * models for inception-v1: /home/ubuntu/inception_model/
