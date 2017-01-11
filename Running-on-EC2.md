@@ -1,5 +1,5 @@
 ## 1. AMI
-To make it easier to try out BigDL examples on EC2, a public AMI for running BigDL examples is provided. It will automatically retrieve the latest BigDL package, download the necessary input data, and then run the specified BigDL example (using Java 8). The details of the public AMI are shown in the table below.
+To make it easier to try out BigDL examples on Spark using EC2, a public AMI is provided. It will automatically retrieve the latest BigDL package, download the necessary input data, and then run the specified BigDL example (using Java 8 on a Spark cluster). The details of the public AMI are shown in the table below.
 
 |BigDL version |AMI version|Date        |AMI ID      |AMI Name         |
 |--------------|-----------|------------|------------|-----------------|
@@ -11,19 +11,34 @@ Before running the BigDL examples, you need to launch a Spark cluster on EC2; yo
 In addition, to run the Inception-v1 example, you also need to start a HDFS cluster on EC2 to store the input image data.
 
 ## 3. Run BigDL examples
-You can run BigDL examples using the `run.example.sh` script with the following parameters
+You can run BigDL examples using the `run.example.sh` script in **TODO: LOCATION** with the following parameters:
 * Mandatory parameters:
-  * `-m|--model` which model to train, can be "lenet", "vgg", "inception-v1" and "perf"
+  * `-m|--model` which model to train, including
+    * lenet: train the [LeNet](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet) example
+    * vgg: train the [VGG] (https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) example
+    * inception-v1: train the [Inception v1](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception) example
+    * perf: test the training performance of [Inception v1](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception/Model.scala) model using dummy data
+
   * `-n|--nodes` number of Spark slave nodes
-  * `-s|--spark-url` Spark URL for submitting the example
+
+  * `-s|--spark-url` Spark cluster url for running the example
+
   * `-o|--cores` number of cores used on each node
+
   * `-r|--memory` memory used on each node, e.g. 200g
-  * `-b|--batch-size` batch size when training the model; it is expected to be a multiple of `nodes * cores`
+
+  * `-b|--batch-size` batch size when training the model; it is expected to be a multiple of "nodes * cores"
+
   * `-f|--hdfs-data-dir` HDFS directory for the input images (for the inceptionv1 model training only)
+
 * Optional parameters:
   * `-e|--max-epoch` the maximum number of epoch (i.e., going through all the input data once) used in the training
-  * `-p|--spark` by default the example will run with Spark 1.5 or 1.6; to use Spark 2.0, please specify "spark_2.0" here
+
+  * `-p|--spark` by default the example will run with Spark 1.5 or 1.6; to use Spark 2.0, please specify "spark_2.0" here (it is highly recommended to use _**Java 8**_ when running BigDL for Spark 2.0, otherwise you may observer very poor performance)
+
   * `-l|--learning-rate` by default the the example will use an initial learning rate of "0.01"; you can specify a different value here.
+
+After the training, you can check the log files and generated models in **TODO: LOCATION**
 
 ## Run inception train with Spark 1.6.3 using small data set
 (run this only if you just want to know the throughput, full data set please follow BigDL wiki to prepare data)
@@ -31,7 +46,6 @@ You can run BigDL examples using the `run.example.sh` script with the following 
 ```bash
 ./download.sh ip-172-31-31-149 
 ```
-
 If the downloads fail with error "Unable to establish SSL connection." please check your network and retry this later.
 
 * Train: train inception: 
