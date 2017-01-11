@@ -11,7 +11,7 @@ Before running the BigDL examples, you need to launch a Spark cluster on EC2; yo
 In addition, to run the Inception-v1 example, you also need to start a HDFS cluster on EC2 to store the input image data.
 
 ## 3. Run BigDL examples
-You can run BigDL examples using the `run.example.sh` script in **TODO: LOCATION** with the following parameters:
+You can run BigDL examples using the `run.example.sh` script in home directory of your BigDL Client instance (e.g. /home/ubuntu/) with the following parameters:
 * Mandatory parameters:
   * `-m|--model` which model to train, including
     * lenet: train the [LeNet](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet) example
@@ -38,7 +38,11 @@ You can run BigDL examples using the `run.example.sh` script in **TODO: LOCATION
 
   * `-l|--learning-rate` by default the the example will use an initial learning rate of "0.01"; you can specify a different value here.
 
-After the training, you can check the log files and generated models in **TODO: LOCATION**
+After the training, you can check the log files and generated models in following path:
+* training log: /home/ubuntu/incep.log
+* models for lenet: /home/ubuntu/lenet_model/
+* models for vgg: /home/ubuntu/vgg_model/
+* models for inception-v1: /home/ubuntu/inception_model/
 
 ## Prepare input images for Inception v1
 You can refer to the [Inception v1](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception) example to prepare [ImageNet](http://image-net.org/index) data for the example. In addition, you can optionally download just a small set of images (with dummy labels) to run the example as follows, which can be useful if you only want to try it out to see the training throughput on a Spark cluster.
