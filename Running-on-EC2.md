@@ -10,21 +10,20 @@ Before running the BigDL examples, you need to launch a Spark cluster on EC2; yo
 
 In addition, to run the Inception-v1 example, you also need to start a HDFS cluster on EC2 to store the input image data.
 
-# 3. Run BigDL examples
-## Start all examples from one script "run.example.sh" with following parameters:
-Mandatory parameters:
-* -m|--model) model to train, can be "lenet, vgg, inceptionv1 and perf"
-* -n|--nodes) number of Spark slave nodes
-* -s|--spark-url) Spark URL for submitting the example
-* -o|--cores) number of cores used on each node
-* -r|--memory) memory used on each node, e.g. 200g
-* -b|--batch-size) batch size when training the model; it is expected to be a multiple of `nodes * cores`
-* -f|--hdfs-data-dir) HDFS directory for the input images (for the inceptionv1 model training only)
-
-Optional parameters:
-* -e|--max-epoch) the maximum number of epoch (i.e., going through all the input data once) used in the training
-* -p|--spark) by default the example will run with Spark 1.5 or 1.6; to use Spark 2.0, please specify "spark_2.0" here
-* -l|--learning-rate) by default the the example will use an initial learning rate of "0.01"; you can specify a different value here.
+## 3. Run BigDL examples
+You can run BigDL examples using the `run.example.sh` script with the following parameters
+* Mandatory parameters:
+  * `-m|--model` which model to train, can be "lenet", "vgg", "inception-v1" and "perf"
+  * `-n|--nodes` number of Spark slave nodes
+  * `-s|--spark-url` Spark URL for submitting the example
+  * `-o|--cores` number of cores used on each node
+  * `-r|--memory` memory used on each node, e.g. 200g
+  * `-b|--batch-size` batch size when training the model; it is expected to be a multiple of `nodes * cores`
+  * `-f|--hdfs-data-dir` HDFS directory for the input images (for the inceptionv1 model training only)
+* Optional parameters:
+  * `-e|--max-epoch` the maximum number of epoch (i.e., going through all the input data once) used in the training
+  * `-p|--spark` by default the example will run with Spark 1.5 or 1.6; to use Spark 2.0, please specify "spark_2.0" here
+  * `-l|--learning-rate` by default the the example will use an initial learning rate of "0.01"; you can specify a different value here.
 
 ## Run inception train with Spark 1.6.3 using small data set
 (run this only if you just want to know the throughput, full data set please follow BigDL wiki to prepare data)
