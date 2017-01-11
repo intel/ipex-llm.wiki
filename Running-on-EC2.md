@@ -5,7 +5,7 @@ To make it easier to try out BigDL examples on Spark using EC2, a public AMI is 
 |--------------|-----------|------------|------------|-----------------|
 |0.1.0-SNAPSHOT|0.1S       |Jan 11, 2017|ami-2552e045|BigDL Client 0.1S|
 
-Please note that is is highly recommended to run BigDL using EC2 instances with Xeon E5 v3 or v4 processors.
+Please note that it is highly recommended to run BigDL using EC2 instances with Xeon E5 v3 or v4 processors.
 
 ## 2. Before You Start
 Before running the BigDL examples, you need to launch a Spark cluster on EC2 (you may refer to https://github.com/amplab/spark-ec2 for more instructions). In addition, to run the Inception-v1 example, you also need to start a HDFS cluster on EC2 to store the input image data.
