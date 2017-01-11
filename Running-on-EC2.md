@@ -40,84 +40,21 @@ You can run BigDL examples using the `run.example.sh` script in **TODO: LOCATION
 
 After the training, you can check the log files and generated models in **TODO: LOCATION**
 
-## Run inception train with Spark 1.6.3 using small data set
-(run this only if you just want to know the throughput, full data set please follow BigDL wiki to prepare data)
-* Download and prepare data: (where ip-172-31-31-149 is the HDFS namenode hostname)
-```bash
-./download.sh ip-172-31-31-149 
-```
-If the downloads fail with error "Unable to establish SSL connection." please check your network and retry this later.
+## Prepare input images for Inception v1
+You can refer to the [Inception v1](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception) example to prepare [ImageNet](http://image-net.org/index) data for the example. In addition, you can optionally download a small set of images (with dummy labels) to run the example as follows, which can be useful if you only want to try it out to see the training throughput on a Spark cluster.
 
-* Train: train inception: 
+* Download and prepare the input image data:
 ```bash
-nohup bash ./run.example.sh --model inception --class train --spark-url spark://ip-172-31-31-149.us-west-2.compute.internal:7077 --cores 32 --memory 200g --nodes 4 --batch-size 512 --learning-rate 0.0898 --hdfs-data-dir hdfs://ip-172-31-31-149:9000/seq > incep.log 2>&1 &
+./download.sh $HDFS-NAMENODE
 ```
+If the download fails with error "Unable to establish SSL connection." please check your network connection and retry this later.
 
-* View throughput: 
+* Pass the location of the location of the downloaded images to the training, e.g.,
 ```bash
-cat incep.log | egrep -o "Throughput is [0-9.]+" | awk '{ tn = tn + $3; c = c + 1;  } END {print "Average", tn/c,  c; }'
-```
-
-## Run inception train and test with Spark 2.0.2 using full data set
-* Prepare data by [inception example doc](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception)
-* Upload data to HDFS
-```bash
-$HADOOP_HOME/bin/hadoop fs -mkdir -p /imagenet/
-$HADOOP_HOME/bin/hadoop fs -copyFromLocal imagenet/* /imagenet/
-```
-
-* Train: train inception
-```bash
-nohup bash ./run.example.sh --spark 2 --model inception --class train --spark-url spark://ip-172-31-31-149.us-west-2.compute.internal:7077 --cores 32 --memory 200g --nodes 16 --batch-size 2048 --learning-rate 0.0898 --hdfs-data-dir hdfs://ip-172-31-31-149:9000/imagenet > incep.log 2>&1 &
-```
-
-* Test: test inception
-```bash
-./run.example.sh --spark 2 --model inception --class test --spark-url spark://ip-172-31-31-149.us-west-2.compute.internal:7077 --cores 32 --memory 200g --nodes 16 --batch-size 2048 --hdfs-data-dir hdfs://ip-172-31-31-149:9000/imagenet --trained-model ./model/model.8989 > test.log 2>&1
-```
-where ./model/model.8989 is the latest model trained at step "Train: train inception"
-
-* View throughput: 
-```bash
-cat incep.log | egrep -o "Throughput is [0-9.]+" | awk '{ tn = tn + $3; c = c + 1;  } END {print "Average", tn/c,  c; }'
-```
-
-## other example
-```bash
-ME=./run.example.sh
-```
-
-* train lenet: 
-```bash
-$ME --model lenet --class train --spark-url spark://10.0.0.1:7077 --cores 32 --memory 200g --nodes 4 --batch-size 512
-```
-
-* test lenet:
-```bash
-$ME --model lenet --class test --spark-url spark://10.0.0.1:7077 --cores 32 --memory 200g --nodes 4 --batch-size 512 --trained-model ./model/model.8989
-```
-
-* train vgg:
-```bash
-$ME --model vgg --class train --spark-url spark://10.0.0.1:7077 --cores 32 --memory 200g --nodes 4 --batch-size 512
-```
-
-* test vgg:
-```bash
-$ME --model vgg --class test --spark-url spark://10.0.0.1:7077 --cores 32 --memory 200g --nodes 4 --batch-size 512 --trained-model ./model/model.8989
-```
-
-* train inception:
-```bash
-$ME --model inception --class train spark://10.0.0.1:7077 --cores 32 --memory 200g --nodes 16 --batch-size 2048 --learning-rate 0.0898 --hdfs-data-dir hdfs://10.0.0.1:9000/imagenet"
-```
-
-* test inception:
-```bash
-$ME --model inception --class test spark://10.0.0.1:7077 --cores 32 --memory 200g --nodes 16 --batch-size 2048 --hdfs-data-dir hdfs://10.0.0.1:9000/imagenet --trained-model ./model/model.8989
-```
-
-* run inception performance:
-```bash
-$ME --model perf --spark-url spark://10.0.0.1:7077 --cores 32 --memory 200g --nodes 4
+nohup bash ./run.example.sh --model inception-v1  \
+         --spark-url spark://SPARK-MASTER:7077    \
+         --nodes 4 --cores 32 --memory 200g       \
+         --batch-size 512 --learning-rate 0.0898  \
+         --hdfs-data-dir hdfs://HDFS-NAMENODE:9000/seq \
+         > incep.log 2>&1 &
 ```
