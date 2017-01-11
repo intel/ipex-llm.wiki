@@ -15,14 +15,16 @@ BigDL provides one AMI "BigDL Client" for users which packaged with Oracle JDK 8
 
 # 3. Run BigDL examples
 ## Start all examples from one script "run.example.sh" with following parameters:
+Mandatory parameters:
 * -m|--model) model to train, can be "lenet, vgg, inceptionv1 and perf"
 * -n|--nodes) number of Spark slave nodes
 * -s|--spark-url) Spark URL for submitting the example
 * -o|--cores) number of cores used on each node
 * -r|--memory) memory used on each node, e.g. 200g
 * -b|--batch-size) batch size when training the model; it is expected to be a multiple of `nodes * cores`
+* -f|--hdfs-data-dir) HDFS directory for the input images (for the inceptionv1 model training only)
 
-* -f|--hdfs-data-dir) HDFS directory for the input images used in the inceptionv1 model
+Optional parameters:
 * -e|--max-epoch) the maximum number of epoch (i.e., going through all the input data once) used in the training
 * -p|--spark) by default the example will run with Spark 1.5 or 1.6; to use Spark 2.0, please specify "spark_2.0" here
 * -l|--learning-rate) by default the the example will use an initial learning rate of "0.01"; you can specify a different value here.
