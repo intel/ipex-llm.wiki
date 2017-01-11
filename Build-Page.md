@@ -81,6 +81,29 @@ Note that the instructions above will skip the build of native library code, and
    $ bash make-dist.sh -P full-build
    ```
 
+#### Build on macOS
+
+To build and run BigDL on macOS, simply pass `-P mac` to the `make-dist.sh` script:
+```{r, engine='sh'}
+$ bash make-dist.sh -P mac
+```
+
+If you want to build BigDL on macOS, then run the jar packages on Linux, just run the basic script:
+```{r, engine='sh'}
+$ bash make-dist.sh
+```
+
+To do a full build on mac, you need to install Intel® Parallel Studio XE Composer Edition for C++ OS X, then set the icc and mkl environment and run the script:
+
+```{r, engine='sh'}
+$ source <install-dir>/bin/compilervars.sh intel64
+$ source PATH_TO_MKL/bin/mklvars.sh intel64
+```
+
+```{r, engine='sh'}
+$ bash make-dist.sh -P full-build -P mac
+```
+
 ### Build with Maven
 To build BigDL directly using Maven, run the command below:
 
