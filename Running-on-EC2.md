@@ -15,17 +15,17 @@ BigDL provides one AMI "BigDL Client" for users which packaged with Oracle JDK 8
 
 # 3. Run BigDL examples
 ## Start all examples from one script "run.example.sh" with following parameters:
-* -p|--spark) spark version to use, only can be "1" or "2" representing "1.6.3" and "2.0.2"
-* -m|--model) model to use, can be "lenet, vgg, inception and perf"
-* -c|--class) is it "train" model or "test" model
-* -s|--spark-url) Spark URL for submitting examples
+* -m|--model) model to train, can be "lenet, vgg, inceptionv1 and perf"
+* -n|--nodes) number of Spark slave nodes
+* -s|--spark-url) Spark URL for submitting the example
 * -o|--cores) number of cores used on each node
 * -r|--memory) memory used on each node, e.g. 200g
-* -n|--nodes) number of Spark slave nodes
-* -b|--batch-size) batch size when training model
-* -t|--trained-model) saved trained model when testing model, when model training is over, a model file like "model.8899" will be saved
-* -l|--learning-rate) learning rate when training inception model
-* -f|--hdfs-data-dir) data input for inception model on HDFS
+* -b|--batch-size) batch size when training the model; it is expected to be a multiple of `nodes * cores`
+
+* -f|--hdfs-data-dir) HDFS directory for the input images used in the inceptionv1 model
+* -e|--max-epoch) the maximum number of epoch (i.e., going through all the input data once) used in the training
+* -p|--spark) by default the example will run with Spark 1.5 or 1.6; to use Spark 2.0, please specify "spark_2.0" here
+* -l|--learning-rate) by default the the example will use an initial learning rate of "0.01"; you can specify a different value here.
 
 ## Run inception train with Spark 1.6.3 using small data set
 (run this only if you just want to know the throughput, full data set please follow BigDL wiki to prepare data)
