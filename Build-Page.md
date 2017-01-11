@@ -104,6 +104,11 @@ $ source PATH_TO_MKL/bin/mklvars.sh intel64
 $ bash make-dist.sh -P full-build -P mac
 ```
 
+To upload mkl-java-mac.jar, go to `/BigDL/native/jni/`, run the command:
+```{r, engine='sh'}
+$ mvn clean deploy -P mac
+```
+
 ### Build with Maven
 To build BigDL directly using Maven, run the command below:
 
