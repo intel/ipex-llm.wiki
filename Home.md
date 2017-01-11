@@ -3,6 +3,7 @@
 * [Document](https://github.com/intel-analytics/BigDL/wiki/Document)
   * [Build Page](https://github.com/intel-analytics/BigDL/wiki/Build-Page)
   * [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started)
+  * [Running on EC2](https://github.com/intel-analytics/BigDL/wiki/Running-on-EC2)
   * [Tutorials](https://github.com/intel-analytics/BigDL/wiki/Tutorials)
   * [Examples](https://github.com/intel-analytics/BigDL/wiki/Examples)
   * [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide)
