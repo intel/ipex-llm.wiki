@@ -5,23 +5,23 @@ To make it easier to try out BigDL examples on Spark using EC2, a public AMI is 
 |--------------|-----------|------------|------------|-----------------|
 |0.1.0-SNAPSHOT|0.1S       |Jan 11, 2017|ami-2552e045|BigDL Client 0.1S|
 
-## 2. Before You Start
-Before running the BigDL examples, you need to launch a Spark cluster on EC2; you may refer to https://github.com/amplab/spark-ec2 for more instructions.
+Please note that is is highly recommended to run BigDL using EC2 instances with Xeon E5 v3 or v4 processors.
 
-In addition, to run the Inception-v1 example, you also need to start a HDFS cluster on EC2 to store the input image data.
+## 2. Before You Start
+Before running the BigDL examples, you need to launch a Spark cluster on EC2 (you may refer to https://github.com/amplab/spark-ec2 for more instructions). In addition, to run the Inception-v1 example, you also need to start a HDFS cluster on EC2 to store the input image data.
 
 ## 3. Run BigDL examples
-You can run BigDL examples using the `run.example.sh` script in home directory of your BigDL Client instance (e.g. /home/ubuntu/) with the following parameters:
+You can run BigDL examples using the `run.example.sh` script in home directory of your BigDL Client instance (e.g. `/home/ubuntu/`) with the following parameters:
 * Mandatory parameters:
   * `-m|--model` which model to train, including
     * lenet: train the [LeNet](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet) example
     * vgg: train the [VGG] (https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) example
     * inception-v1: train the [Inception v1](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception) example
-    * perf: test the training performance of [Inception v1](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception/Model.scala) model using dummy data
-
-  * `-n|--nodes` number of Spark slave nodes
+    * perf: test the throughput of training using [Inception v1](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception/Model.scala) model with dummy data
 
   * `-s|--spark-url` Spark cluster url for running the example
+
+  * `-n|--nodes` number of Spark slave nodes
 
   * `-o|--cores` number of cores used on each node
 
@@ -29,22 +29,18 @@ You can run BigDL examples using the `run.example.sh` script in home directory o
 
   * `-b|--batch-size` batch size when training the model; it is expected to be a multiple of "nodes * cores"
 
-  * `-f|--hdfs-data-dir` HDFS directory for the input images (for the inceptionv1 model training only)
+  * `-f|--hdfs-data-dir` HDFS directory for the input images (for the "inception-v1" model training only)
 
 * Optional parameters:
   * `-e|--max-epoch` the maximum number of epoch (i.e., going through all the input data once) used in the training; default to 90 if not specified
 
-  * `-p|--spark` by default the example will run with Spark 1.5 or 1.6; to use Spark 2.0, please specify "spark_2.0" here (it is highly recommended to use _**Java 8**_ when running BigDL for Spark 2.0, otherwise you may observer very poor performance)
+  * `-p|--spark` by default the example will run with Spark 1.5 or 1.6; to use Spark 2.0, please specify "spark_2.0" here (it is highly recommended to use _**Java 8**_ when running BigDL for Spark 2.0, otherwise you may observe very poor performance)
 
-  * `-l|--learning-rate` by default the the example will use an initial learning rate of "0.01"; you can specify a different value here.
+  * `-l|--learning-rate` by default the the example will use an initial learning rate of "0.01"; you can specify a different value here
 
-After the training, you can check the log files and generated models in following path:
-* training log: /home/ubuntu/incep.log (file name depends on which file you redirect ./run.example.sh's output)
-* models for lenet: /home/ubuntu/lenet_model/
-* models for vgg: /home/ubuntu/vgg_model/
-* models for inception-v1: /home/ubuntu/inception_model/
+After the training, you can check the log files and generated models in the home directory (e.g., `/home/ubuntu/`).
 
-## Prepare input images for Inception v1
+### Training the Inception v1 model
 You can refer to the [Inception v1](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception) example to prepare [ImageNet](http://image-net.org/index) data for the example. In addition, you can optionally download just a small set of images (with dummy labels) to run the example as follows, which can be useful if you only want to try it out to see the training throughput on a Spark cluster.
 
 * Download and prepare the input image data (a subset of the [Flickr Style](http://sergeykarayev.com/files/1311.3715v3.pdf) data)
@@ -63,7 +59,7 @@ nohup bash ./run.example.sh --model inception-v1  \
          > incep.log 2>&1 &
 ```
 
-* View output of the training in the log file generated at previous step,
+* View output of the training in the log file generated by the previous step:
 ```bash
 $ tail -f incep.log
 2017-01-10 10:03:55 INFO  DistriOptimizer$:241 - [Epoch 1 0/5000][Iteration 1][Wall Clock XXX] Train 512 in XXXseconds. Throughput is XXX records/second. Loss is XXX.
