@@ -49,6 +49,11 @@ After that, you can find a `dist` folder, which contains all the needed files to
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar**: This jar package contains all dependencies except Spark.
 * **dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar**: This jar package contains all dependencies including Spark. 
 
+#### Build for macOS
+The instructions above will only build for Linux. To build BigDL for macOS, pass `-P mac` to the `make-dist.sh` script as follows:
+```{r, engine='sh'}
+$ bash make-dist.sh -P mac
+```
 #### Build for Spark 2.0
 The instructions above will build BigDL with Spark 1.5.x or 1.6.x (using Scala 2.10); to build for Spark 2.0 (which uses Scala 2.11 by default), pass `-P spark_2.0` to the `make-dist.sh` script:
 ```{r, engine='sh'}
@@ -65,8 +70,9 @@ Note that the instructions above will skip the build of native library code, and
 
 1.  Download and install [Intel Parallel Studio XE](https://software.intel.com//qualify-for-free-software/opensourcecontributor) in your Linux box.
 
-2.  Prepare MKL build environment as follows:
+2.  Prepare build environment as follows:
     ```{r, engine='sh'}
+    $ source <install-dir>/bin/compilervars.sh intel64
     $ source PATH_TO_MKL/bin/mklvars.sh intel64
     ```
     where the `PATH_TO_MKL` is the installation directory of the MKL.
@@ -81,34 +87,6 @@ Note that the instructions above will skip the build of native library code, and
    $ bash make-dist.sh -P full-build
    ```
 
-#### Build on macOS
-
-To build and run BigDL on macOS, simply pass `-P mac` to the `make-dist.sh` script:
-```{r, engine='sh'}
-$ bash make-dist.sh -P mac
-```
-
-If you want to build BigDL on macOS, then run the jar packages on Linux, just run the basic script:
-```{r, engine='sh'}
-$ bash make-dist.sh
-```
-
-To do a full build on mac, you need to install Intel® Parallel Studio XE Composer Edition for C++ OS X, then set the icc and mkl environment and run the script:
-
-```{r, engine='sh'}
-$ source <install-dir>/bin/compilervars.sh intel64
-$ source PATH_TO_MKL/bin/mklvars.sh intel64
-```
-
-```{r, engine='sh'}
-$ bash make-dist.sh -P full-build -P mac
-```
-
-To upload mkl-java-mac.jar, go to `/BigDL/native/jni/`, run the command:
-```{r, engine='sh'}
-$ mvn clean deploy -P mac
-```
-
 ### Build with Maven
 To build BigDL directly using Maven, run the command below:
 
@@ -117,8 +95,9 @@ $ mvn clean package -DskipTests
 ```
 After that, you can find that the three jar packages in `PATH_To_BigDL`/target/, where `PATH_To_BigDL` is the path to the directory of the BigDL. 
 
-Note that the instructions above will build BigDL with Spark 1.5.x or 1.6.x (using Scala 2.10), and skip the build of native library code. Similarly, you may customize the default behaviors by passing the following parameters to maven:
+Note that the instructions above will build BigDL with Spark 1.5.x or 1.6.x (using Scala 2.10) for Linux, and skip the build of native library code. Similarly, you may customize the default behaviors by passing the following parameters to maven:
 
+ * `-P mac`: build for maxOS
  * `-P spark_2.0`: build for Spark 2.0 (using Scala 2.11). (Again, it is highly recommended to use _**Java 8**_ when running with Spark 2.0; otherwise you may observe very poor performance.)
  * `-P full-build`: full build
  * `-P scala_2.10` (or `-P scala_2.11`): build using Scala 2.10 (or Scala 2.11) 
