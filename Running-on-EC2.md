@@ -48,13 +48,6 @@ nohup bash ./run.example.sh --model inception --class train --spark-url spark://
 cat incep.log | egrep -o "Throughput is [0-9.]+" | awk '{ tn = tn + $3; c = c + 1;  } END {print "Average", tn/c,  c; }'
 ```
 
-Expected inception performance on AWS:
-
-|Instance type|Number of nodes|Range of throughput (img/sec)|Average throughput (img/sec)|
-|-------------|---------------|-----------------------------|----------------------------|
-|m4.16xlarge  |4              |210 ~ 258                    |226.664                     |
-|m4.10xlarge  |4              |162 ~ 208                    |178.463                     |
-
 ## Run inception train and test with Spark 2.0.2 using full data set
 * Prepare data by [inception example doc](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception)
 * Upload data to HDFS
