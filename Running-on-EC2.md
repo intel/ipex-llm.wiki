@@ -1,6 +1,5 @@
-
 # 1. AMI
-BigDL provides one AMI "BigDL Client" for users which packaged with Oracle JDK 8 and run.example.sh script, users can launch BigDL examples easily
+To make it easier to try out BigDL examples on EC2, a public AMI for running BigDL examples is provided. It will automatically retrieve the latest BigDL package, download the necessary input data, and then run the specified BigDL example (using Java 8). The details of the public AMI are shown in the table below.
 
 |BigDL version |AMI version|Date        |AMI ID      |AMI Name         |
 |--------------|-----------|------------|------------|-----------------|
