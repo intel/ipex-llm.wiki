@@ -1,3 +1,14 @@
+* [Linking](#linking)
+* [Download](#download)
+* [Build](#build)
+  * [Build with `make-dist.sh`](#build-with-make-distsh)
+    * [Build for macOS](#build-for-macos)
+    * [Build for Spark 2.0](#build-for-spark-20)
+    * [Build using Scala 2.10 or 2.11](#build-using-scala-210-or-211)
+    * [Full Build](#full-build)
+  * [Build with Maven](#build-with-maven)
+* [Next Steps](#next-steps)
+
 ## Linking
 Currently, BigDL is hosting on [SonaType](https://oss.sonatype.org/content/groups/public/com/intel/analytics/bigdl/). You can use it in your applications by adding the following lines to your maven pom definition:
 ```xml
