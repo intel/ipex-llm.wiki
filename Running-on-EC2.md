@@ -3,7 +3,7 @@ To make it easier to try out BigDL examples on Spark using EC2, a public AMI is 
 
 |BigDL version |AMI version|Date        |AMI ID      |AMI Name         |
 |--------------|-----------|------------|------------|-----------------|
-|0.1.0-SNAPSHOT|0.1S       |Jan 10, 2017|ami-97bb09f7|BigDL Client 0.1S|
+|0.1.0-SNAPSHOT|0.1S       |Jan 11, 2017|ami-2552e045|BigDL Client 0.1S|
 
 ## 2. Before You Start
 Before running the BigDL examples, you need to launch a Spark cluster on EC2; you may refer to https://github.com/amplab/spark-ec2 for more instructions.
