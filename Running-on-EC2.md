@@ -17,7 +17,7 @@ You can run BigDL examples using the `run.example.sh` script in home directory o
     * lenet: train the [LeNet](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet) example
     * vgg: train the [VGG] (https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) example
     * inception-v1: train the [Inception v1](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception) example
-    * perf: test the training throughput using the [Inception v1](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception/Model.scala) model with dummy data
+    * perf: test the training speed using the [Inception v1](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception/Model.scala) model with dummy data
 
   * `-s|--spark-url` Spark cluster url for running the example
 
@@ -41,7 +41,7 @@ You can run BigDL examples using the `run.example.sh` script in home directory o
 After the training, you can check the log files and generated models in the home directory (e.g., `/home/ubuntu/`).
 
 ### Training the Inception v1 model
-You can refer to the [Inception v1](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception) example to prepare [ImageNet](http://image-net.org/index) data for the example. In addition, you can optionally download just a small set of images (with dummy labels) to run the example as follows, which can be useful if you only want to try it out to see the training throughput on a Spark cluster.
+You can refer to the [Inception v1](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception) example to prepare [ImageNet](http://image-net.org/index) data for the example. In addition, you can optionally download just a small set of images (with dummy labels) to run the example as follows, which can be useful if you only want to try it out to see the training speed on a Spark cluster.
 
 * Download and prepare the input image data (a subset of the [Flickr Style](http://sergeykarayev.com/files/1311.3715v3.pdf) data)
 
