@@ -106,14 +106,14 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
 
 * You may observe very poor performance when running BigDL for Spark 2.0 with Java 7; it is highly recommended to use Java 8 when building and running BigDL for Spark 2.0.
 
+* On Spark 2.0, please use default Java serializer instead of Kryo because of [Kryo Issue 341](https://github.com/EsotericSoftware/kryo/issues/341). The issue has been fixed in Kryo 4.0. However, Spark 2.0 uses Kryo 3.0.3. Spark 1.5 and 1.6 do not have this problem.
+
 * Currently, BigDL uses synchronous mini-batch SGD in model training, and it will launch a single Spark task (running in multi-threaded mode) on each executor (or container) when processing a mini-batch.
   * It is expected that ```Engine.nodeNumber``` is set to the number of executors (or containers) in the cluster
   * It is expected that each executor (or container) has the same number of cores (```Engine.coreNumber```)
   * The mini-batch size is expected to be a multiple of ```nodeNumber * coreNumber```
 
 * Currently, BigDL will load all the training and validation data into memory during training. You may encounter errors if it runs out of memory.
-
-* On Spark 2.0, please use default Java serializer instead of Kryo because of [Kryo Issue 341](https://github.com/EsotericSoftware/kryo/issues/341). The issue has been fixed in Kryo 4.0. However, Spark 2.0 uses Kryo 3.0.3. Spark 1.5/1.6 doesn't suffer this problem.
 
 ## Next Steps
 * To learn how to create practical neural networks using BigDL in a couple of minutes, you can check out the [Tutorials Page](https://github.com/intel-analytics/BigDL/wiki/Tutorials)
