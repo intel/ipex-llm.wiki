@@ -1,3 +1,4 @@
+This page shows how to install and build BigDL (on both Linux and macOS), including:
 * [Linking](#linking)
 * [Download](#download)
 * [Build](#build)
