@@ -19,7 +19,7 @@ You can run BigDL examples using the `run.example.sh` script in home directory o
     * inception-v1: train the [Inception v1](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception) example
     * perf: test the training speed using the [Inception v1](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/models/inception/Model.scala) model with dummy data
 
-  * `-s|--spark-url` Spark cluster url for running the example
+  * `-s|--spark-url` the master URL for the Spark cluster
 
   * `-n|--nodes` number of Spark slave nodes
 
