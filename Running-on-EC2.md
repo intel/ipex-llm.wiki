@@ -56,7 +56,7 @@ You can refer to the [Inception v1](https://github.com/intel-analytics/BigDL/tre
   ```
   After the download completes, the downloaded images are stored in `hdfs://HDFS-NAMENODE:9000/seq`. (If the download fails with error "Unable to establish SSL connection." please check your network connection and retry this later.)
 
-* To run the "inception-v1" example on a 4-worker Spark cluster (using, say, the m4.10xlarge instance), run the example command below: 
+* To run the "inception-v1" example on a 4-worker Spark cluster (using, say, the "m4.10xlarge" instance), run the example command below: 
 
   ```bash
   nohup bash ./run.example.sh --model inception-v1  \
@@ -78,7 +78,7 @@ You can refer to the [Inception v1](https://github.com/intel-analytics/BigDL/tre
   2017-01-10 10:04:05 INFO  DistriOptimizer$:241 - [Epoch 1 2048/5000][Iteration 5][Wall Clock XXX] Train 512 in XXXseconds. Throughput is XXX records/second. Loss is XXX.
 ```
 ### 3.2 Run the "perf" example
-To run the "perf" example on a 4-worker Spark cluster (using, say, the m4.10xlarge instance), you may try the example command below: 
+To run the "perf" example on a 4-worker Spark cluster (using, say, the "m4.10xlarge" instance), you may try the example command below: 
 
   ```bash
   nohup bash ./run.example.sh --model perf  \
