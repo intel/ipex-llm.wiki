@@ -82,7 +82,7 @@ To run the "perf" example on a 4-worker Spark cluster (using, say, the m4.10xlar
 
   ```bash
   nohup bash ./run.example.sh --model perf  \
-       --spark-url spark://ip-172-31-31-149.us-west-2.compute.internal:7077    \
+       --spark-url spark://SPARK-MASTER:7077    \
        --nodes 4 --cores 20 --memory 150g       \
        --spark spark_2.0 --max-epoch 4 \
        > perf.log 2>&1 &
