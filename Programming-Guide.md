@@ -8,11 +8,15 @@ Before starting the programming guide, you may have checked out the [Getting Sta
   * [Build neural network models](#build-neural-network-models)
 * [Criterion](#criterion)
 * Transformer(WIP)
-* MiniBatch(WIP)
+* Sample / MiniBatch(WIP)
 * Engine(WIP)
 * DataSet(WIP)
 * Optimizer(WIP)
 * Validator(WIP)
+* Spark MLPipeline(WIP)
+* Model Persist(WIP)
+* Load Caffe / Torch Model(WIP)
+* [Logging](#logging)
 
 ##Tensor
 Modeled after the [Tensor](https://github.com/torch/torch7/blob/master/doc/tensor.md) class in [Torch](http://torch.ch/), the ```Tensor``` [package](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/tensor) (written in Scala and leveraging [Intel MKL](https://software.intel.com/en-us/intel-mkl)) in BigDL provides numeric computing support for the deep learning applications (e.g., the input, output, weight, bias and gradient of the neural networks).
@@ -140,4 +144,19 @@ scala> mse.forward(prediction, target) // use mse to get the loss, returns 1/n s
 res11: Float = 0.2600022
 
 ```
-
+##Logging
+In the training, BigDL provide a straight forward logging like this. You can see epoch/iteration/loss/throughput directly from the log.
+```
+2017-01-10 10:03:55 INFO  DistriOptimizer$:241 - [Epoch 1 0/5000][Iteration 1][Wall Clock XXX] Train 512 in XXXseconds. Throughput is XXX records/second. Loss is XXX.
+2017-01-10 10:03:58 INFO  DistriOptimizer$:241 - [Epoch 1 512/5000][Iteration 2][Wall Clock XXX] Train 512 in XXXseconds. Throughput is XXX records/second. Loss is XXX.
+2017-01-10 10:04:00 INFO  DistriOptimizer$:241 - [Epoch 1 1024/5000][Iteration 3][Wall Clock XXX] Train 512 in XXXseconds. Throughput is XXX records/second. Loss is XXX.
+2017-01-10 10:04:03 INFO  DistriOptimizer$:241 - [Epoch 1 1536/5000][Iteration 4][Wall Clock XXX] Train 512 in XXXseconds. Throughput is XXX records/second. Loss is XXX.
+2017-01-10 10:04:05 INFO  DistriOptimizer$:241 - [Epoch 1 2048/5000][Iteration 5][Wall Clock XXX] Train 512 in XXXseconds. Throughput is XXX records/second. Loss is XXX.
+```
+The DistriOptimizer log level is INFO. On spark, we suggest that set log level like this
+```scala
+Logger.getLogger("org").setLevel(Level.ERROR)
+Logger.getLogger("akka").setLevel(Level.ERROR)
+Logger.getLogger("breeze").setLevel(Level.ERROR)
+Logger.getLogger("com.intel.analytics.bigdl.optim").setLevel(Level.INFO)
+```
