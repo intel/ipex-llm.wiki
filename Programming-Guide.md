@@ -7,12 +7,12 @@ Before starting the programming guide, you may have checked out the [Getting Sta
   * [Construct complex networks](#construct-complex-networks)
   * [Build neural network models](#build-neural-network-models)
 * [Criterion](#criterion)
-* DataSet
-  * Transformer
-  * MiniBatch
-* Engine
-* Optimizer
-* Validator
+* Transformer(WIP)
+* MiniBatch(WIP)
+* Engine(WIP)
+* DataSet(WIP)
+* Optimizer(WIP)
+* Validator(WIP)
 
 ##Tensor
 Modeled after the [Tensor](https://github.com/torch/torch7/blob/master/doc/tensor.md) class in [Torch](http://torch.ch/), the ```Tensor``` [package](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/tensor) (written in Scala and leveraging [Intel MKL](https://software.intel.com/en-us/intel-mkl)) in BigDL provides numeric computing support for the deep learning applications (e.g., the input, output, weight, bias and gradient of the neural networks).
