@@ -1,8 +1,8 @@
 * [1. AMI](1-ami)
-* [2. Before You Start](2-before-you-start)
-* [3. Run BigDL examples](3-run-bigdl-examples)
-  * [3.1 Run the "inception-v1" example](31-run-the-inception-v1-example)
-  * [3.2 Run the "perf" example](32-run-the-perf-example)
+* [2. Before You Start](#2-before-you-start)
+* [3. Run BigDL examples](#3-run-bigdl-examples)
+  * [3.1 Run the "inception-v1" example](#31-run-the-inception-v1-example)
+  * [3.2 Run the "perf" example](#32-run-the-perf-example)
 
 ## 1. AMI
 To make it easier to try out BigDL examples on Spark using EC2, a public AMI is provided. It will automatically retrieve the latest BigDL package, download the necessary input data, and then run the specified BigDL example (using Java 8 on a Spark cluster). The details of the public AMI are shown in the table below.
