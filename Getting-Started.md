@@ -110,7 +110,7 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
 
 * Currently, BigDL uses synchronous mini-batch SGD in model training, and it will launch a single Spark task (running in multi-threaded mode) on each executor (or container) when processing a mini-batch.
   * It is expected that ```Engine.nodeNumber``` is set to the number of executors in the Spark cluster
-  * It is expected that each executor has the same number of cores (```Engine.coreNumber```)
+  * It is expected that each Spark executor has the same number of cores (```Engine.coreNumber```)
   * The mini-batch size is expected to be a multiple of ```nodeNumber * coreNumber```
 
 * Currently, BigDL will load all the training and validation data into memory during training. You may encounter errors if it runs out of memory.
