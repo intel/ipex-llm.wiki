@@ -32,6 +32,11 @@ Currently, BigDL is hosting on [SonaType](https://oss.sonatype.org/content/group
     </snapshots>
 </repository>
 ```
+SBT developers can use
+```
+libraryDependencies += "com.intel.analytics.bigdl" % "bigdl" % "0.1.0-SNAPSHOT"
+resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+```
 Note: the BigDL lib in the repo only supports Spark 1.5.x and 1.6.x; you will need to build BigDL yourself for Spark 2.0 support (see details below).
 
 ## Download
