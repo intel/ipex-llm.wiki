@@ -9,6 +9,7 @@ This page shows how to install and build BigDL (on both Linux and macOS), includ
     * [Build using Scala 2.10 or 2.11](#build-using-scala-210-or-211)
     * [Full Build](#full-build)
   * [Build with Maven](#build-with-maven)
+* [IDE Settings](#ide-setting)
 * [Next Steps](#next-steps)
 
 ## Linking
@@ -119,6 +120,15 @@ Note that the instructions above will build BigDL with Spark 1.5.x or 1.6.x (usi
  * `-P spark_2.0`: build for Spark 2.0 (using Scala 2.11). (Again, it is highly recommended to use _**Java 8**_ when running with Spark 2.0; otherwise you may observe very poor performance.)
  * `-P full-build`: full build
  * `-P scala_2.10` (or `-P scala_2.11`): build using Scala 2.10 (or Scala 2.11) 
+
+## IDE Settings
+We set the scope of spark related library to `provided` in pom.xml. The reason is that we don't want package spark related jars which will make bigdl a huge jar, and generally as bigdl is invoked by spark-submit, these dependencies will be provided by spark at run-time.
+
+This will cause a problem in IDE. When you run applications, it will throw `NoClassDefFoundError` because the library scope is provided.
+
+You can easily change the scopes by the `all-in-one` profile.
+
+* In Intellij, go to View -> Tools Windows -> Maven Projects. Then in the Maven Projects panel, Profiles -> click "all-in-one". 
 
 ## Next Steps
 To learn how to run BigDL programs (as either a local Java program or a Spark program), you can check out the [Getting Started Page](https://github.com/intel-analytics/BigDL/wiki/Getting-Started).
