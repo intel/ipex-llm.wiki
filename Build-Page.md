@@ -9,7 +9,7 @@ This page shows how to install and build BigDL (on both Linux and macOS), includ
     * [Build using Scala 2.10 or 2.11](#build-using-scala-210-or-211)
     * [Full Build](#full-build)
   * [Build with Maven](#build-with-maven)
-* [IDE Settings](#ide-setting)
+* [IDE Settings](#ide-settings)
 * [Next Steps](#next-steps)
 
 ## Linking
