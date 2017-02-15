@@ -16,7 +16,7 @@ $ source PATH_To_BigDL/scripts/bigdl.sh
 Alternatively, you can also use the `PATH_To_BigDL/scripts/bigdl.sh` script to launch your BigDL program; see the details below.
 
 ## Interactive Scala shell
-You can quickly experiment with BigDL codes using the interactive Scala shell by running:
+You can quickly experiment with BigDL codes as a local Scala program using the interactive Scala shell by running:
 ```{r, engine='sh'}
 $ scala -cp bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar
 ```
