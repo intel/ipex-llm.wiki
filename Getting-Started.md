@@ -16,19 +16,26 @@ $ source PATH_To_BigDL/scripts/bigdl.sh
 ```
 Alternatively, you can also use the `PATH_To_BigDL/scripts/bigdl.sh` script to launch your BigDL program; see the details below.
 
-## Interactive Scala shell
-You can quickly experiment with BigDL codes as a **local** Scala/Java program using the interactive Scala shell by running:
+## Interactive Spark shell
+You can quickly experiment with BigDL codes as a **Spark** program using the interactive Spark shell by running:
 ```{r, engine='sh'}
 $ source PATH_To_BigDL/scripts/bigdl.sh
-$ scala -cp bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar
+$ SPARK_HOME/bin/spark-shell --jars bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar
 ```
 Then you can see something like:
-```{r, engine='sh'}
-Welcome to Scala 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_91).
-Type in expressions for evaluation. Or try :help.
+```
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 1.6.0
+      /_/
 
+Using Scala version 2.10.5 (Java HotSpot(TM) 64-Bit Server VM, Java 1.7.0_79)
+Spark context available as sc.
 scala> 
 ```
+
 
 For instance, to experiment with the ````Tensor```` APIs in BigDL, you may then try:
 ```scala
@@ -43,12 +50,6 @@ res9: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 ```
 For more details about the BigDL APIs, please refer to the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide).
 
-## Interactive Spark shell
-You can quickly experiment with BigDL codes as a **Spark** program using the interactive Spark shell by running:
-```{r, engine='sh'}
-$ source PATH_To_BigDL/scripts/bigdl.sh
-$ SPARK_HOME/bin/spark-shell --jars bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar
-```
 
 ## Local Java Program (single node)
 You may run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) training, as a local Java program that runs on a single node (machine) as follows:
