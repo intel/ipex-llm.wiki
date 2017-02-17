@@ -85,7 +85,7 @@ After importing ```com.intel.analytics.bigdl._``` and initializing the ```Engine
         tokens, embeddingDim, word2VecBC.value), label)}
 ````
 
-The [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) then converts the processed data (`vectorizedRdd`) to an RDD of Sample, and then randomly splits the sample RDD (`sampleRDD`) into training data (`trainingRDD`) and validation data (`valRDD`):
+The [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) then converts the processed data (`vectorizedRdd`) to an RDD of Sample, and randomly splits the sample RDD (`sampleRDD`) into training data (`trainingRDD`) and validation data (`valRDD`):
 ````scala
   val sampleRDD = vectorizedRdd.map {case (input: Array[Array[Float]], label: Float) =>
         Sample(
@@ -98,20 +98,21 @@ The [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/s
     Array(trainingSplit, 1 - trainingSplit))
 ````
 
-After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) builds the CNN model, creates the ````Optimizer````, and finally trains the model (using ````Adagrad```` as the optimization method, and setting relevant hyper parameters in ````state````):
+After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) builds the CNN model, creates the ````Optimizer````, pass the sample RDD to the ```Optimizer``` (with specific batch size), and finally trains the model (using ````Adagrad```` as the optimization method, and setting relevant hyper parameters in ````state````):
 ````scala
-  val optimizer = Optimizer(
-    model = buildModel(classNum),
-    dataset = trainingDataSet,
-    criterion = new ClassNLLCriterion[Float]()
-  )
-  val state = T("learningRate" -> 0.01, "learningRateDecay" -> 0.0002)
-  optimizer
-    .setState(state)
-    .setOptimMethod(new Adagrad())
-    .setValidation(Trigger.everyEpoch, valDataSet, Array(new Top1Accuracy[Float]))
-    .setEndWhen(Trigger.maxEpoch(2))
-    .optimize()
+    val optimizer = Optimizer(
+      model = buildModel(classNum),
+      sampleRDD = trainingRDD,
+      criterion = new ClassNLLCriterion[Float](),
+      batchSize = param.batchSize
+    )
+    val state = T("learningRate" -> 0.01, "learningRateDecay" -> 0.0002)
+    optimizer
+      .setState(state)
+      .setOptimMethod(new Adagrad())
+      .setValidation(Trigger.everyEpoch, valRDD, Array(new Top1Accuracy[Float]), param.batchSize)
+      .setEndWhen(Trigger.maxEpoch(2))
+      .optimize()
 ````
 
 ##Image Classification - Working with Spark DataFrame and ML pipeline
