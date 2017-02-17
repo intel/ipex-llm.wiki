@@ -1,5 +1,4 @@
 This page shows how to run a BigDL program, including 
-* [Interactive Scala Shell](#interactive-scala-shell)
 * [Interactive Spark Shell](#interactive-spark-shell)
 * [Local Java Program (single node)](#local-java-program-single-node)
 * [Spark Program (local mode and cluster mode)](#spark-program-local-mode-and-cluster-mode)
