@@ -98,7 +98,7 @@ The [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/s
     Array(trainingSplit, 1 - trainingSplit))
 ````
 
-After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) builds the CNN model, creates the ````Optimizer````, pass the sample RDD to the ```Optimizer``` (with specific batch size), and finally trains the model (using ````Adagrad```` as the optimization method, and setting relevant hyper parameters in ````state````):
+After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) builds the CNN model, creates the ````Optimizer````, pass the RDD of training data (`trainingRDD`) to the ```Optimizer``` (with specific batch size), and finally trains the model (using ````Adagrad```` as the optimization method, and setting relevant hyper parameters in ````state````):
 ````scala
     val optimizer = Optimizer(
       model = buildModel(classNum),
