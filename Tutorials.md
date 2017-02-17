@@ -71,7 +71,7 @@ Finally (after optionally specifying the validation data and methods for the ```
 ## Text Classification - Working with Spark RDD
 This tutorial describes the [text_classification](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification) example, which builds a text classifier using a simple convolutional neural network (CNN) model.
 
-After importing ```com.intel.analytics.bigdl._``` and initializing the ```Engine```, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) broadcasts the pre-trained world embedding, and loads the input data using RDD tranformations, and randomly splits the processed data  (```vectorizedRdd```) into training data (```trainingRDD```) and validation data (```valRDD```):
+After importing ```com.intel.analytics.bigdl._``` and initializing the ```Engine```, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) broadcasts the pre-trained world embedding and loads the input data using RDD transformations:
 ````scala
   // For large dataset, you might want to get such RDD[(String, Float)] from HDFS
   val dataRdd = sc.parallelize(loadRawData(), param.partitionNum)
@@ -83,14 +83,19 @@ After importing ```com.intel.analytics.bigdl._``` and initializing the ```Engine
       .map {case (tokens, label) => (shaping(tokens, sequenceLen), label)}
       .map {case (tokens, label) => (vectorization(
         tokens, embeddingDim, word2VecBC.value), label)}
-  val Array(trainingRDD, valRDD) = vectorizedRdd.randomSplit(
-    Array(trainingSplit, 1 - trainingSplit))
 ````
 
-The [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) then converts ````trainingRDD```` and ````valRDD```` into distributed ````DataSet```` by calling ````DataSet.rdd()```` (and then applying the ````batching```` transformer):
+The [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) then converts the processed data (`vectorizedRdd`) to an RDD of Sample, and then randomly splits the sample RDD (`sampleRDD`) into training data (`trainingRDD`) and validation data (`valRDD`):
 ````scala
-  val trainingDataSet = DataSet.rdd(trainingRDD, param.nodeNum) -> batching
-  val valDataSet = DataSet.rdd(valRDD, param.nodeNum) -> batching
+  val sampleRDD = vectorizedRdd.map {case (input: Array[Array[Float]], label: Float) =>
+        Sample(
+          featureTensor = Tensor(input.flatten, Array(sequenceLen, embeddingDim))
+            .transpose(1, 2).contiguous(),
+          labelTensor = Tensor(Array(label), Array(1)))
+      }
+
+  val Array(trainingRDD, valRDD) = sampleRDD.randomSplit(
+    Array(trainingSplit, 1 - trainingSplit))
 ````
 
 After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) builds the CNN model, creates the ````Optimizer````, and finally trains the model (using ````Adagrad```` as the optimization method, and setting relevant hyper parameters in ````state````):
