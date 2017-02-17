@@ -1,5 +1,6 @@
 This page shows how to run a BigDL program, including 
 * [Interactive Scala Shell](#interactive-scala-shell)
+* [Interactive Spark Shell](#interactive-spark-shell)
 * [Local Java Program (single node)](#local-java-program-single-node)
 * [Spark Program (local mode and cluster mode)](#spark-program-local-mode-and-cluster-mode)
 * [Known Issues](#known-issues)
@@ -16,8 +17,9 @@ $ source PATH_To_BigDL/scripts/bigdl.sh
 Alternatively, you can also use the `PATH_To_BigDL/scripts/bigdl.sh` script to launch your BigDL program; see the details below.
 
 ## Interactive Scala shell
-You can quickly experiment with BigDL codes as a local Scala program using the interactive Scala shell by running:
+You can quickly experiment with BigDL codes as a **local** Scala/Java program using the interactive Scala shell by running:
 ```{r, engine='sh'}
+$ source PATH_To_BigDL/scripts/bigdl.sh
 $ scala -cp bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar
 ```
 Then you can see something like:
@@ -40,6 +42,13 @@ res9: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x2]
 ```
 For more details about the BigDL APIs, please refer to the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide).
+
+## Interactive Spark shell
+You can quickly experiment with BigDL codes as a **Spark** program using the interactive Spark shell by running:
+```{r, engine='sh'}
+$ source PATH_To_BigDL/scripts/bigdl.sh
+$ SPARK_HOME/bin/spark-shell --jars bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar
+```
 
 ## Local Java Program (single node)
 You may run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) training, as a local Java program that runs on a single node (machine) as follows:
