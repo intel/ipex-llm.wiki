@@ -100,19 +100,19 @@ The [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/s
 
 After that, the [example](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/example/textclassification/TextClassifier.scala) builds the CNN model, creates the ````Optimizer````, pass the RDD of training data (`trainingRDD`) to the ```Optimizer``` (with specific batch size), and finally trains the model (using ````Adagrad```` as the optimization method, and setting relevant hyper parameters in ````state````):
 ````scala
-    val optimizer = Optimizer(
-      model = buildModel(classNum),
-      sampleRDD = trainingRDD,
-      criterion = new ClassNLLCriterion[Float](),
-      batchSize = param.batchSize
-    )
-    val state = T("learningRate" -> 0.01, "learningRateDecay" -> 0.0002)
-    optimizer
-      .setState(state)
-      .setOptimMethod(new Adagrad())
-      .setValidation(Trigger.everyEpoch, valRDD, Array(new Top1Accuracy[Float]), param.batchSize)
-      .setEndWhen(Trigger.maxEpoch(2))
-      .optimize()
+  val optimizer = Optimizer(
+    model = buildModel(classNum),
+    sampleRDD = trainingRDD,
+    criterion = new ClassNLLCriterion[Float](),
+    batchSize = param.batchSize
+  )
+  val state = T("learningRate" -> 0.01, "learningRateDecay" -> 0.0002)
+  optimizer
+    .setState(state)
+    .setOptimMethod(new Adagrad())
+    .setValidation(Trigger.everyEpoch, valRDD, Array(new Top1Accuracy[Float]), param.batchSize)
+    .setEndWhen(Trigger.maxEpoch(2))
+    .optimize()
 ````
 
 ##Image Classification - Working with Spark DataFrame and ML pipeline
