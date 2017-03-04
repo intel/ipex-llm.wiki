@@ -9,8 +9,7 @@ Before starting the programming guide, you may have checked out the [Getting Sta
 * [Criterion](#criterion)
 * Transformer(WIP)
 * Sample / MiniBatch(WIP)
-* Engine(WIP)
-* DataSet(WIP)
+* Engine(#engine)
 * Optimizer(WIP)
 * Validator(WIP)
 * Spark MLPipeline(WIP)
@@ -144,6 +143,63 @@ scala> mse.forward(prediction, target) // use mse to get the loss, returns 1/n s
 res11: Float = 0.2600022
 
 ```
+
+##Engine
+Engine will initialize executor environment variables and spark properties appropriately, to get a good performance for your deep learning application on spark cluster. BigDL leverage Intel MKL kernels, and some special env variable need to be set in executors for a better performance; in training process, BigDL prefer to one task per executor, and it has its own multi-thread engine, some parameter(e.g. executor cores number) need be passed in and some spark properties need be set correctly.
+
+**How to do it in your code?**
+
+It is based on how you run your program, generally there are three cases:
+
+* Submitted by `spark-submit`(RECOMMENDED).
+
+Create `SparkContext` and `SparkConf` like this
+```scala
+val conf = Engine.init.get
+val sc = new SparkContext(conf)
+```
+
+Submit your job with executor and cores information like this
+```bash
+spark-submit --master local[n] ...
+
+spark-submit --master local[*] ...
+
+spark-submit --master spark://xxx:xxx --total-executor-cores M --executor-cores C ...
+
+spark-submit --master yarn --num-executors N --executor-cores C ...
+```
+
+* In `spark-shell`, `pyspark` and `notebook`
+
+Invoke this at the beginning of your code
+```scala
+val conf = Engine.init
+```
+Start your spark-shell or pyspark with executor and cores information like case 1 and extra options. Don't forget to replace `executor_core_number` and `executor_number`
+```bash
+spark-shell ...
+    --conf spark.executorEnv.DL_ENGINE_TYPE=mklblas
+    --conf spark.executorEnv.MKL_DISABLE_FAST_MM=1
+    --conf spark.executorEnv.KMP_BLOCKTIME=0
+    --conf spark.executorEnv.OMP_WAIT_POLICY=passive
+    --conf spark.executorEnv.OMP_NUM_THREADS=1
+    --conf spark.executorEnv.DL_CORE_NUMBER=`executor_core_number`
+    --conf spark.executorEnv.DL_NODE_NUMBER=`executor_number`
+    --conf spark.executorEnv.ON_SPARK=true
+    --conf spark.shuffle.reduceLocality.enabled=false
+    --conf spark.shuffle.blockTransferService=nio
+    --conf spark.scheduler.minRegisteredResourcesRatio=1.0
+    ...
+```
+* Directly start a spark session in code
+
+Create a `SparkConf` like this
+```scala
+val conf = Engine.init(executor_number, executor_core_number, onSpark = true).get
+val sc = new SparkContext(conf)
+```
+
 ##Logging
 In the training, BigDL provide a straight forward logging like this. You can see epoch/iteration/loss/throughput directly from the log.
 ```
