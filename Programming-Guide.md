@@ -145,7 +145,7 @@ res11: Float = 0.2600022
 ```
 
 ##Engine
-BigDL need some environment variables be set correctly to get a good performance. `Engine.init` method can help you set and verify them easily.
+BigDL need some environment variables be set correctly to get a good performance. `Engine.init` method can help you set and verify them.
 
 **How to do in the code?**
 * If the program is submitted by **spark-submit**
