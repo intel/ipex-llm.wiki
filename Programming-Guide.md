@@ -145,9 +145,43 @@ res11: Float = 0.2600022
 ```
 
 ##Engine
-Engine will initialize executor environment variables and spark properties appropriately, to get a good performance for your deep learning application on spark cluster. BigDL leverage Intel MKL kernels, and some special env variable need to be set in executors for a better performance; in training process, BigDL prefer to one task per executor, and it has its own multi-thread engine, some parameter(e.g. executor cores number) need be passed in and some spark properties need be set correctly.
+BigDL need some environment variables be set correctly to get a good performance. `Engine.init` method can help you set and verify them easily.
 
+**How to do in the code?**
+* If the program is submitted by **spark-submit**
+```scala
+val conf = Engine.init.get
+val sc = new SparkContext(conf)
+```
+* If the program is submitted by **pyspark**
+```python
+sc = SparkContext(appName="lenet5", conf=spark_conf_with_bigdl())
+init_engine()
+```
+* If you're in spark-shell or Jupyter notebook
 
+Start spark-shell or pyspark with `dist/conf/spark-bigdl.conf` file
+```bash
+spark-shell --properties-file dist/conf/spark-bigdl.conf ...
+
+pyspark --properties-file dist/conf/spark-bigdl.conf ...
+```
+In your code
+```scala
+Engine.init    // check spark conf values
+```
+```python
+init_engine()    # check spark conf values
+```
+* If directly start a spark session in the code without spark-submit
+```scala
+val conf = Engine.init(executor_number, executor_core_number, onSpark = true).get
+val sc = new SparkContext(conf)
+```
+* If run without spark
+```scala
+Engine.init(1, core_number, onSpark = false)
+```
 ##Logging
 In the training, BigDL provide a straight forward logging like this. You can see epoch/iteration/loss/throughput directly from the log.
 ```
