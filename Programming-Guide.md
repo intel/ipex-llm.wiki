@@ -162,16 +162,17 @@ init_engine()
 
 Start spark-shell or pyspark with `dist/conf/spark-bigdl.conf` file
 ```bash
+# Spark shell
 spark-shell --properties-file dist/conf/spark-bigdl.conf ...
-
+# Jupyter
 pyspark --properties-file dist/conf/spark-bigdl.conf ...
 ```
 In your code
 ```scala
-Engine.init    // check spark conf values
+Engine.init    // scala: check spark conf values
 ```
 ```python
-init_engine()    # check spark conf values
+init_engine()    # python: check spark conf values
 ```
 * If directly start a spark session in the code without spark-submit
 ```scala
