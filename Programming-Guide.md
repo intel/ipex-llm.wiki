@@ -148,14 +148,16 @@ res11: Float = 0.2600022
 BigDL need some environment variables be set correctly to get a good performance. `Engine.init` method can help you set and verify them.
 
 **How to do in the code?**
-* If the program is submitted by **spark-submit**
 ```scala
-val conf = Engine.init.get
+// Scala code example
+val conf = Engine.createSparkConf()
 val sc = new SparkContext(conf)
+Engine.init
 ```
-* If the program is submitted by **pyspark**
 ```python
-sc = SparkContext(appName="lenet5", conf=spark_conf_with_bigdl())
+# Python code example
+conf=spark_conf_with_bigdl()
+sc = SparkContext(conf)
 init_engine()
 ```
 * If you're in spark-shell or Jupyter notebook
@@ -164,7 +166,7 @@ Start spark-shell or pyspark with `dist/conf/spark-bigdl.conf` file
 ```bash
 # Spark shell
 spark-shell --properties-file dist/conf/spark-bigdl.conf ...
-# Jupyter
+# Jupyter notebook
 pyspark --properties-file dist/conf/spark-bigdl.conf ...
 ```
 In your code
@@ -173,15 +175,6 @@ Engine.init    // scala: check spark conf values
 ```
 ```python
 init_engine()    # python: check spark conf values
-```
-* If directly start a spark session in the code without spark-submit
-```scala
-val conf = Engine.init(executor_number, executor_core_number, onSpark = true).get
-val sc = new SparkContext(conf)
-```
-* If run without spark
-```scala
-Engine.init(1, core_number, onSpark = false)
 ```
 ##Logging
 In the training, BigDL provide a straight forward logging like this. You can see epoch/iteration/loss/throughput directly from the log.
