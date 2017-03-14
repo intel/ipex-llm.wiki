@@ -156,13 +156,13 @@ Engine.init
 ```
 ```python
 # Python code example
-conf=spark_conf_with_bigdl()
+conf=create_spark_conf()
 sc = SparkContext(conf)
 init_engine()
 ```
 * If you're in spark-shell or Jupyter notebook
 
-Start spark-shell or pyspark with `dist/conf/spark-bigdl.conf` file
+As the spark context is pre-created, you need start spark-shell or pyspark with `dist/conf/spark-bigdl.conf` file
 ```bash
 # Spark shell
 spark-shell --properties-file dist/conf/spark-bigdl.conf ...
