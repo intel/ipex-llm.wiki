@@ -1,4 +1,4 @@
-##Overview
+## Overview
 Before starting the programming guide, you may have checked out the [Getting Started Page](https://github.com/intel-analytics/BigDL/wiki/Getting-Started) and the [Tutorial page](https://github.com/intel-analytics/BigDL/wiki/Tutorial). This section will introduce the BigDL concepts and APIs for building deep learning applications on Spark.
 * [Tensor](#tensor)
 * [Table](#table)
@@ -17,7 +17,7 @@ Before starting the programming guide, you may have checked out the [Getting Sta
 * Load Caffe / Torch Model(WIP)
 * [Logging](#logging)
 
-##Tensor
+## Tensor
 Modeled after the [Tensor](https://github.com/torch/torch7/blob/master/doc/tensor.md) class in [Torch](http://torch.ch/), the ```Tensor``` [package](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/tensor) (written in Scala and leveraging [Intel MKL](https://software.intel.com/en-us/intel-mkl)) in BigDL provides numeric computing support for the deep learning applications (e.g., the input, output, weight, bias and gradient of the neural networks).
 
 A ```Tensor``` is essentially a multi-dimensional array of numeric types (e.g., ```Int```, ```Float```, ```Double```, etc.); you may check it out in the interactive Scala shell (by typing ```scala -cp bigdl_0.1-0.1.0-SNAPSHOT-jar-with-dependencies.jar```), for instance:
@@ -32,7 +32,7 @@ tensor: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x3]
 ```
 
-##Table
+## Table
 Modeled after the [Table](https://github.com/torch/nn/blob/master/doc/table.md) class in [Torch](http://torch.ch/), the ```Table``` class (defined in package ```com.intel.analytics.bigdl.utils```) is widely used in BigDL (e.g., a ```Table``` of ```Tensor``` can be used as the input or output of neural networks). In essence, a ```Table``` can be considered as a key-value map, and there is also a syntax sugar to create a ```Table``` using ```T()``` in BigDL.
 
 ```scala
@@ -52,10 +52,10 @@ res2: com.intel.analytics.bigdl.utils.Table =
 
 ```
 
-##Module
+## Module
 Modeled after the [nn](https://github.com/torch/nn) package in [Torch](http://torch.ch/), the ```Module``` class in BigDL represents individual layers of the neural network (such as ```ReLU```, ```Linear```, ```SpatialConvolution```, ```Sequential```, etc.).
 
-###Create modules
+### Create modules
 For instance, we can create a ```Linear``` module as follows:
 ```scala
 scala> import com.intel.analytics.bigdl.numeric.NumericFloat // import global float tensor numeric type
@@ -77,7 +77,7 @@ res5: com.intel.analytics.bigdl.tensor.Tensor[Float] =
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 4x3]
 ```
 
-###Construct complex networks
+### Construct complex networks
 We can use the ```Container``` module (e.g., ```Sequential```, ```Concat```, ```ConcatTable```, etc.) to combine individual models to build complex networks, for instance
 ```scala
 scala> val g = Sum()
@@ -92,7 +92,7 @@ nn.Sequential {
 }
 ```
 
-###Build neural network models
+### Build neural network models
 We can create neural network models, e.g., [LeNet-5](http://yann.lecun.com/exdb/lenet/), using different ```Module``` as follows:
 
 ```scala
@@ -119,7 +119,7 @@ object LeNet5 {
 }
 ```
 
-##Criterion
+## Criterion
 Modeled after the [Criterion](https://github.com/torch/nn/blob/master/doc/criterion.md) class in [Torch](http://torch.ch/), the ```Criterion``` class in BigDL will compute loss and gradient (given prediction and target).
 ```scala
 scala> val mse = MSECriterion() // mean square error lost, usually used for regression loss
@@ -144,7 +144,7 @@ res11: Float = 0.2600022
 
 ```
 
-##Engine
+## Engine
 BigDL need some environment variables be set correctly to get a good performance. `Engine.init` method can help you set and verify them.
 
 **How to do in the code?**
@@ -176,7 +176,7 @@ Engine.init    // scala: check spark conf values
 ```python
 init_engine()    # python: check spark conf values
 ```
-##Logging
+## Logging
 In the training, BigDL provide a straight forward logging like this. You can see epoch/iteration/loss/throughput directly from the log.
 ```
 2017-01-10 10:03:55 INFO  DistriOptimizer$:241 - [Epoch 1 0/5000][Iteration 1][Wall Clock XXX] Train 512 in XXXseconds. Throughput is XXX records/second. Loss is XXX.
