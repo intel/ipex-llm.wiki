@@ -9,16 +9,16 @@ This page shows how to run a BigDL program, including
 Before running a BigDL program, you need to set proper environment variables first.
 
 ### Setting Environment Variables.
-To achieve high performance, BigDL uses Intel MKL and multi-threaded programming; therefore, you need to first set the environment variables by running the provided script in `PATH_To_BigDL/scripts/bigdl.sh` as follows:
+To achieve high performance, BigDL uses Intel MKL and multi-threaded programming; therefore, you need to first set the environment variables by running the provided script in `PATH_To_BigDL/bin/bigdl.sh` as follows:
 ```{r, engine='sh'}
-$ source PATH_To_BigDL/scripts/bigdl.sh
+$ source PATH_To_BigDL/bin/bigdl.sh
 ```
-Alternatively, you can also use the `PATH_To_BigDL/scripts/bigdl.sh` script to launch your BigDL program; see the details below.
+Alternatively, you can also use the `PATH_To_BigDL/bin/bigdl.sh` script to launch your BigDL program; see the details below.
 
 ## Interactive Spark shell
 You can quickly experiment with BigDL codes as a **Spark** program using the interactive Spark shell by running:
 ```{r, engine='sh'}
-$ source PATH_To_BigDL/scripts/bigdl.sh
+$ source PATH_To_BigDL/bin/bigdl.sh
 $ SPARK_HOME/bin/spark-shell --jars bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar
 ```
 Then you can see something like:
