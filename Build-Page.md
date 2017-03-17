@@ -100,7 +100,11 @@ Note that the instructions above will skip the build of native library code, and
     $ ln -sf PATH_TO_INTEL_HOME/lib/intel64/libiomp5.so  PATH_To_BigDL/native/jni/src/main/resources/intel64
     ```
 3. Full build
-
+   
+   Clone BidDL as follows:
+   ```{r, engine='sh'}
+   git clone git@github.com:intel-analytics/BigDL.git --recursive 
+   ```
    Pass `-P full-build` to the `make-dist.sh` script:
    ```{r, engine='sh'}
    $ bash make-dist.sh -P full-build
