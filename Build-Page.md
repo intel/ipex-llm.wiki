@@ -95,10 +95,7 @@ Note that the instructions above will skip the build of native library code, and
     $ source PATH_TO_MKL/bin/mklvars.sh intel64
     ```
     where the `PATH_TO_MKL` is the installation directory of the MKL.
-    If the Intel MKL is not installed to the default path `/opt/intel`, please link your libiomp5.so to project with the following command:
-    ```{r, engine='sh'}
-    $ ln -sf PATH_TO_INTEL_HOME/lib/intel64/libiomp5.so  PATH_To_BigDL/native/jni/src/main/resources/intel64
-    ```
+    
 3. Full build
    
    Clone BidDL as follows:
