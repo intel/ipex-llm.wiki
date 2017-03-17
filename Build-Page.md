@@ -105,10 +105,16 @@ Note that the instructions above will skip the build of native library code, and
    ```{r, engine='sh'}
    git clone git@github.com:intel-analytics/BigDL.git --recursive 
    ```
-   Pass `-P full-build` to the `make-dist.sh` script:
+   If the Intel MKL is not installed to the default path `/opt/intel`, please pass your libiomp5.so's directory path to
+   the `make-dist.sh` script:
+   ```{r, engine='sh'}
+   $ bash make-dist.sh -P full-build -DiompLibDir=<PATH_TO_LIBIOMP5_DIR> 
+   ```
+   Otherwise, only pass `-P full-build` to the `make-dist.sh` script:
    ```{r, engine='sh'}
    $ bash make-dist.sh -P full-build
    ```
+    
 
 ### Build with Maven
 To build BigDL directly using Maven, run the command below:
