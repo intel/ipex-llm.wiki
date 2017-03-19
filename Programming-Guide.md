@@ -8,7 +8,7 @@ Before starting the programming guide, you may have checked out the [Getting Sta
   * [Build neural network models](#build-neural-network-models)
 * [Criterion](#criterion)
 * [Transformer](#transformer)
-* Sample / MiniBatch(WIP)
+* [Sample and MiniBatch](#sample-and-minibatch)
 * [Engine](#engine)
 * Optimizer(WIP)
 * Validator(WIP)
@@ -175,6 +175,13 @@ val rddB : RDD[B] = rdd.mapPartitions(tran(_))
 ```
 
 Transformer here is different from [Spark ML pipeline Transformer](https://spark.apache.org/docs/latest/ml-pipeline.html). But they serve the same idea. 
+
+## Sample and MiniBatch
+**Sample** represent one `item` of your data set. For example, one image in image classification, one word in word2vec and one sentence in RNN language model.
+
+**MiniBatch** represent `a batch of samples`. For computing efficiency, we would like to train/inference data in batches.
+
+You need to convert your data type to Sample or MiniBatch by transformers, and then do optimization or inference. Please note that if you provide Sample format, BigDL will still convert it to MiniBatch automatically before optimization or inference.
 
 ## Engine
 BigDL need some environment variables be set correctly to get a good performance. `Engine.init` method can help you set and verify them.
