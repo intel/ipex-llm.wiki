@@ -12,8 +12,7 @@ Before starting the programming guide, you may have checked out the [Getting Sta
 * [Engine](#engine)
 * [Optimizer](#optimizer)
 * [Validator](#validator)
-* Spark ML Pipeline(WIP)
-* Model Persist(WIP)
+* [Model Persist](#model-persist)
 * [Logging](#logging)
 
 ## Tensor
@@ -275,6 +274,24 @@ Validator represent testing the model with some metrics. The model can be loaded
 // Test the model with validationSet and Top1 accuracy
 val validator = Validator(model, validationSet)
 val result = validator.test(Array(new Top1Accuracy[Float]))
+```
+
+## Model Persist
+You can save your model like this
+```scala
+// Save as Java object
+model.save("./model")
+
+// Save as Torch object
+model.saveTorch("./model.t7")
+```
+You can read your model file like this
+```scala
+// Load from Java object file
+Module.load("./model")
+
+// Load from torch file
+Module.loadTorch("./model.t7")
 ```
 
 ## Logging
