@@ -11,10 +11,9 @@ Before starting the programming guide, you may have checked out the [Getting Sta
 * [Sample and MiniBatch](#sample-and-minibatch)
 * [Engine](#engine)
 * [Optimizer](#optimizer)
-* Validator(WIP)
-* Spark MLPipeline(WIP)
+* [Validator](#validator)
+* Spark ML Pipeline(WIP)
 * Model Persist(WIP)
-* Load Caffe / Torch Model(WIP)
 * [Logging](#logging)
 
 ## Tensor
@@ -219,6 +218,13 @@ init_engine()    # python: check spark conf values
 **Optimizer** represent a optimization process, aka training.
 
 You need to provide the model, train data set and loss function to start a optimization.
+```scala
+val optimizer = Optimizer(
+  model = model,
+  dataset = trainDataSet,
+  criterion = new ClassNLLCriterion[Float]()
+)
+```
 
 You can set other properties of a optimization process. Here's some examples:
 * Hyper Parameter
@@ -262,6 +268,14 @@ BigDL employs a synchronous distributed training. In each iteration, each worker
 gradients with local data and local model, sync the gradients and update the weights with a given optimization method(e.g. SGD, Adagrad).
 
 In gradients and weights sync, BigDL doesn't use the RDD APIs like(broadcast, reduce, aggregate, treeAggregate). The problem of these methods is every worker need to communicate with driver, so the driver will become the bottleneck if the parameter is too large or the workers are too many. Instead, BigDL implement a P2P algorithm for parameter sync to remove the bottleneck. For detail of the algorithm, please see the [code](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/optim/DistriOptimizer.scala)
+
+## Validator
+Validator represent testing the model with some metrics. The model can be loaded from disk or trained from optimization. The metrics can be Top1 accuracy, Loss, etc.
+```scala
+// Test the model with validationSet and Top1 accuracy
+val validator = Validator(model, validationSet)
+val result = validator.test(Array(new Top1Accuracy[Float]))
+```
 
 ## Logging
 In the training, BigDL provide a straight forward logging like this. You can see epoch/iteration/loss/throughput directly from the log.
