@@ -7,7 +7,7 @@ Before starting the programming guide, you may have checked out the [Getting Sta
   * [Construct complex networks](#construct-complex-networks)
   * [Build neural network models](#build-neural-network-models)
 * [Criterion](#criterion)
-* Transformer(WIP)
+* [Transformer](#transformer)
 * Sample / MiniBatch(WIP)
 * [Engine](#engine)
 * Optimizer(WIP)
@@ -143,6 +143,38 @@ scala> mse.forward(prediction, target) // use mse to get the loss, returns 1/n s
 res11: Float = 0.2600022
 
 ```
+## Transformer
+Transformer is for pre-processing. In many deep learning workload, the data need to be pre-processed before feed them into model. For example, in CNN, the image file need to be decoded from some compressed format(e.g. jpeg) to float arrays, normalized and cropped to some fixed shape. You can also find pre-processing in other types of deep learning work load(e.g. NLP, speech recognition). In BigDL, we provide many pre-process procedures for user. They're implemented as Transformer.
+
+The transformer interface is
+```scala
+trait Transformer[A, B] extends Serializable {
+  def apply(prev: Iterator[A]): Iterator[B]
+}
+```
+
+It's simple, right? What a transformer do is convert a sequence of objects of Class A to a sequence of objects of Class B.
+
+Transformer is flexible. You can chain them together to do pre-processing. Let's still use the CNN example, say first we need read image files from given paths, then extract the image binaries to array of float, then normalized the image content and crop a fixed size from the image at a random position. Here we need 4 transformers, `PathToImage`, `ImageToArray`, `Normalizor` and `Cropper`. And then chain them together.
+```scala
+class PathToImage extends Transformer[Path, Image]
+class ImageToArray extends Transformer[Image, Array]
+class Normalizor extends Transformer[Array, Array]
+class Cropper extends Transformer[Array, Array]
+
+PathToImage -> ImageToArray -> Normalizor -> Cropper
+```
+
+Another benefit from `Transformer` is code reuse. You may find that for similar tasks, although there's a little difference, many pre-processing steps are same. So instead of a big single pre-process function, break it into small steps can improve the code reuse and save your time.
+
+Transformer can work with Spark easily. For example, to transform RDD[A] to RDD[B]
+```scala
+val rddA : RDD[A] = ...
+val tran : Transformer[A, B] = ...
+val rddB : RDD[B] = rdd.mapPartitions(tran(_))
+```
+
+Transformer here is different from [Spark ML pipeline Transformer](https://spark.apache.org/docs/latest/ml-pipeline.html). But they serve the same idea. 
 
 ## Engine
 BigDL need some environment variables be set correctly to get a good performance. `Engine.init` method can help you set and verify them.
