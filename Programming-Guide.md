@@ -10,7 +10,7 @@ Before starting the programming guide, you may have checked out the [Getting Sta
 * [Transformer](#transformer)
 * [Sample and MiniBatch](#sample-and-minibatch)
 * [Engine](#engine)
-* Optimizer(WIP)
+* [Optimizer](#optimizer)
 * Validator(WIP)
 * Spark MLPipeline(WIP)
 * Model Persist(WIP)
@@ -215,6 +215,54 @@ Engine.init    // scala: check spark conf values
 ```python
 init_engine()    # python: check spark conf values
 ```
+## Optimizer
+**Optimizer** represent a optimization process, aka training.
+
+You need to provide the model, train data set and loss function to start a optimization.
+
+You can set other properties of a optimization process. Here's some examples:
+* Hyper Parameter
+```scala
+optimizer.setState(
+  T(
+    "learningRate" -> 0.01,
+    "weightDecay" -> 0.0005,
+    "momentum" -> 0.9,
+    "dampening" -> 0.0,
+    "learningRateSchedule" -> SGD.EpochStep(25, 0.5)
+  )
+)
+```
+* Optimization method, the default one is SGD
+```scala
+// Change optimization method to adagrad
+optimizer.setOptimMethod(new Adagrad())
+```
+* When to stop, the default one is stopped after 100 iteration
+```scala
+// Stop after 10 epoch
+optimizer.setEndWhen(Trigger.maxEpoch(10))
+```
+* Checkpoint
+```scala
+// Every 50 iteration save current model and training status to ./checkpoint
+optimizer.setCheckpoint("./checkpoint", Trigger.severalIteration(50))
+```
+* Validation
+You can provide a separated data set for validation.
+```scala
+// Every epoch do a validation on valData, use Top1 accuracy metrics
+optimizer.setValidation(Trigger.everyEpoch, valData, Array(new Top1Accuracy[Float]))
+```
+
+### How BigDL train models in a distributed cluster?
+BigDL distributed training is data parallelism. The training data is split among workers and cached in memory. A complete model is also cached on each worker. The model only uses the data of the same worker in the training.
+
+BigDL employs a synchronous distributed training. In each iteration, each worker will sync the latest weights, calculate
+gradients with local data and local model, sync the gradients and update the weights with a given optimization method(e.g. SGD, Adagrad).
+
+In gradients and weights sync, BigDL doesn't use the RDD APIs like(broadcast, reduce, aggregate, treeAggregate). The problem of these methods is every worker need to communicate with driver, so the driver will become the bottleneck if the parameter is too large or the workers are too many. Instead, BigDL implement a P2P algorithm for parameter sync to remove the bottleneck. For detail of the algorithm, please see the [code](https://github.com/intel-analytics/BigDL/blob/master/dl/src/main/scala/com/intel/analytics/bigdl/optim/DistriOptimizer.scala)
+
 ## Logging
 In the training, BigDL provide a straight forward logging like this. You can see epoch/iteration/loss/throughput directly from the log.
 ```
