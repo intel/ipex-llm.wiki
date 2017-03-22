@@ -8,5 +8,5 @@
   * [Examples](https://github.com/intel-analytics/BigDL/wiki/Examples)
   * [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide)
   * [Configurations](https://github.com/intel-analytics/BigDL/wiki/Configurations)
-  * [Experimental Python Binding](https://github.com/intel-analytics/BigDL/blob/master/pyspark/bigdl/README.md)
+  * [Experimental Python Binding](https://github.com/intel-analytics/BigDL/blob/master/pyspark/dl/README.md)
   * [Known Issues](https://github.com/intel-analytics/BigDL/wiki/Getting-Started#known-issues)
