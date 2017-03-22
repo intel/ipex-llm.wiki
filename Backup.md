@@ -54,7 +54,7 @@ res2: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 [com.intel.analytics.bigdl.tensor.DenseTensor of size 2x3]
 ```
 
-You may find that after the fill method was called, the contents of the tensor has been changed rather than returning a new tensor. There are also many other constructors to create tensors, for more details, please refer to [Tensor Page](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/tensor).
+You may find that after the fill method was called, the contents of the tensor has been changed rather than returning a new tensor. There are also many other constructors to create tensors, for more details, please refer to [Tensor Page](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/tensor).
 
 The input type of a module typically is `Tensor`, but sometimes it can be `Table` of `Tensor`. Table is a data structure widely used in BigDL, defined in `package com.intel.analytics.bigdl.utils`. It contains key-value pairs. If the key is omitted, the default key will be the index of the elements. For the detailed methods of Table, please refer to [Table Documentation](). There is a syntax sugar to create a `Table` with `T()` constructor. 
 
@@ -77,7 +77,7 @@ res2: com.intel.analytics.bigdl.utils.Table =
 
 ```
 
-Tensor as the main data structure in our neural network graph, it has many operations. If your development need to use some more tensor operations you do not know please refer to [Tensor Page](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/tensor) 
+Tensor as the main data structure in our neural network graph, it has many operations. If your development need to use some more tensor operations you do not know please refer to [Tensor Page](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/tensor) 
 
 ## NN
 NN is the abbreviation of neural networks, which is the most important concept in BigDL. It consists of two main parts, one is `Module` and the other one is `Criterion`. Modules can be used to created as the layer of the neural networks, and the criterion as the objective function to evaluate the networks. They are in the `com.intel.analytics.bigdl.nn` package. A simple example is given here.
@@ -186,7 +186,7 @@ res9: com.intel.analytics.bigdl.nn.abstractnn.Activity =
 ```
 where `g` is a sum layer of summing the output of `f` together. 
 
-For more detailed modules and criterion, please look at the [NN page](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/nn)
+For more detailed modules and criterion, please look at the [NN page](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn)
 
 ### Backward Pass
 Suppose we have an function `h` that computes the **z** = h(**x**), and then whose output is passed to a loss function L(**z**). For a particular input **z ∈ ℝ^n** of `h`, the output is **z ∈ ℝ^m**. The whole function can be defined as:
@@ -311,7 +311,7 @@ The data in tensor format of the first image can be obtained by:
 ```scala
 val result = labledData.next().data
 ```
-For more details, see [DataSet Page](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/dataset).
+For more details, see [DataSet Page](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/dataset).
 
 ## Optimizer
 BigDL allows user to train the data set automatically locally or in distributed mode on Spark. In order to train data set conveniently, an important component `optimizer`s are provided, which are in `package com.intel.analytics.bigdl.optim`. The user need to pass the model, dataset and criterion to the optimizer and then set some training configuration.
@@ -330,7 +330,7 @@ scala> val optimizer = new LocalOptimizer(
      |       criterion = ClassNLLCriterion[Float]())
 ```
 
-We can set some configuration for optimizers, such as learning rate, optimization methods, when to end and so on. For more configuration settings, please refer to the [Optimizer Page](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/optim)
+We can set some configuration for optimizers, such as learning rate, optimization methods, when to end and so on. For more configuration settings, please refer to the [Optimizer Page](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim)
 
 ```scala
 scala> (optimizer
@@ -343,7 +343,7 @@ To run the optimizer, just call the optimize() function as follows:
 val result = optimizer.optimize()
 ```
 
-For more details, see [Optimizer Page](https://github.com/intel-analytics/BigDL/tree/master/dl/src/main/scala/com/intel/analytics/bigdl/optim)
+For more details, see [Optimizer Page](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim)
 
 ## Setting Global Numeric Type
 We have shown that we can declare a numeric type with explicit type declaration.
