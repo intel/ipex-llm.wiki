@@ -5,7 +5,7 @@ This page shows how to build simple deep learning programs using BigDL, includin
 3. [Image Classification](#image-classification---working-with-spark-dataframe-and-ml-pipeline) - working with Spark DataFrame and ML pipeline
 
 ## Training LeNet on MNIST
-This tutorial is an explanation of what is happening in the [lenet](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet/Train.scala) example, which trains [LeNet](http://yann.lecun.com/exdb/lenet/) on the [MNIST data](http://yann.lecun.com/exdb/mnist/) using BigDL.
+This tutorial is an explanation of what is happening in the [lenet](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet/Train.scala) example, which trains [LeNet-5](http://yann.lecun.com/exdb/lenet/) on the [MNIST data](http://yann.lecun.com/exdb/mnist/) using BigDL.
 
 A BigDL program starts with ````import com.intel.analytics.bigdl._```` and then _**initializes the ````Engine````**_ (including the number of executor nodes, the number of physical cores on each executor, and whether it runs on Spark or as  a local Java program):
 ````scala
