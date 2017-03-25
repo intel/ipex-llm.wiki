@@ -60,7 +60,7 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
   ./dist/bin/bigdl.sh -- \
   spark-submit --master local[core_number] --class com.intel.analytics.bigdl.models.vgg.Train \
   dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar \
-  -f cifar10_folder/ \
+  -f path_to_your_cifar_folder \
   -b batch_size
 
   # Spark standalone mode
@@ -69,7 +69,7 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
   --total-executor-cores total_cores_for_the_job \
   --class com.intel.analytics.bigdl.models.vgg.Train \
   dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar \
-  -f cifar10_folder/ \
+  -f path_to_your_cifar_folder \
   -b batch_size
 
   # Spark yarn mode
@@ -79,7 +79,7 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
   --num-executors executors_number \
   --class com.intel.analytics.bigdl.models.vgg.Train \
   dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar \
-  -f cifar10_folder/ \
+  -f path_to_your_cifar_folder \
   -b batch_size
 ```
 
