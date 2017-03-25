@@ -1,6 +1,6 @@
 This page shows how to run a BigDL program, including 
 * [Interactive Spark Shell](#interactive-spark-shell)
-* [Spark Program (local mode and cluster mode)](#spark-program-local-mode-and-cluster-mode)
+* [Spark Program](#spark-program)
 * [Known Issues](#known-issues)
 * [Next Steps](#next-steps)
 
