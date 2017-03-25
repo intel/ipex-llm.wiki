@@ -1,6 +1,5 @@
 This page shows how to run a BigDL program, including 
 * [Interactive Spark Shell](#interactive-spark-shell)
-* [Local Java Program (single node)](#local-java-program-single-node)
 * [Spark Program (local mode and cluster mode)](#spark-program-local-mode-and-cluster-mode)
 * [Known Issues](#known-issues)
 * [Next Steps](#next-steps)
@@ -49,38 +48,7 @@ res9: com.intel.analytics.bigdl.tensor.Tensor[Double] =
 ```
 For more details about the BigDL APIs, please refer to the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide).
 
-
-## Local Java Program (single node)
-You may run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) training, as a local Java program that runs on a single node (machine) as follows:
-
-1. Download the CIFAR-10 data from [here](https://www.cs.toronto.edu/%7Ekriz/cifar.html). Remember to choose the binary version.
-
-2. Use the `bigdl.sh` script to launch the example as a local Java program as follows:
-
-  ```bash
-  ./dist/bin/bigdl.sh -- \
-  java -cp dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies-and-spark.jar \
-  com.intel.analytics.bigdl.models.vgg.Train \
-  --core core_number \
-  --node 1 \
-  --env local \
-  -f cifar10_folder \
-  -b batch_size
-  ```
-
-  The parameters used in the above command are:
-
-  * --core: The number of _**physical**_ cores of your machine used in the training.
-
-  * --node: The number of nodes (machines) used in the training. As the example runs as a local Java program in this case, it is set to 1.
-
-  * --env: Either "local" or "spark". In this case, it is set to "local"
-
-  * -f: The folder where your put the CIFAR-10 data set
-
-  * -b: The mini-batch size. It is expected that the mini-batch size is a multiple of `node_number * core_number`. In this example, `node_number` is 1 and the mini-batch size is suggested to be set to `core_number * 4`
-
-## Spark Program (local mode and cluster mode)
+## Spark Program
 You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/models/vgg) training, as a standard Spark program (running in either local mode or cluster mode) as follows:
 
 1. Download the CIFAR-10 data from [here](https://www.cs.toronto.edu/%7Ekriz/cifar.html). Remember to choose the binary version.
@@ -88,23 +56,34 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
 2. Use the `bigdl.sh` script to launch the example as a Spark program as follows:
 
   ```bash
+  # Spark local mode
   ./dist/bin/bigdl.sh -- \
-  spark-submit --class com.intel.analytics.bigdl.models.vgg.Train \
+  spark-submit --master local[core_number] --class com.intel.analytics.bigdl.models.vgg.Train \
   dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar \
-  --core core_number_per_node \
-  --node node_number \
-  --env spark \
+  -f cifar10_folder/ \
+  -b batch_size
+
+  # Spark standalone mode
+  ./dist/bin/bigdl.sh -- \
+  spark-submit --master spark://... --executor-cores cores_per_executor \
+  --total-executor-cores total_cores_for_the_job \
+  --class com.intel.analytics.bigdl.models.vgg.Train \
+  dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar \
+  -f cifar10_folder/ \
+  -b batch_size
+
+  # Spark yarn mode
+  ./dist/bin/bigdl.sh -- \
+  spark-submit --master yarn --deploy-mode client \
+  --executor-cores cores_per_executor \
+  --num-executors executors_number \
+  --class com.intel.analytics.bigdl.models.vgg.Train \
+  dist/lib/bigdl-0.1.0-SNAPSHOT-jar-with-dependencies.jar \
   -f cifar10_folder/ \
   -b batch_size
 ```
 
   The parameters used in the above command are:
-
-  * --core: The number of physical cores used in each executor (or container) of the Spark cluster.
-
-  * --node: The number of executor (container) number of the Spark cluster. When running in Spark local mode, it should be set to 1.
-
-  * --env: Either "local" or "spark". In this case, it is set to "spark"
 
   * -f: The folder where your put the CIFAR-10 data set. Note in this example, this is just a local file folder on the Spark driver; as the CIFAR-10 data is somewhat small (about 120MB), we will directly send it from the driver to executors in the example.
 
