@@ -303,14 +303,7 @@ In the training, BigDL provide a straight forward logging like this. You can see
 2017-01-10 10:04:03 INFO  DistriOptimizer$:241 - [Epoch 1 1536/5000][Iteration 4][Wall Clock XXX] Train 512 in XXXseconds. Throughput is XXX records/second. Loss is XXX.
 2017-01-10 10:04:05 INFO  DistriOptimizer$:241 - [Epoch 1 2048/5000][Iteration 5][Wall Clock XXX] Train 512 in XXXseconds. Throughput is XXX records/second. Loss is XXX.
 ```
-The DistriOptimizer log level is INFO. On spark, we suggest that set log level like this
-```scala
-Logger.getLogger("org").setLevel(Level.ERROR)
-Logger.getLogger("akka").setLevel(Level.ERROR)
-Logger.getLogger("breeze").setLevel(Level.ERROR)
-Logger.getLogger("com.intel.analytics.bigdl.optim").setLevel(Level.INFO)
-```
-Currently, we implement a method named with `redirectSparkInfoLogs` in `spark/utils/LoggerFilter.scala`. You can import and redirect at first.
+The DistriOptimizer log level is INFO. Currently, we implement a method named with `redirectSparkInfoLogs` in `spark/utils/LoggerFilter.scala`. You can import and redirect at first.
 
 ```scala
 import com.intel.analytics.bigdl.utils.LoggerFilter
