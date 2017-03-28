@@ -319,6 +319,6 @@ LoggerFilter.redirectSparkInfoLogs()
 
 This method will redirect all logs of `org`, `akka`, `breeze` to `bigdl.log` with `INFO` level, except `org.apache.spark.SparkContext`. And it will output all `ERROR` message in console too.
 
-+ You can disable the redirection with java property `-Dbigdl.utils.LoggerFilter.disable=true`. By default, it will do redirect of all examples and models in out code.
++ You can disable the redirection with java property `-Dbigdl.utils.LoggerFilter.disable=true`. By default, it will do redirect of all examples and models in our code.
 + You can set where the `bigdl.log` will be generated with `-Dbigdl.utils.LoggerFilter.logFile=<path>`. By default, it will be generated under current workspace.
 
