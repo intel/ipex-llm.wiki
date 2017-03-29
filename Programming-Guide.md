@@ -330,18 +330,19 @@ After you start to run your spark job, the train and validation log will be save
 
 As the training started, use command `tensorboard --logdir mylogdir` to start tensorboard. Then open http://[ip]:6006 to watch the training.
 
-TrainSummary will show "Loss" and "Throughput" each iteration by default. You can use `setSummaryTrigger()` to enable "LearningRate" and "Parameters", or change the Loss and Throughput's trigger:
+* TrainSummary will show "Loss" and "Throughput" each iteration by default. You can use `setSummaryTrigger()` to enable "LearningRate" and "Parameters", or change the Loss and Throughput's trigger:
 ```scala
 trainSummary.setSummaryTrigger("LearningRate", Trigger.severalIteration(1))
 trainSummary.setSummaryTrigger("Parameters", Trigger.severalIteration(20))
 ```
 Notice: "Parameters" show the histogram of parameters and gradParameters in the model. But getting parameters from workers is a heavy operation, recommend setting the trigger interval to at least 10 iterations. For a better view, please give names to the layers in model.
 
-ValidationSummary will show the result of ValidationMethod set in optimizer.setValidation(), like "Loss" and "Top1Accuracy".
+* ValidationSummary will show the result of ValidationMethod set in optimizer.setValidation(), like "Loss" and "Top1Accuracy".
 
-Summary also provide readScalar function to read scalar summary by tag name. Like:
+* Summary also provide readScalar function to read scalar summary by tag name. Reading "Loss" from summary:
 ```scala
-val loss = trainSummary.readScalar("Loss")
+val trainLoss = trainSummary.readScalar("Loss")
+val validationLoss = validationSummary.readScalar("Loss")
 ```
  
 
