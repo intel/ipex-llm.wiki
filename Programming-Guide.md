@@ -335,7 +335,7 @@ As the training started, use command `tensorboard --logdir mylogdir` to start te
 trainSummary.setSummaryTrigger("LearningRate", Trigger.severalIteration(1))
 trainSummary.setSummaryTrigger("Parameters", Trigger.severalIteration(20))
 ```
-Notice: "Parameters" show the histogram of parameters and gradParameters in the model. But getting parameters from workers is a heavy operation, recommend setting the trigger interval to at least 10 iterations. For a better view, please give names to the layers in model.
+Notice: "Parameters" show the histogram of parameters and gradParameters in the model. But getting parameters from workers is a heavy operation, recommend setting the trigger interval to at least 10 iterations. For a better visualization, please give names to the layers in model.
 
 * ValidationSummary will show the result of ValidationMethod set in optimizer.setValidation(), like "Loss" and "Top1Accuracy".
 
