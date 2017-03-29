@@ -14,6 +14,7 @@ Before starting the programming guide, you may have checked out the [Getting Sta
 * [Validator](#validator)
 * [Model Persist](#model-persist)
 * [Logging](#logging)
+* [Visualization via TensorBoard](#visualization-via-tensorBoard)
 
 ## Tensor
 Modeled after the [Tensor](https://github.com/torch/torch7/blob/master/doc/tensor.md) class in [Torch](http://torch.ch/), the ```Tensor``` [package](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/tensor) (written in Scala and leveraging [Intel MKL](https://software.intel.com/en-us/intel-mkl)) in BigDL provides numeric computing support for the deep learning applications (e.g., the input, output, weight, bias and gradient of the neural networks).
@@ -314,4 +315,33 @@ This method will redirect all logs of `org`, `akka`, `breeze` to `bigdl.log` wit
 
 + You can disable the redirection with java property `-Dbigdl.utils.LoggerFilter.disable=true`. By default, it will do redirect of all examples and models in our code.
 + You can set where the `bigdl.log` will be generated with `-Dbigdl.utils.LoggerFilter.logFile=<path>`. By default, it will be generated under current workspace.
+
+## Visualization via TensorBoard
+To enable visualization, you need to [install tensorboard](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/visualization/README.md) first, then `setTrainSummary()` and `setValidationSummary()` to your optimizer before you call `optimize()`:
+```scala
+val logdir = "mylogdir"
+val appName = "myapp"
+val trainSummary = TrainSummary(logdir, appName)
+val talidationSummary = ValidationSummary(logdir, appName)
+optimizer.setTrainSummary(trainSummary)
+optimizer.setValidationSummary(validationSummary)
+```
+After you start to run your spark job, the train and validation log will be saved to "mylogdir/myapp/train" and "mylogdir/myapp/validation". Notice: please change the appName before you start a new job, or the log files will conflict.
+
+As the training started, use command `tensorboard --logdir mylogdir` to start tensorboard. Then open http://[ip]:6006 to watch the training.
+
+TrainSummary will show "Loss" and "Throughput" each iteration by default. You can use `setSummaryTrigger()` to enable "LearningRate" and "Parameters", or change the Loss and Throughput's trigger:
+```scala
+trainSummary.setSummaryTrigger("LearningRate", Trigger.severalIteration(1))
+trainSummary.setSummaryTrigger("Parameters", Trigger.severalIteration(20))
+```
+Notice: "Parameters" show the histogram of parameters and gradParameters in the model. But getting parameters from workers is a heavy operation, recommend setting the trigger interval to at least 10 iterations. For a better view, please give names to the layers in model.
+
+ValidationSummary will show the result of ValidationMethod set in optimizer.setValidation(), like "Loss" and "Top1Accuracy".
+
+Summary also provide readScalar function to read scalar summary by tag name. Like:
+```scala
+val loss = trainSummary.readScalar("Loss")
+```
+ 
 
