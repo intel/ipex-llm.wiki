@@ -104,9 +104,6 @@ Note that the instructions above will skip the build of native library code, and
    ```
    For already cloned repos, just use:
    ```{r, engine='sh'}
-   git clone git@github.com:intel-analytics/BigDL-core.git
-   mv BigDL-core core
-   cd core
    git submodule update --init --recursive 
    ```
    If the Intel MKL is not installed to the default path `/opt/intel`, please pass your libiomp5.so's directory path to
