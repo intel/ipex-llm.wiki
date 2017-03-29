@@ -14,7 +14,7 @@ Before starting the programming guide, you may have checked out the [Getting Sta
 * [Validator](#validator)
 * [Model Persist](#model-persist)
 * [Logging](#logging)
-* [Visualization via TensorBoard](#visualization-via-tensorBoard)
+* [Visualization via TensorBoard](#visualization-via-tensorboard)
 
 ## Tensor
 Modeled after the [Tensor](https://github.com/torch/torch7/blob/master/doc/tensor.md) class in [Torch](http://torch.ch/), the ```Tensor``` [package](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/tensor) (written in Scala and leveraging [Intel MKL](https://software.intel.com/en-us/intel-mkl)) in BigDL provides numeric computing support for the deep learning applications (e.g., the input, output, weight, bias and gradient of the neural networks).
