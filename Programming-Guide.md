@@ -330,7 +330,7 @@ After you start to run your spark job, the train and validation log will be save
 
 As the training started, use command `tensorboard --logdir mylogdir` to start tensorboard. Then open http://[ip]:6006 to watch the training.
 
-* TrainSummary will show "Loss" and "Throughput" each iteration by default. You can use `setSummaryTrigger()` to enable "LearningRate" and "Parameters", or change the Loss and Throughput's trigger:
+* TrainSummary will show "Loss" and "Throughput" each iteration by default. You can use `setSummaryTrigger()` to enable "LearningRate" and "Parameters", or change the "Loss" and "Throughput"'s trigger:
 ```scala
 trainSummary.setSummaryTrigger("LearningRate", Trigger.severalIteration(1))
 trainSummary.setSummaryTrigger("Parameters", Trigger.severalIteration(20))
@@ -345,4 +345,3 @@ val trainLoss = trainSummary.readScalar("Loss")
 val validationLoss = validationSummary.readScalar("Loss")
 ```
  
-
