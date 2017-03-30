@@ -26,7 +26,7 @@
 * [ParallelCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/ParallelCriterion.scala)a weighted sum of other criterions each applied to a different input and target;
 * [MarginRankingCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/MarginRankingCriterion.scala)ranks two inputs;
 * [CriterionTable](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/CriterionTable.scala) accept a table of inputs.
-* [SoftmaxWithCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SoftmaxWithCriterion.scala)
+* [SoftmaxWithCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SoftmaxWithCriterion.scala) combines Softmax + MultinomialLogisticLoss. 
 * [TimeDistributedCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/TimeDistributedCriterion.scala)
 
 
