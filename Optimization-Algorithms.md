@@ -1,8 +1,55 @@
-* [**Adadelta**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adadelta.scala) - Reference: [ADADELTA: An Adaptive Learning Rate Method](http://arxiv.org/abs/1212.5701)
-* [**Adgrad**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adagrad.scala) - Reference: [Adaptive Subgradient Methods for Online Learning and Stochastic Optimization](http://jmlr.org/papers/v12/duchi11a.html)
-* [**Adam**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adam.scala) - Reference: [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
-* [**Adamax**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adamax.scala) - Adamax optimizer from Adam paper's Section 7. It is a variant of Adam based on the infinity norm. Reference: [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
-* [**L-BFGS**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/LBFGS.scala)
-* [**RMSprop**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/RMSprop.scala) -
-This optimizer is usually a good choice for recurrent neural networks. Reference: [rmsprop: Divide the gradient by a running average of its recent magnitude ](http://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)
-* [**SGD**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/SGD.scala) - Stochastic gradient descent optimizer.
+## [**Adadelta**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adadelta.scala) 
+Adadelta optimizer.
+* Reference: [ADADELTA: An Adaptive Learning Rate Method](http://arxiv.org/abs/1212.5701)
+## [**Adgrad**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adagrad.scala) 
+Adagrad Optimizer.
+* Reference: [Adaptive Subgradient Methods for Online Learning and Stochastic Optimization](http://jmlr.org/papers/v12/duchi11a.html)
+## [**Adam**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adam.scala) 
+Adam Optimizer.
+* Reference: [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
+## [**Adamax**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adamax.scala) 
+ Adamax optimizer from Adam paper's Section 7. It is a variant of Adam based on the infinity norm. 
+* Reference: [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
+## [**L-BFGS**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/LBFGS.scala)
+L-BFGS Optimizer.
+## [**RMSprop**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/RMSprop.scala) 
+RMSprop optimizer. This optimizer is usually a good choice for recurrent neural networks. 
+* Reference: [rmsprop: Divide the gradient by a running average of its recent magnitude ](http://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)
+## [**SGD**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/SGD.scala)
+Stochastic gradient descent optimizer.
+### Arguments
+#### Control the Learning rate
+By default, the learning can be controlled using below configurations
+   * `learningRate`: initial learning rate, the next iteration 
+   * `learningRateDecay`: learning rate decay coefficient
+The actual learning rate is calculated using below formula (iteration starts from 1): 
+```scala
+learningRate / (1 + (iter-1) * learningRateDecay)
+```
+If the default policy above does not fit your needs, you could specify a learning rate schedule 
+   * `learningRateSchedule`: the learning rate schedule
+
+Set a learningRateSchedule like below:
+```scala
+optimizer.setState(
+  T(
+    //...
+    "learningRateSchedule" -> SGD.EpochStep(25, 0.5)
+  )
+)
+```
+If you set a learningRateSchedule, the new policy will take over the settings of learning rates. In this case, `learningRate` and `learningRateDecay` may not be part of the actual learning rate calculation or may be interpreted differently (though in many policy implementations `learningRate` is still interpreted as initial learning rate, while `learningRateDecay` is rarely used). Each policy has a different way of calculating the actual learning rate. You need to refer to the API docs of each learningRateSchedule [code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/SGD.scala) and see how actual learning rate is calculated. Supported learning rate schedules as below. 
+   * SGD.EpochSchedule
+   * SGD.EpochStep
+   * SGD.EpochDecay
+   * SGD.Poly
+   * SGD.Step
+   
+##### weight decay
+   * `weightDecay`: weight decay
+   * `weightDecays`: 1D tensor of individual weight decays
+##### momentum related
+   * `momentum`: momentum
+   * `dampening`: dampening for momentum
+   * `nesterov`: enables Nesterov momentum
+
