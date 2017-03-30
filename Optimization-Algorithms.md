@@ -19,14 +19,14 @@ RMSprop optimizer. This optimizer is usually a good choice for recurrent neural 
 Stochastic gradient descent optimizer.
 ### Arguments
 #### Control the Learning rate
-By default, the learning can be controlled using below configurations
-   * `learningRate`: initial learning rate, the next iteration 
+By default, the learning rate can be controlled using below configurations
+   * `learningRate`: initial learning rate 
    * `learningRateDecay`: learning rate decay coefficient
 The actual learning rate is calculated using below formula (iteration starts from 1): 
 ```scala
 learningRate / (1 + (iter-1) * learningRateDecay)
 ```
-If the default policy above does not fit your needs, you could specify a learning rate schedule 
+If the default policy above does not fit your needs, you could also specify a learning rate schedule 
    * `learningRateSchedule`: the learning rate schedule
 
 Set a learningRateSchedule like below:
@@ -38,17 +38,16 @@ optimizer.setState(
   )
 )
 ```
-If you set a learningRateSchedule, the new policy will take over the settings of learning rates. In this case, `learningRate` and `learningRateDecay` may not be part of the actual learning rate calculation or may be interpreted differently (though in many policy implementations `learningRate` is still interpreted as initial learning rate, while `learningRateDecay` is rarely used). Each policy has a different way of calculating the actual learning rate. You need to refer to the API docs of each learningRateSchedule [code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/SGD.scala) and see how actual learning rate is calculated. Supported learning rate schedules as below. 
-   * SGD.EpochSchedule
-   * SGD.EpochStep
-   * SGD.EpochDecay
-   * SGD.Poly
-   * SGD.Step
+If you set a learningRateSchedule, the new policy will take over the settings of learning rates. In this case, `learningRate` and `learningRateDecay` may not be part of the actual learning rate calculation or may be interpreted differently (though in many policy implementations `learningRate` is still interpreted as initial learning rate, while `learningRateDecay` is rarely used). Each policy has a different way of calculating the actual learning rate. You need to refer to the API docs of each learningRateSchedule [code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/SGD.scala) and see how actual learning rate is calculated. Supported learning rate schedules are as below. 
+   * `SGD.EpochSchedule`
+   * `SGD.EpochStep`
+   * `SGD.EpochDecay
+   * `SGD.Poly`
+   * `SGD.Step`
    
-##### weight decay
+#### Control weight decay
    * `weightDecay`: weight decay
-   * `weightDecays`: 1D tensor of individual weight decays
-##### momentum related
+#### Control momentum
    * `momentum`: momentum
    * `dampening`: dampening for momentum
    * `nesterov`: enables Nesterov momentum
