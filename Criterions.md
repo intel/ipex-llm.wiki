@@ -1,4 +1,4 @@
-### Classification Criterion:
+### Classification Criterions:
 * [BCECriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/BCECriterion.scala) binary cross-entropy for Sigmoid (two-class version of ClassNLLCriterion);
 * [ClassNLLCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/ClassNLLCriterion.scala) negative log-likelihood for LogSoftMax (multi-class);
 * [CrossEntropyCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/CrossEntropyCriterion.scala) combines LogSoftMax and ClassNLLCriterion;
@@ -9,7 +9,7 @@
 * [MultiLabelSoftMarginCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/MultiLabelSoftMarginCriterion.scala) multi-class multi-classification loss based on binary cross-entropy;
 * [MultiMarginCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/MultiMarginCriterion.scala) multi-class margin-based loss;
 
-### Regression Criterion
+### Regression Criterions:
 * [AbsCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/AbsCriterion.scala) measures the mean absolute value of the element-wise difference between input;
 * [SmoothL1Criterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SmoothL1Criterion.scala) a smooth version of the AbsCriterion;
 * [SmoothL1CriterionWithWeights](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SmoothL1CriterionWithWeights.scala) SmoothL1Criterion with weights
