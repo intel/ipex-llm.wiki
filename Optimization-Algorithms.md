@@ -1,20 +1,57 @@
 ## [**Adadelta**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adadelta.scala) 
 Adadelta optimizer.
-* Reference: [ADADELTA: An Adaptive Learning Rate Method](http://arxiv.org/abs/1212.5701)
+### Arguments
+   * `learningRate`: initial learning rate
+   * `learningRateDecay`: learning rate decay
+   * `decayRate`: decayRate, also called interpolation parameter rho
+   * `Epsilon`: for numerical stability
+### Reference 
+   * [ADADELTA: An Adaptive Learning Rate Method](http://arxiv.org/abs/1212.5701)
 ## [**Adgrad**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adagrad.scala) 
 Adagrad Optimizer.
-* Reference: [Adaptive Subgradient Methods for Online Learning and Stochastic Optimization](http://jmlr.org/papers/v12/duchi11a.html)
+### Arguments
+   * `learningRate`: initial learning rate
+   * `learningRateDecay`: learning rate decay
+### Reference 
+   * [Adaptive Subgradient Methods for Online Learning and Stochastic Optimization](http://jmlr.org/papers/v12/duchi11a.html)
 ## [**Adam**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adam.scala) 
 Adam Optimizer.
-* Reference: [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
+### Arguments
+   * `learningRate`: initial learning rate
+   * `learningRateDecay`: learning rate decay
+   * `beta1`: first moment coefficient
+   * `beta2`: second moment coefficient
+   * `Epsilon`: for numerical stability
+### Reference
+ * [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
 ## [**Adamax**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adamax.scala) 
  Adamax optimizer from Adam paper's Section 7. It is a variant of Adam based on the infinity norm. 
-* Reference: [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
+### Arguments
+   * `learningRate`: learning rate
+   * `beta1`: first moment coefficient
+   * `beta2`: second moment coefficient
+   * `Epsilon`: for numerical stability
+### Reference
+* [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
 ## [**L-BFGS**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/LBFGS.scala)
 L-BFGS Optimizer.
+### Arguments
+   * `maxIter`: Maximum number of iterations allowed
+   * `maxEval`: Maximum number of function evaluations
+   * `tolFun`: Termination tolerance on the first-order optimality
+   * `tolX`: Termination tol on progress in terms of func/param changes
+   * `lineSearch`: A line search function
+   * `learningRate`: If no line search provided, then a fixed step size is used
 ## [**RMSprop**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/RMSprop.scala) 
 RMSprop optimizer. This optimizer is usually a good choice for recurrent neural networks. 
-* Reference: [rmsprop: Divide the gradient by a running average of its recent magnitude ](http://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)
+### Arguments
+  * `learningRate`: initial learning rate 
+  * `learningRateDecay`: learning rate decay coefficient
+  * `decayRate`: decay rate, also called rho
+  * `Epsilon`: for numerical stability
+
+### Reference: 
+* [rmsprop: Divide the gradient by a running average of its recent magnitude ](http://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)
 ## [**SGD**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/SGD.scala)
 Stochastic gradient descent optimizer.
 ### Arguments
