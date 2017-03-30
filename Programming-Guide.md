@@ -173,7 +173,7 @@ val tran : Transformer[A, B] = ...
 val rddB : RDD[B] = rdd.mapPartitions(tran(_))
 ```
 
-Transformer here is different from [Spark ML pipeline Transformer](https://spark.apache.org/docs/latest/ml-pipeline.html). But they serve the same idea. 
+Transformer here is different from [Spark ML pipeline Transformer](https://spark.apache.org/docs/latest/ml-pipeline.html). But they serve similar purpose. 
 
 ## Sample and MiniBatch
 **Sample** represent one `item` of your data set. For example, one image in image classification, one word in word2vec and one sentence in RNN language model.
