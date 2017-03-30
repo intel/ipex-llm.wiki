@@ -1,8 +1,8 @@
-* [Adadelta](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adadelta.scala) - Zeiler, M. D. (2012). ADADELTA: An Adaptive Learning Rate Method. [Paper Link](http://arxiv.org/abs/1212.5701)
-* [Adgrad](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adagrad.scala) - Duchi, J., Hazan, E., & Singer, Y. (2011). Adaptive Subgradient Methods for Online Learning and Stochastic Optimization. Journal of Machine Learning Research, 12, 2121–2159. [Paper Link](http://jmlr.org/papers/v12/duchi11a.html)
-* [Adam](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adam.scala) - Kingma, D. P., & Ba, J. L. (2015). Adam: a Method for Stochastic Optimization. International Conference on Learning Representations, 1–13 [Paper Link](https://arxiv.org/abs/1412.6980)
-* [Adamax](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adamax.scala) - A variant of Adam based on the infinity norm. [Paper Link](https://arxiv.org/abs/1412.6980)
-* [L-BFGS](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/LBFGS.scala)
-* [RMSprop](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/RMSprop.scala) -
- Proposed by Hinton [See Hinton's slides](http://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)
-* [SGD](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/SGD.scala) - mini-batch SGD
+* [**Adadelta**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adadelta.scala) - Reference: [ADADELTA: An Adaptive Learning Rate Method](http://arxiv.org/abs/1212.5701)
+* [**Adgrad**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adagrad.scala) - Reference: [Adaptive Subgradient Methods for Online Learning and Stochastic Optimization](http://jmlr.org/papers/v12/duchi11a.html)
+* [**Adam**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adam.scala) - Reference: [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
+* [**Adamax**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adamax.scala) - Adamax optimizer from Adam paper's Section 7. It is a variant of Adam based on the infinity norm. Reference: [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
+* [**L-BFGS**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/LBFGS.scala)
+* [**RMSprop**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/RMSprop.scala) -
+ Proposed by Hinton. Reference: [Hinton's slides](http://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)
+* [**SGD**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/SGD.scala) - mini-batch SGD
