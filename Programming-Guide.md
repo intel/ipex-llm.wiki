@@ -215,7 +215,7 @@ Engine.init    // scala: check spark conf values
 init_engine()    # python: check spark conf values
 ```
 ## Optimizer
-**Optimizer** represent a optimization process, aka training.
+**Optimizer** represent a optimization process, aka training. 
 
 You need to provide the model, train data set and loss function to start a optimization.
 ```scala
@@ -239,7 +239,7 @@ optimizer.setState(
   )
 )
 ```
-* Optimization method, the default one is SGD
+* Optimization method, the default one is SGD. See [Optimization Algorithms](https://github.com/intel-analytics/BigDL/wiki/Optimization-Algorithms) for a list of supported optimization methods.
 ```scala
 // Change optimization method to adagrad
 optimizer.setOptimMethod(new Adagrad())
