@@ -4,5 +4,5 @@
 * [**Adamax**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adamax.scala) - Adamax optimizer from Adam paper's Section 7. It is a variant of Adam based on the infinity norm. Reference: [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
 * [**L-BFGS**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/LBFGS.scala)
 * [**RMSprop**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/RMSprop.scala) -
- Proposed by Hinton. Reference: [Hinton's slides](http://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)
+ rmsprop: Divide the gradient by a running average of its recent magnitude Reference: [Hinton's slides](http://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)
 * [**SGD**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/SGD.scala) - mini-batch SGD
