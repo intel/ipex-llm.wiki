@@ -1,7 +1,12 @@
 ## Overview
+We support below optimization methods in BigDL. Use below links to jump to the section you're interested. 
 * [Adadelta](#adadelta)
+* [Adgrad](#adgrad)
 * [Adam](#adam)
-* [Module](#module)
+* [Adamax](#adamax) 
+* [L-BFGS](#l-bfgs) 
+* [RMSprop](#rmsprop) 
+* [SGD](#sgd) 
 
 ## Adadelta
 Adadelta optimizer. [Code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adadelta.scala) 
@@ -20,8 +25,8 @@ Adagrad Optimizer. [Code](https://github.com/intel-analytics/BigDL/blob/master/s
    * `learningRateDecay`: learning rate decay
 ### Reference 
    * [Adaptive Subgradient Methods for Online Learning and Stochastic Optimization](http://jmlr.org/papers/v12/duchi11a.html)
-## [**Adam**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adam.scala) 
-Adam Optimizer.
+## Adam
+Adam Optimizer. [Code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adam.scala) 
 ### Arguments
    * `learningRate`: initial learning rate
    * `learningRateDecay`: learning rate decay
@@ -30,8 +35,8 @@ Adam Optimizer.
    * `Epsilon`: for numerical stability
 ### Reference
  * [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
-## [**Adamax**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adamax.scala) 
- Adamax optimizer from Adam paper's Section 7. It is a variant of Adam based on the infinity norm. 
+## Adamax 
+ Adamax optimizer from Adam paper's Section 7. It is a variant of Adam based on the infinity norm. [Code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adamax.scala)
 ### Arguments
    * `learningRate`: learning rate
    * `beta1`: first moment coefficient
@@ -39,8 +44,8 @@ Adam Optimizer.
    * `Epsilon`: for numerical stability
 ### Reference
 * [Adam: a Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
-## [**L-BFGS**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/LBFGS.scala)
-L-BFGS Optimizer.
+## L-BFGS
+L-BFGS Optimizer. [Code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/LBFGS.scala)
 ### Arguments
    * `maxIter`: Maximum number of iterations allowed
    * `maxEval`: Maximum number of function evaluations
@@ -48,8 +53,8 @@ L-BFGS Optimizer.
    * `tolX`: Termination tol on progress in terms of func/param changes
    * `lineSearch`: A line search function
    * `learningRate`: If no line search provided, then a fixed step size is used
-## [**RMSprop**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/RMSprop.scala) 
-RMSprop optimizer. This optimizer is usually a good choice for recurrent neural networks. 
+## RMSprop
+RMSprop optimizer. This optimizer is usually a good choice for recurrent neural networks. [Code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/RMSprop.scala) 
 ### Arguments
   * `learningRate`: initial learning rate 
   * `learningRateDecay`: learning rate decay coefficient
@@ -58,8 +63,8 @@ RMSprop optimizer. This optimizer is usually a good choice for recurrent neural 
 
 ### Reference: 
 * [rmsprop: Divide the gradient by a running average of its recent magnitude ](http://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)
-## [**SGD**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/SGD.scala)
-Stochastic gradient descent optimizer.
+## SGD
+Stochastic gradient descent optimizer. [Code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/SGD.scala)
 ### Arguments
 #### Control the Learning rate
 By default, the learning rate can be controlled using below configurations
