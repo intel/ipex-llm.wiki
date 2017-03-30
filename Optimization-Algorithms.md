@@ -1,6 +1,6 @@
 ## Overview
-* [Adadelta](#Adadelta)
-* [Adam](#Adam)
+* [Adadelta](#adadelta)
+* [Adam](#adam)
 * [Module](#module)
 
 ## Adadelta
