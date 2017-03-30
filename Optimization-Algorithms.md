@@ -1,4 +1,4 @@
-* [Adadelta](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adadelta.scala)
+* [Adadelta](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adadelta.scala) Adadelta implementation for SGD: http://arxiv.org/abs/1212.5701
 * [Adgrad](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adagrad.scala)
 * [Adam](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adam.scala)
 * [Adamax](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adamax.scala)
