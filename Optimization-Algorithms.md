@@ -71,6 +71,7 @@ Stochastic gradient descent optimizer. [Code](https://github.com/intel-analytics
 By default, the learning rate can be controlled using below configurations
    * `learningRate`: initial learning rate 
    * `learningRateDecay`: learning rate decay coefficient
+
 The actual learning rate is calculated using below formula (iteration starts from 1): 
 ```scala
 learningRate / (1 + (iter-1) * learningRateDecay)
