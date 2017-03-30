@@ -270,7 +270,7 @@ gradients with local data and local model, sync the gradients and update the wei
 In gradients and weights sync, BigDL doesn't use the RDD APIs like(broadcast, reduce, aggregate, treeAggregate). The problem of these methods is every worker need to communicate with driver, so the driver will become the bottleneck if the parameter is too large or the workers are too many. Instead, BigDL implement a P2P algorithm for parameter sync to remove the bottleneck. For detail of the algorithm, please see the [code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/DistriOptimizer.scala)
 
 ## Validator
-Validator represent testing the model with some metrics. The model can be loaded from disk or trained from optimization. The metrics can be Top1 accuracy, Loss, etc. See a list of supported [Validation Methods](https://github.com/intel-analytics/BigDL/wiki/Validation-Methods)
+Validator represent testing the model with some metrics. The model can be loaded from disk or trained from optimization. The metrics can be Top1 accuracy, Loss, etc. See [Validation Methods](https://github.com/intel-analytics/BigDL/wiki/Validation-Methods) for a list of supported validation methods
 ```scala
 // Test the model with validationSet and Top1 accuracy
 val validator = Validator(model, validationSet)
