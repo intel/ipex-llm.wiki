@@ -1,5 +1,11 @@
-## [**Adadelta**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adadelta.scala) 
-Adadelta optimizer.
+## Overview
+* [Adadelta](#Adadelta)
+* [Adam](#Adam)
+* [Module](#module)
+
+## Adadelta
+Adadelta optimizer. [Code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adadelta.scala) 
+.
 ### Arguments
    * `learningRate`: initial learning rate
    * `learningRateDecay`: learning rate decay
@@ -7,8 +13,8 @@ Adadelta optimizer.
    * `Epsilon`: for numerical stability
 ### Reference 
    * [ADADELTA: An Adaptive Learning Rate Method](http://arxiv.org/abs/1212.5701)
-## [**Adgrad**](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adagrad.scala) 
-Adagrad Optimizer.
+## Adgrad
+Adagrad Optimizer. [Code](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/Adagrad.scala) 
 ### Arguments
    * `learningRate`: initial learning rate
    * `learningRateDecay`: learning rate decay
