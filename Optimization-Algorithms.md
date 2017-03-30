@@ -23,6 +23,7 @@ Adagrad Optimizer. [Code](https://github.com/intel-analytics/BigDL/blob/master/s
 ### Arguments
    * `learningRate`: initial learning rate
    * `learningRateDecay`: learning rate decay
+   * `weightDecay`: weight decay
 ### Reference 
    * [Adaptive Subgradient Methods for Online Learning and Stochastic Optimization](http://jmlr.org/papers/v12/duchi11a.html)
 ## Adam
