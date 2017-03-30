@@ -135,7 +135,7 @@ Note that the instructions above will build BigDL with Spark 1.5.x or 1.6.x (usi
 ## IDE Settings
 We set the scope of spark related library to `provided` in pom.xml. The reason is that we don't want package spark related jars which will make bigdl a huge jar, and generally as bigdl is invoked by spark-submit, these dependencies will be provided by spark at run-time.
 
-This will cause a problem in IDE. When you run applications, it will throw `NoClassDefFoundError` because the library scope is provided.
+This will cause a problem in IDE. When you run applications, it will throw `NoClassDefFoundError` because the library scope is `provided`.
 
 You can easily change the scopes by the `all-in-one` profile.
 
