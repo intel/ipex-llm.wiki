@@ -1,5 +1,5 @@
 ### Classification Criterion:
-* [BCECriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/BCECriterion.scala) binary cross-entropy for Sigmoid (two-class version of [ClassNLLCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/ClassNLLCriterion.scala));
+* [BCECriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/BCECriterion.scala) binary cross-entropy for Sigmoid (two-class version of ClassNLLCriterion);
 * [ClassNLLCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/ClassNLLCriterion.scala) negative log-likelihood for LogSoftMax (multi-class);
 * [CrossEntropyCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/CrossEntropyCriterion.scala) combines LogSoftMax and ClassNLLCriterion;
 * [ClassSimplexCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/ClassSimplexCriterion.scala) A simplex embedding criterion for classification.
@@ -12,7 +12,7 @@
 ### Regression Criterion
 * [AbsCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/AbsCriterion.scala) measures the mean absolute value of the element-wise difference between input;
 * [SmoothL1Criterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SmoothL1Criterion.scala) a smooth version of the AbsCriterion;
-* [SmoothL1CriterionWithWeights](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SmoothL1CriterionWithWeights.scala) [SmoothL1Criterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SmoothL1Criterion.scala) with weights
+* [SmoothL1CriterionWithWeights](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SmoothL1CriterionWithWeights.scala) SmoothL1Criterion with weights
 * [MSECriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/L1HingeEmbeddingCriterion.scala) mean square error (a classic);
 * [DistKLDivCriterion](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/DistKLDivCriterion.scala) Kullback–Leibler divergence (for fitting continuous probability distributions);
 
