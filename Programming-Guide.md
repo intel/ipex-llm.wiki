@@ -119,7 +119,7 @@ object LeNet5 {
 ```
 
 ## Criterion
-Modeled after the [Criterion](https://github.com/torch/nn/blob/master/doc/criterion.md) class in [Torch](http://torch.ch/), the ```Criterion``` class in BigDL will compute loss and gradient (given prediction and target).
+Modeled after the [Criterion](https://github.com/torch/nn/blob/master/doc/criterion.md) class in [Torch](http://torch.ch/), the ```Criterion``` class in BigDL will compute loss and gradient (given prediction and target). See [BigDL Criterions](https://github.com/intel-analytics/BigDL/wiki/Criterion) for a list of supported criterions. 
 ```scala
 scala> val mse = MSECriterion() // mean square error lost, usually used for regression loss
 mse: com.intel.analytics.bigdl.nn.MSECriterion[Float] = com.intel.analytics.bigdl.nn.MSECriterion@0
