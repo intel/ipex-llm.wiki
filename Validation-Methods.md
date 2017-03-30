@@ -1,5 +1,3 @@
-# Validation Methods
-
 * **Loss**: validation loss. See class definition in [ValidationMethod](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/ValidationMethod.scala)
 * **Top1Accuracy**: 
  top 1 accuracy. See class definition in [ValidationMethod](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/optim/ValidationMethod.scala)
