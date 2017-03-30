@@ -25,4 +25,6 @@
 * [LogSoftMax](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/LogSoftMax.scala)
 * [SoftPlus](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SoftPlus.scala)
 * [SoftMin](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SoftMin.scala)
+* [SoftShrink](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SoftShrink.scala)
+* [SoftSign](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SoftSign.scala)
 * ...
