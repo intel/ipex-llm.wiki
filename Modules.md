@@ -8,10 +8,14 @@
 ## Layers
 * [BatchNormalization](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/BatchNormalization.scala)
 * [Dropout](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/Dropout.scala)
+* [LookupTable](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/LookupTable.scala)
 * [SpatialMaxPooling](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SpatialMaxPooling.scala)
 * [SpatialConvolution](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/SpatialConvolution.scala)
 * [RoiPooling](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/RoiPooling.scala)
 * [Reshape](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/Reshape.scala)
+* [GRU](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/GRU.scala)
+* [LSTM](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/LSTM.scala)
+* [LSTMPeephole](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/LSTMPeephole.scala)
 * ...
 
 ## Activations
