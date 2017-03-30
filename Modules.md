@@ -6,6 +6,7 @@
 * ...
 
 ## Layers
+* [Linear](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/Linear.scala)
 * [BatchNormalization](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/BatchNormalization.scala)
 * [Dropout](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/Dropout.scala)
 * [LookupTable](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/LookupTable.scala)
