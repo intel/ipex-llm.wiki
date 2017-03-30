@@ -1,3 +1,4 @@
+To find all supported modules, please refer to [bigdl/nn](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn)
 ## Containers
 * [Sequential](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/Sequential.scala)
 * [Concat](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/nn/Concat.scala)
