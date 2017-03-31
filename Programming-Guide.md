@@ -239,7 +239,7 @@ optimizer.setState(
   )
 )
 ```
-* Optimization method, the default one is SGD. See [Optimization Algorithms](https://github.com/intel-analytics/BigDL/wiki/Optimization-Algorithms) for a list of supported optimization methods.
+* Optimization method, the default one is SGD. See [Optimization Algorithms](https://github.com/intel-analytics/BigDL/wiki/Optimization-Algorithms) for a list of supported optimization methods and their usage.
 ```scala
 // Change optimization method to adagrad
 optimizer.setOptimMethod(new Adagrad())
