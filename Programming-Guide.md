@@ -198,7 +198,7 @@ conf=create_spark_conf()
 sc = SparkContext(conf)
 init_engine()
 ```
-* If you're in spark-shell or Jupyter notebook
+* If you're in spark-shell, Jupyter notebook or yarn-cluster
 
 As the spark context is pre-created, you need start spark-shell or pyspark with `dist/conf/spark-bigdl.conf` file
 ```bash
