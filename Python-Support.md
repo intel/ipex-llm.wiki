@@ -68,15 +68,14 @@ ${SPARK_HOME}/bin/pyspark \
   --properties-file ${BigDL_HOME}/dist/conf/spark-bigdl.conf \
   --driver-cores 5  \
   --driver-memory 10g  \
-  --total-executor-cores 8  \
-  --executor-cores 1  \
+  --total-executor-cores {TOTAL_CORES} \
+  --executor-cores {EXECUTOR_CORES} \
   --executor-memory 20g \
   --py-files ${PYTHON_API_PATH} \
   --jars ${BigDL_JAR_PATH} \
   --conf spark.driver.extraClassPath=${BigDL_JAR_PATH} \
   --conf spark.executor.extraClassPath=bigdl-VERSION-jar-with-dependencies.jar
  ```
-
 
 ## Run a CNN/LSTM/GRU Text Classifier example on standalone cluster
 Please refer to the page
