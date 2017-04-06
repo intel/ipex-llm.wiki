@@ -1,4 +1,4 @@
-# Weight Initializations
+# Weight Initialization
 
 ## Pre-defined Weight Initializers
 ### Uniform
