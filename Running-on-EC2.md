@@ -14,7 +14,7 @@ To make it easier to try out BigDL examples on Spark using EC2, a public AMI is 
 
 Please note that it is highly recommended to run BigDL using EC2 instances with Xeon E5 v3 or v4 processors.
 
-For details on how to launch AMIs on EC2, you may refer to [this blog](https://aws.amazon.com/blogs/ai/the-aws-deep-learning-ami-now-with-ubuntu/). After logging on to the instance, please run a "bootstrap.sh" script to download example scripts.
+After launching the AMI on EC2, please log on to the instance and run a "bootstrap.sh" script to download example scripts.
 
 ```bash
 ./bootstrap.sh
