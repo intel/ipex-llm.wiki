@@ -1,4 +1,7 @@
-# Python Support
+## Python APIs
+
+## Packaging Python dependency
+
 The Python API is almost identical to the scala version, and it would map ndarray to tensor for the training samples, so basically user only need to care about how to manipulate ndarray.
 
 This Python binding has been tested with Python 2.7 and Spark 1.6.0 / Spark 2.0.0.
