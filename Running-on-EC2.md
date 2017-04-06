@@ -11,7 +11,7 @@ To make it easier to try out BigDL examples on Spark using EC2, a public AMI is 
 |--------------|-----------|------------|------------|----------------- |----------|
 |master        |0.1S       |Jan 11, 2017|ami-2552e045|BigDL Client 0.1S |Deprecated|
 |master        |0.2S       |Mar 13, 2017|ami-37b73957|BigDL Client 0.2S |Active    |
-|0.1.0         |0.1.0      |Apr 6, 2017 |ami-2c2fb94c|BigDL Client 0.1.0|Active    |
+|0.1.0         |0.1.0      |Apr 6, 2017 |ami-25c45545|BigDL Client 0.1.0|Active    |
 
 Please note that it is highly recommended to run BigDL using EC2 instances with Xeon E5 v3 or v4 processors.
 
