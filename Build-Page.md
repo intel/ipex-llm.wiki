@@ -20,9 +20,9 @@ Currently, BigDL is host on maven central, here's an example to add the dependen
     <artifactId>bigdl</artifactId>
     <version>0.1.0</version>
 </dependency>
-```sbt
-SBT developers can use
 ```
+SBT developers can use
+```sbt
 libraryDependencies += "com.intel.analytics.bigdl" % "bigdl" % "0.1.0"
 ```
 **Note**: the BigDL lib default supports Spark 1.5.x and 1.6.x; if your project runs on Spark 2.0 and 2.1, use this
