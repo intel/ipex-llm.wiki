@@ -7,7 +7,7 @@ This page shows how to build simple deep learning programs using BigDL, includin
 ## Training LeNet on MNIST
 This tutorial is an explanation of what is happening in the [lenet](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/models/lenet/Train.scala) example, which trains [LeNet-5](http://yann.lecun.com/exdb/lenet/) on the [MNIST data](http://yann.lecun.com/exdb/mnist/) using BigDL.
 
-A BigDL program starts with ````import com.intel.analytics.bigdl._````, and then _**get the ````SparkConf````**_, and then _**initializes the ````Engine````**_:
+A BigDL program starts with `import com.intel.analytics.bigdl._`; it then _**creates the `SparkContext`**_ using the `SparkConf` returned by the `Engine`; after that, it _**initializes the `Engine`**_.
 ````scala
   val conf = Engine.createSparkConf()
       .setAppName("Train Lenet on MNIST")
