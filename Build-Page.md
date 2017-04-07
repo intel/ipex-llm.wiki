@@ -13,32 +13,30 @@ This page shows how to install and build BigDL (on both Linux and macOS), includ
 * [Next Steps](#next-steps)
 
 ## Linking
-Currently, BigDL is hosting on [SonaType](https://oss.sonatype.org/content/groups/public/com/intel/analytics/bigdl/). You can use it in your applications by adding the following lines to your maven pom definition:
+Currently, BigDL is host on maven central, here's an example to add the dependency to your own project:
 ```xml
 <dependency>
     <groupId>com.intel.analytics.bigdl</groupId>
     <artifactId>bigdl</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
 </dependency>
-...
-<repository>
-    <id>sonatype</id>
-    <name>sonatype repository</name>
-    <url>https://oss.sonatype.org/content/groups/public/</url>
-    <releases>
-        <enabled>true</enabled>
-    </releases>
-    <snapshots>
-        <enabled>true</enabled>
-    </snapshots>
-</repository>
-```
+```sbt
 SBT developers can use
 ```
-libraryDependencies += "com.intel.analytics.bigdl" % "bigdl" % "0.1.0-SNAPSHOT"
-resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+libraryDependencies += "com.intel.analytics.bigdl" % "bigdl" % "0.1.0"
 ```
-Note: the BigDL lib in the repo only supports Spark 1.5.x and 1.6.x; you will need to build BigDL yourself for Spark 2.0 support (see details below).
+**Note**: the BigDL lib default supports Spark 1.5.x and 1.6.x; if your project runs on Spark 2.0 and 2.1, use this
+```xml
+<dependency>
+    <groupId>com.intel.analytics.bigdl</groupId>
+    <artifactId>bigdl-SPARK_2.0</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+SBT developers can use
+```sbt
+libraryDependencies += "com.intel.analytics.bigdl" % "bigdl-SPARK_2.0" % "0.1.0"
+```
 
 ## Download
 BigDL source code is available at [GitHub](https://github.com/intel-analytics/BigDL)
