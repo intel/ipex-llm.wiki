@@ -103,6 +103,10 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
 
 * Currently, BigDL will load all the training and validation data into memory during training. You may encounter errors if it runs out of memory.
 
+* If you meet the program stuck after **Save model...** on Mesos, check the `spark.driver.memory` and increase the value. Eg, VGG on Cifar10 may need 20G+.
+
+* If you meet `can't find executor core number` on Mesos, you should pass the executor cores through `--conf spark.executor.cores=xxx`
+
 ## Next Steps
 * To learn how to create practical neural networks using BigDL in a couple of minutes, you can check out the [Tutorials Page](https://github.com/intel-analytics/BigDL/wiki/Tutorials)
 * you can check out the [Document Page](https://github.com/intel-analytics/BigDL/wiki/Documents) for more details (including Tutorials, Examples, Programming Guide, etc.)
