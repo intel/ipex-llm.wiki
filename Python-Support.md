@@ -13,18 +13,19 @@ The example first creates the `SparkContext` using the SparkConf` return by the 
   init_engine()
 ```
 
-It then loads the [20 Newsgroup dataset](http://www.cs.cmu.edu/afs/cs.cmu.edu/project/theo-20/www/data/news20.html) into RDD, and loads the the pre-trained [GloVe word embeddings](https://nlp.stanford.edu/projects/glove/) and broadcasts the relevant embedding data across the Spark cluster:
+It then loads the [20 Newsgroup dataset](http://www.cs.cmu.edu/afs/cs.cmu.edu/project/theo-20/www/data/news20.html) into RDD, and transforms the input data into an RDD of `Sample`. (Each `Sample` in essence contains a tuple of two NumPy ndarray representing the feature and label).
 
 ```python
   texts = news20.get_news20()
   data_rdd = sc.parallelize(texts, 2)
   ...
-  w2v = news20.get_glove_w2v(dim=embedding_dim)
-  filtered_w2v = {w: v for w, v in w2v.items() if w in word_to_ic}
-  bfiltered_w2v = sc.broadcast(filtered_w2v)
+  sample_rdd = vector_rdd.map(
+      lambda (vectors, label): to_sample(vectors, label, embedding_dim))
+  train_rdd, val_rdd = sample_rdd.randomSplit(
+      [training_split, 1-training_split])   
 ```
 
-After that, The example creates the neural network model as follows:
+After that, the example creates the neural network model as follows:
 ```python
 def build_model(class_num):
     model = Sequential()
@@ -53,6 +54,20 @@ def build_model(class_num):
     model.add(Linear(100, class_num))
     model.add(LogSoftMax())
     return model
+```
+Finally the example creates the `Optimizer` (which accepts both the model and the training Sample RDD) and trains the model by calling `Optimizer.optimize()`:
+
+```python
+optimizer = Optimizer(
+    model=build_model(news20.CLASS_NUM),
+    training_rdd=train_rdd,
+    criterion=ClassNLLCriterion(),
+    end_trigger=MaxEpoch(max_epoch),
+    batch_size=batch_size,
+    optim_method="Adagrad",
+    state=state)
+...
+train_model = optimizer.optimize()
 ```
 
 ## Running BigDL Python Program
