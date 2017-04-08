@@ -101,6 +101,41 @@ ${SPARK_HOME}/bin/spark-submit \
 ```
 
 ### Automatically Packaging Python Dependency
-One can run BigDL Python programs on YARN clusters without changing the cluster configurations (e.g., no need to pre-install the Python dependency. He or she can first package all the required Python dependency into a virtual environment on the client node, and then directly use spark-submit to run the BigDL Python program on the YARN cluster (using that virtual environment). Please refer to this [patch](https://github.com/intel-analytics/BigDL/pull/706) for more details.
+You can run BigDL Python programs on YARN clusters without changes to the cluster (e.g., no need to pre-install the Python dependency). You  can first package all the required Python dependency into a virtual environment on the local node (where you will run the spark-submit command), and then directly use spark-submit to run the BigDL Python program on the YARN cluster (using that virtual environment). Please refer to this [patch](https://github.com/intel-analytics/BigDL/pull/706) for more details.
 
 ## Running BigDL Python Code in Notebooks
+With the full Python API support in BigDL, users can now use BigDL together with powerful notebooks (such as Jupyter notebook) in a distributed fashion across the cluster, combining Python libraries, Spark SQL / dataframes and MLlib, deep learning models in BigDL, as well as interactive visualization tools.
+
+First, install all the necessary libraries on the local node where you will run Jupyter, e.g., 
+```bash
+sudo apt install python
+sudo apt install python-pip
+sudo pip install numpy scipy pandas scikit-learn matplotlib seaborn wordcloud
+```
+
+Then, you can launch the Jupyter notebook as follows:
+```bash
+PYTHON_API_PATH=${BigDL_HOME}/dist/lib/bigdl-0.1.0-python-api.zip
+BigDL_JAR_PATH=${BigDL_HOME}/dist/lib/bigdl-0.1.0-jar-with-dependencies.jar
+
+export PYTHONPATH=${PYTHON_API_PATH}:$PYTHONPATH
+export PYSPARK_DRIVER_PYTHON=jupyter
+export PYSPARK_DRIVER_PYTHON_OPTS="notebook --notebook-dir=./ --ip=* --no-browser"
+
+source ${BigDL_HOME}/dist/bin/bigdl.sh
+
+${SPARK_HOME}/bin/pyspark \
+  --master ${MASTER} \
+  --properties-file ${BigDL_HOME}/dist/conf/spark-bigdl.conf \
+  --driver-memory 10g  \
+  --driver-cores 4  \
+  --executor-memory 20g \
+  --total-executor-cores {TOTAL_CORES} \
+  --executor-cores {EXECUTOR_CORES} \
+  --py-files ${PYTHON_API_PATH} \
+  --jars ${BigDL_JAR_PATH} \
+  --conf spark.driver.extraClassPath=${BigDL_JAR_PATH} \
+  --conf spark.executor.extraClassPath=bigdl-0.1.0-jar-with-dependencies.jar
+```
+
+After successfully launching Jupyter, you will be able to navigate to the notebook dashboard using your browser. You can find the exact URL in the console output when you started Jupyter; by default, the dashboard URL is http://your_node:8888/
