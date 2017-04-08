@@ -1,9 +1,15 @@
+* [BigDL Python API](#bigdl-python-api)
+  * [Tutorial: Text Classification using BigDL Python API](#tutorial-text-classification-using-bigdl-python-api)
+* [Running BigDL Python Program](#running-bigdl-python-program)
+  * [Automatically Packaging Python Dependency](#automatically-packaging-python-dependency)
+* [Running BigDL Python Code in Notebooks](#running-bigdl-python-code-in-notebooks)
+
 ## BigDL Python API
 Python is one of the most widely used language in the big data and data science community, and BigDL provides full support for Python APIs (built on top of PySpark), which are similar to the Scala interface (including layers, criterion, optimizer, etc.). 
 
 With the full Python API support in BigDL, users can use deep learning models in BigDL together with existing Python libraries (e.g., Numpy and Pandas), which automatically runs in a distributed fashion to process large volumes of data on Spark.
 
-### Text Classification using BigDL Python API
+### Tutorial: Text Classification using BigDL Python API
 This tutorial describes the [textclassifier](https://github.com/intel-analytics/BigDL/tree/master/pyspark/dl/models/textclassifier) example written using BigDL Python API, which builds a text classifier using a CNN (convolutional neural network) or LSTM or GRU model (as specified by the user). (It was first described by [this Keras tutorial](https://blog.keras.io/using-pre-trained-word-embeddings-in-a-keras-model.html))
 
 The example first creates the `SparkContext` using the SparkConf` return by the `create_spark_conf()` method, and then initialize the engine:
@@ -70,6 +76,31 @@ optimizer = Optimizer(
 train_model = optimizer.optimize()
 ```
 
-## Running BigDL Python Program
-### Packaging Python Dependency
-## Running BigDL Python code in notebook
+## Running BigDL Python Programs
+A BigDL Python program runs as a standard PySPark program, which requires all Python dependency (e.g., NumPy) used by the program be installed on each node in the Spark cluster. One can run the BigDL [lenet Python example](https://github.com/intel-analytics/BigDL/tree/master/pyspark/dl/models/lenet) using [spark-submit](http://spark.apache.org/docs/latest/submitting-applications.html) as follows:
+```bash
+PYTHON_API_PATH=${BigDL_HOME}/dist/lib/bigdl-VERSION-python-api.zip
+BigDL_JAR_PATH=${BigDL_HOME}/dist/lib/bigdl-VERSION-jar-with-dependencies.jar
+PYTHONPATH=${PYTHON_API_ZIP_PATH}:$PYTHONPATH
+   
+source ${BigDL_HOME}/dist/bin/bigdl.sh
+   
+${SPARK_HOME}/bin/spark-submit \
+    --master ${MASTER} \
+    --driver-memory 10g  \
+    --driver-cores 4  \
+    --executor-memory 20g \
+    --total-executor-cores ${TOTAL_CORES}\
+    --executor-cores 10 ${EXECUTOR_CORES} \
+    --py-files ${PYTHON_API_PATH},${BigDL_HOME}/pyspark/dl/models/lenet/lenet5.py  \
+    --properties-file ${BigDL_HOME}/dist/conf/spark-bigdl.conf \
+    --jars ${BigDL_JAR_PATH} \
+    --conf spark.driver.extraClassPath=${BigDL_JAR_PATH} \
+    --conf spark.executor.extraClassPath=bigdl-VERSION-jar-with-dependencies.jar \
+    ${BigDL_HOME}/pyspark/dl/models/lenet/lenet5.py
+```
+
+### Automatically Packaging Python Dependency
+One can run BigDL Python programs on YARN clusters without changing the cluster configurations (e.g., no need to pre-install the Python dependency. He or she can first package all the required Python dependency into a virtual environment on the client node, and then directly use spark-submit to run the BigDL Python program on the YARN cluster (using that virtual environment). Please refer to this [patch](https://github.com/intel-analytics/BigDL/pull/706) for more details.
+
+## Running BigDL Python Code in Notebooks
