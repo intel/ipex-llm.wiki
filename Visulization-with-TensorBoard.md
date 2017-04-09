@@ -38,7 +38,7 @@ You can use command `tensorboard --logdir mylogdir` to start tensorboard. Then o
 ### Visualizations in TensorBoard
 After launch tensorboard, you can see the train summaries in the webUI, like Loss and Throughput:
 ![Scalar](https://github.com/intel-analytics/BigDL/blob/branch-0.1/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_scalar.png)
-Also the parameters and gradparameters in each layer:
+The parameters and gradparameters in each layer:
 ![histogram1](https://github.com/intel-analytics/BigDL/blob/branch-0.1/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_histo1.png)
 
 ![histogram2](https://github.com/intel-analytics/BigDL/blob/branch-0.1/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_histo2.png)
