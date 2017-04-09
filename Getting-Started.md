@@ -88,13 +88,11 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
 
   * -f: The folder where your put the CIFAR-10 data set. Note in this example, this is just a local file folder on the Spark driver; as the CIFAR-10 data is somewhat small (about 120MB), we will directly send it from the driver to executors in the example.
 
-  * -b: The mini-batch size. It is expected that the mini-batch size is a multiple of number of **total cores** used in the job. In this example, the mini-batch size is suggested to be set to **total cores * 4**
+  * -b: The mini-batch size. The mini-batch size is expected to be a multiple of **total cores** used in the job. In this example, the mini-batch size is suggested to be set to **total cores * 4**
 
 ## Known issues
 * Currently, BigDL uses synchronous mini-batch SGD in model training, and it will launch a single Spark task (running in multi-threaded mode) on each executor (or container) when processing a mini-batch.
-  * It is expected that ```Engine.nodeNumber``` is set to the number of executors in the Spark cluster
-  * It is expected that each Spark executor has the same number of cores (```Engine.coreNumber```)
-  * The mini-batch size is expected to be a multiple of ```nodeNumber * coreNumber```
+  * The mini-batch size is expected to be a multiple of **total cores** used in the job.
 
 * You may observe very poor performance when running BigDL for Spark 2.0 with Java 7; it is highly recommended to use Java 8 when building and running BigDL for Spark 2.0.
 
