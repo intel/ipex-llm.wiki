@@ -5,4 +5,4 @@
 * To learn how to create practical neural networks using BigDL in a couple of minutes, you can check out the [Tutorials Page](https://github.com/intel-analytics/BigDL/wiki/Tutorials)
 * For more examples of building complex deep learning models and applications using BigDL, you can check out the [Examples Page](https://github.com/intel-analytics/BigDL/wiki/Examples) 
 * For the detailed descriptions of BigDL APIs, you can check out the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide) 
-* You can check out the [Known Issues](https://github.com/intel-analytics/BigDL/wiki/Known-Issues) for a list of currently known issues
+* You can check out the [Known Issues Page](https://github.com/intel-analytics/BigDL/wiki/Known-Issues) for a list of currently known issues
