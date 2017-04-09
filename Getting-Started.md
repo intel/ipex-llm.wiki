@@ -18,7 +18,8 @@ Alternatively, you can also use the `PATH_To_BigDL/bin/bigdl.sh` script to launc
 You can quickly experiment with BigDL codes as a **Spark** program using the interactive Spark shell by running:
 ```{r, engine='sh'}
 $ source PATH_To_BigDL/bin/bigdl.sh
-$ SPARK_HOME/bin/spark-shell --jars bigdl-VERSION-jar-with-dependencies.jar
+$ SPARK_HOME/bin/spark-shell --properties-file dist/conf/spark-bigdl.conf    \
+  --jars bigdl-VERSION-jar-with-dependencies.jar
 ```
 Then you can see something like:
 ```
