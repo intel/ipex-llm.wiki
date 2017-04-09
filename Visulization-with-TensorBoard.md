@@ -1,5 +1,5 @@
 ## Generating summary info in BigDL
-To enable visualization, you need to new `TrainSummary` and `ValidationSummary` to your optimizer with `setTrainSummary()` and `setValidationSummary()` before you call `optimize()`:
+To enable visualization, you should new `TrainSummary` and `ValidationSummary` and set them to your optimizer with `setTrainSummary()` and `setValidationSummary()` before you call `optimize()`:
 ```scala
 val logdir = "mylogdir"
 val appName = "myapp"
