@@ -1,5 +1,5 @@
 ## Generating summary info in BigDL
-To enable visualization, you need to [install tensorboard](https://github.com/intel-analytics/BigDL/wiki/Visulization-with-TensorBoard#installing-tensorboard) first, then new TrainSummary and ValidationSummary to your optimizer with `setTrainSummary()` and `setValidationSummary()` before you call `optimize()`:
+To enable visualization, you need to new TrainSummary and ValidationSummary to your optimizer with `setTrainSummary()` and `setValidationSummary()` before you call `optimize()`:
 ```scala
 val logdir = "mylogdir"
 val appName = "myapp"
