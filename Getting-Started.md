@@ -1,7 +1,6 @@
 This page shows how to run a BigDL program, including 
 * [Interactive Spark Shell](#interactive-spark-shell)
 * [Spark Program](#spark-program)
-* [Known Issues](#known-issues)
 * [Next Steps](#next-steps)
 
 ## Before running a BigDL program
@@ -89,21 +88,6 @@ You can run a BigDL program, e.g., the [VGG](https://github.com/intel-analytics/
   * -f: The folder where your put the CIFAR-10 data set. Note in this example, this is just a local file folder on the Spark driver; as the CIFAR-10 data is somewhat small (about 120MB), we will directly send it from the driver to executors in the example.
 
   * -b: The mini-batch size. The mini-batch size is expected to be a multiple of **total cores** used in the job. In this example, the mini-batch size is suggested to be set to **total cores * 4**
-
-## Known issues
-* Currently, BigDL uses synchronous mini-batch SGD in model training. The mini-batch size is expected to be a multiple of **total cores** used in the job.
-
-* You may observe very poor performance when running BigDL for Spark 2.0 with Java 7; it is highly recommended to use Java 8 when building and running BigDL for Spark 2.0.
-
-* On Spark 2.0, please use default Java serializer instead of Kryo because of [Kryo Issue 341](https://github.com/EsotericSoftware/kryo/issues/341). The issue has been fixed in Kryo 4.0. However, Spark 2.0 uses Kryo 3.0.3. Spark 1.5 and 1.6 do not have this problem.
-
-* On CentOS 6 and 7, please increase the max user processes to a larger value (e.g., 514585); otherwise, you may see errors like "unable to create new native thread".
-
-* Currently, BigDL will load all the training and validation data into memory during training. You may encounter errors if it runs out of memory.
-
-* If you meet the program stuck after **Save model...** on Mesos, check the `spark.driver.memory` and increase the value. Eg, VGG on Cifar10 may need 20G+.
-
-* If you meet `can't find executor core number` on Mesos, you should pass the executor cores through `--conf spark.executor.cores=xxx`
 
 ## Next Steps
 * To learn the details of Python support in BigDL, you can check out the [Python Support Page](https://github.com/intel-analytics/BigDL/wiki/Python-Support)
