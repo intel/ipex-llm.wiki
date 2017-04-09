@@ -1,5 +1,5 @@
 ## Generating summary info in BigDL
-To enable visualization, you need to [installing tensorboard](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/visualization/README.md) first, then new TrainSummary and ValidationSummary to your optimizer with `setTrainSummary()` and `setValidationSummary()` before you call `optimize()`:
+To enable visualization, you need to [install tensorboard](https://github.com/intel-analytics/BigDL/wiki/Visulization-with-TensorBoard#installing-tensorboard) first, then new TrainSummary and ValidationSummary to your optimizer with `setTrainSummary()` and `setValidationSummary()` before you call `optimize()`:
 ```scala
 val logdir = "mylogdir"
 val appName = "myapp"
@@ -29,7 +29,8 @@ val validationLoss = validationSummary.readScalar("Loss")
 ### Installing TensorBoard
 Use
 ```pip install tensorboard==1.0.0a4```
-to install Tensorboard
+to install Tensorboard <br>
+See [installing tensorboard](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/visualization/README.md) for more detail.
 
 ### Launching TensorBoard
 You can use command `tensorboard --logdir mylogdir` to start tensorboard. Then open http://[your ip address]:6006 to watch the training.
