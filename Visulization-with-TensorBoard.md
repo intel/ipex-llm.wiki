@@ -31,12 +31,14 @@ After you start to run your spark job, the train and validation summary will be 
 
 _**Reading summary info in Scala**_
 ```scala
-val 
+val loss = trainSummary.readScalar("Loss"))
+val valloss = ValidationSummary.read_scalar("Loss")
 ```
-
+_**Reading summary info in Python**_
 ```python
-loss = np.array(train_summary.read_scalar("Loss"))
-valloss = np.array(val_summary.read_scalar("Loss"))
+loss = np.array(train_summary.read_scalar('Loss'))
+valloss = np.array(val_summary.read_scalar('Loss'))
+...
 ```
 
 ## Visualizing training with TensorBoard
