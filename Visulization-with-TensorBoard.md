@@ -1,7 +1,7 @@
 ## Generating summary info in BigDL
 To enable visualization support, you need first properly configure the `Optimizer` to generate summary info for training (`TrainSummary`) and/or validation (`ValidationSummary`) before invoking `Optimizer.optimize()`, as illustrated below: 
 
-_**Generating summry info in Scala**_
+_**Generating summary info in Scala**_
 ```scala
 val optimizer = Optimizer(...)
 ...
@@ -14,7 +14,7 @@ optimizer.setValidationSummary(validationSummary)
 ...
 val trained_model = optimizer.optimize()
 ```
-_**Generating summry info in Python**_
+_**Generating summary info in Python**_
 ```python
 optimizer = Optimizer(...)
 ...
@@ -27,8 +27,17 @@ optimizer.set_val_summary(val_summary)
 ...
 trainedModel = optimizer.optimize()
 ```
+After you start to run your spark job, the train and validation summary will be saved to `mylogdir/myapp/train` and "mylogdir/myapp/validation" respectively (Note: you may want to use different `appName` for different job runs to avoid possible conflicts.) You may read the summary info as follows:
 
-After you start to run your spark job, the train and validation summary will be saved to `mylogdir/myapp/train` and "mylogdir/myapp/validation" respectively (Note: you may want to use different `appName` for different job runs to avoid possible conflicts.)
+_**Reading summary info in Scala**_
+```scala
+val 
+```
+
+```python
+loss = np.array(train_summary.read_scalar("Loss"))
+valloss = np.array(val_summary.read_scalar("Loss"))
+```
 
 ## Visualizing training with TensorBoard
 * TrainSummary will show "Loss" and "Throughput" each iteration by default. You can use `setSummaryTrigger()` to enable "LearningRate" and "Parameters", or change the "Loss" and "Throughput"'s trigger:
