@@ -7,10 +7,12 @@
 ## 1. AMI
 To make it easier to try out BigDL examples on Spark using EC2, a public AMI is provided. It will automatically retrieve the latest BigDL package, download the necessary input data, and then run the specified BigDL example (using Java 8 on a Spark cluster). The details of the public AMI are shown in the table below.
 
-|BigDL version |AMI version|Date        |AMI ID      |AMI Name          |Status    |
-|--------------|-----------|------------|------------|----------------- |----------|
-|master        |0.2S       |Mar 13, 2017|ami-37b73957|BigDL Client 0.2S |Active    |
-|0.1.0         |0.1.0      |Apr 6, 2017 |ami-25c45545|BigDL Client 0.1.0|Active    |
+|BigDL version |AMI version|Date        |AMI ID      |AMI Name          |Region               |Status    |
+|--------------|-----------|------------|------------|----------------- |---------------------|----------|
+|master        |0.2S       |Mar 13, 2017|ami-37b73957|BigDL Client 0.2S |US West (Oregon)     |Active    |
+|master        |0.2S       |Apr 10, 2017|ami-8c87099a|BigDL Client 0.2S |US East (N. Virginia)|Active    |
+|0.1.0         |0.1.0      |Apr 6, 2017 |ami-25c45545|BigDL Client 0.1.0|US West (Oregon)     |Active    |
+|0.1.0         |0.1.0      |Apr 7, 2017 |ami-21bd3037|BigDL Client 0.1.0|US East (N. Virginia)|Active    |
 
 Please note that it is highly recommended to run BigDL using EC2 instances with Xeon E5 v3 or v4 processors.
 
