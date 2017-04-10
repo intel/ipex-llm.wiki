@@ -27,7 +27,7 @@ optimizer.set_val_summary(val_summary)
 ...
 trainedModel = optimizer.optimize()
 ```
-After you start to run your spark job, the train and validation summary will be saved to `mylogdir/myapp/train` and "mylogdir/myapp/validation" respectively (Note: you may want to use different `appName` for different job runs to avoid possible conflicts.) You may read the summary info as follows:
+After you start to run your spark job, the train and validation summary will be saved to `mylogdir/myapp/train` and `mylogdir/myapp/validation` respectively (Note: you may want to use different `appName` for different job runs to avoid possible conflicts.) You may then read the summary info as follows:
 
 _**Reading summary info in Scala**_
 ```scala
