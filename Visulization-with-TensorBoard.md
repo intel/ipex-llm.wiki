@@ -1,14 +1,34 @@
 ## Generating summary info in BigDL
-To enable visualization, you should new `TrainSummary` and `ValidationSummary`, then set them to your optimizer with `setTrainSummary()` and `setValidationSummary()` before calling `optimize()`:
+To enable visualization support, you need first properly configure the `Optimizer` to generate summary info for training (`TrainSummary`) and/or validation (`ValidationSummary`) before invoking `Optimizer.optimize()`, as illustrated below: 
+
+_**Generating summry info in Scala**_
 ```scala
+val optimizer = Optimizer(...)
+...
 val logdir = "mylogdir"
 val appName = "myapp"
 val trainSummary = TrainSummary(logdir, appName)
 val talidationSummary = ValidationSummary(logdir, appName)
 optimizer.setTrainSummary(trainSummary)
 optimizer.setValidationSummary(validationSummary)
+...
+val trained_model = optimizer.optimize()
 ```
-After you start to run your spark job, the train and validation log will be saved to "mylogdir/myapp/train" and "mylogdir/myapp/validation". Notice: please change the appName before you start a new job, or the log files will conflict.
+_**Generating summry info in Python**_
+```python
+optimizer = Optimizer(...)
+...
+log_dir = 'mylogdir'
+app_name = 'myapp'
+train_summary = TrainSummary(log_dir=log_dir, app_name=app_name)
+val_summary = ValidationSummary(log_dir=log_dir, app_name=app_name)
+optimizer.set_train_summary(train_summary)
+optimizer.set_val_summary(val_summary)
+...
+trained_model = optimizer.optimize()
+```
+
+After you start to run your spark job, the train and validation summary will be saved to `mylogdir/myapp/train` and "mylogdir/myapp/validation" respectively (Note: you may want to use different `appName` for different job runs to avoid possible conflicts.)
 
 ## Visualizing training with TensorBoard
 * TrainSummary will show "Loss" and "Throughput" each iteration by default. You can use `setSummaryTrigger()` to enable "LearningRate" and "Parameters", or change the "Loss" and "Throughput"'s trigger:
