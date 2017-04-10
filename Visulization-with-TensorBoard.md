@@ -25,7 +25,7 @@ val_summary = ValidationSummary(log_dir=log_dir, app_name=app_name)
 optimizer.set_train_summary(train_summary)
 optimizer.set_val_summary(val_summary)
 ...
-trained_model = optimizer.optimize()
+trainedModel = optimizer.optimize()
 ```
 
 After you start to run your spark job, the train and validation summary will be saved to `mylogdir/myapp/train` and "mylogdir/myapp/validation" respectively (Note: you may want to use different `appName` for different job runs to avoid possible conflicts.)
