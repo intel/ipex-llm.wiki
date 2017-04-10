@@ -31,9 +31,11 @@ After you start to run your spark job, the train and validation summary will be 
 
 _**Reading summary info in Scala**_
 ```scala
-val loss = trainSummary.readScalar("Loss"))
-val valloss = ValidationSummary.read_scalar("Loss")
+val trainLoss = trainSummary.readScalar("Loss")
+val validationLoss = validationSummary.readScalar("Loss")
+...
 ```
+
 _**Reading summary info in Python**_
 ```python
 loss = np.array(train_summary.read_scalar('Loss'))
