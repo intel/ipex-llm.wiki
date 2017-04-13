@@ -5,6 +5,7 @@
   * [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started)
   * [Python Support](https://github.com/intel-analytics/BigDL/wiki/Python-Support)
   * [Tutorials](https://github.com/intel-analytics/BigDL/wiki/Tutorials)
+  * [Visualization with TensorBoard](https://github.com/intel-analytics/BigDL/wiki/Visualization-with-TensorBoard)
   * [Running on EC2](https://github.com/intel-analytics/BigDL/wiki/Running-on-EC2)
   * [Examples](https://github.com/intel-analytics/BigDL/wiki/Examples)
   * [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide)
