@@ -1,6 +1,7 @@
 * [Overview](https://github.com/intel-analytics/BigDL/blob/master/README.md)
 * [BigDL Google Group](https://groups.google.com/forum/#!forum/bigdl-user-group) and [Mail List](mailto:bigdl-user-group+subscribe@googlegroups.com)
 * [Documents](https://github.com/intel-analytics/BigDL/wiki/Documents)
+  * [Scala Doc](https://www.javadoc.io/doc/com.intel.analytics.bigdl/bigdl/0.1.0-doc)
   * [Build](https://github.com/intel-analytics/BigDL/wiki/Build-Page)
   * [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started)
   * [Python Support](https://github.com/intel-analytics/BigDL/wiki/Python-Support)
