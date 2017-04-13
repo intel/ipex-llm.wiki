@@ -44,34 +44,36 @@ valloss = np.array(val_summary.read_scalar('Loss'))
 ```
 
 ## Visualizing training with TensorBoard
-* TrainSummary will show "Loss" and "Throughput" each iteration by default. You can use `setSummaryTrigger()` to enable "LearningRate" and "Parameters", or change the "Loss" and "Throughput"'s trigger:
-```scala
-trainSummary.setSummaryTrigger("LearningRate", Trigger.severalIteration(1))
-trainSummary.setSummaryTrigger("Parameters", Trigger.severalIteration(20))
-```
-Notice: "Parameters" show the histogram of parameters and gradParameters in the model. But getting parameters from workers is a heavy operation, recommend setting the trigger interval to at least 10 iterations. For a better visualization, please give names to the layers in model.
-
-* ValidationSummary will show the result of ValidationMethod set in optimizer.setValidation(), like "Loss" and "Top1Accuracy".
-
-* Summary also provide readScalar function to read scalar summary by tag name. Reading "Loss" from summary:
-```scala
-val trainLoss = trainSummary.readScalar("Loss")
-val validationLoss = validationSummary.readScalar("Loss")
-```
+With the summary info generated, we can then use [TensorBoard](https://pypi.python.org/pypi/tensorboard) to visualize the behaviors of the BigDL program.  
 
 ### Installing TensorBoard
-Use
-```pip install tensorboard==1.0.0a4```
-to install Tensorboard.<br>
-See [installing tensorboard](https://github.com/intel-analytics/BigDL/blob/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/visualization/README.md) for more details.
+Prerequisites:
+* Python verison: 2.7, 3.4, 3.5, or 3.6
+* Pip version >= 9.0.1
+
+To install TensorBoard using Python 2, you may run the command:
+```bash
+pip install tensorboard==1.0.0a4
+```
+
+To install TensorBoard using Python 3, you may run the command:
+```bash
+pip3 install tensorboard==1.0.0a4
+```
+
+Please refer to [this page](https://github.com/intel-analytics/BigDL/tree/master/spark/dl/src/main/scala/com/intel/analytics/bigdl/visualization#known-issues) for possible issues when installing TensorBoard.
 
 ### Launching TensorBoard
-You can use command `tensorboard --logdir mylogdir` to start tensorboard. Then open http://[your ip address]:6006 to watch the training.
+You can launch TensorBoard using the command below:
+```
+tensorboard --logdir=/tmp/bigdl_summaries
+```
+After that, navigate to the TensorBoard dashboard using a browser. You can find the URL in the console output after TensorBoard is successfully launched; by default the URL is http://your_node:6006
 
 ### Visualizations in TensorBoard
-After launch tensorboard, you can see the train summaries in the webUI, like Loss and Throughput:
+Within the TensorBoard dashboard, you will be able to read the visualizations of each run, including the “Loss” and “Throughput” curves under the SCALARS tab (as illustrated below):
 ![Scalar](https://github.com/intel-analytics/BigDL/blob/branch-0.1/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_scalar.png)
-The parameters and gradparameters in each layer:
-![histogram1](https://github.com/intel-analytics/BigDL/blob/branch-0.1/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_histo1.png)
 
+And “weights”, “bias”, “gradientWeights” and “gradientBias” under the DISTRIBUTIONS and HISTOGRAMS tabs (as illustrated below):
+![histogram1](https://github.com/intel-analytics/BigDL/blob/branch-0.1/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_histo1.png)
 ![histogram2](https://github.com/intel-analytics/BigDL/blob/branch-0.1/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_histo2.png)
