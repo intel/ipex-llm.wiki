@@ -5,7 +5,7 @@
 * [Running BigDL Python Code in Notebooks](#running-bigdl-python-code-in-notebooks)
 
 ## BigDL Python API
-Python is one of the most widely used language in the big data and data science community, and BigDL provides full support for Python APIs (built on top of PySpark), which are similar to the [Scala interface](https://www.javadoc.io/doc/com.intel.analytics.bigdl/bigdl/0.1.0-doc) (including layers, criterion, optimizer, etc.). 
+Python is one of the most widely used language in the big data and data science community, and BigDL provides full support for Python APIs (built on top of PySpark), which are similar to the [Scala interface](https://www.javadoc.io/doc/com.intel.analytics.bigdl/bigdl/0.1.0-doc). (Please note currently the Python support has been tested with Python 2.7 and Spark 1.6 / Spark 2.0). 
 
 With the full Python API support in BigDL, users can use deep learning models in BigDL together with existing Python libraries (e.g., Numpy and Pandas), which automatically runs in a distributed fashion to process large volumes of data on Spark.
 
