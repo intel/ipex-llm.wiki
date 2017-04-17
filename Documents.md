@@ -7,3 +7,4 @@
 * For more examples of building complex deep learning models and applications using BigDL, you can check out the [Examples Page](https://github.com/intel-analytics/BigDL/wiki/Examples) 
 * For the detailed descriptions of BigDL APIs, you can check out the [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide) 
 * You can check out the [Known Issues Page](https://github.com/intel-analytics/BigDL/wiki/Known-Issues) for a list of currently known issues
+* For more details, please check out the [BigDL 0.1.0 Scala Doc](https://www.javadoc.io/doc/com.intel.analytics.bigdl/bigdl/0.1.0-doc)
