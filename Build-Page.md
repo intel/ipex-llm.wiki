@@ -7,6 +7,7 @@ This page shows how to install and build BigDL (on both Linux and macOS), includ
     * [Build for macOS](#build-for-macos)
     * [Build for Spark 2.0](#build-for-spark-20)
     * [Build for Spark 2.1](#build-for-spark-21)
+    * [Build for Cloudera Distributed Spark](#build-for-cloudera-distributed-spark)
     * [Build using Scala 2.10 or 2.11](#build-using-scala-210-or-211)
     * [Full Build](#full-build)
   * [Build with Maven](#build-with-maven)
@@ -84,6 +85,16 @@ $ bash make-dist.sh -P spark_2.1
 ```
 
 It is highly recommended to use _**Java 8**_ when running with Spark 2.x; otherwise you may observe very poor performance.
+
+#### Build for Cloudera Distributed Spark
+The instructions above will build BigDL with Spark2-2.0.0-cloudera2 and cdh5-1.6.0_* ; to build for Spark2-2.0.0-cloudera2 (which uses Scala 2.11 by default), pass `-P cloudera` to the `make-dist.sh` script:
+```{r, engine='sh'}
+$ bash make-dist.sh -P cloudera
+```
+To build for cdh5-1.6.0_*(which uses Scala 2.10 by default) with the following commands:
+```{r, engine='sh'}
+$ bash make-dist.sh
+```
 
 #### Build using Scala 2.10 or 2.11 ####
 By default, `make-dist.sh` uses Scala 2.10 for Spark 1.5.x or 1.6.x, and Scala 2.11 for Spark 2.0. To override the default behaviors, you can pass `-P scala_2.10` or `-P scala_2.11` to `make-dist.sh` as appropriate.
