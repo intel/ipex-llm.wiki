@@ -2,3 +2,4 @@
 * [Use BigDL on AZure HDInsight](https://azure.microsoft.com/en-us/blog/use-bigdl-on-hdinsight-spark-for-distributed-deep-learning/)
   * A more detailed post for [How to use BigDL on Apache Spark for Azure HDInsight](https://blogs.msdn.microsoft.com/azuredatalake/2017/03/17/how-to-use-bigdl-on-apache-spark-for-azure-hdinsight/)
 * [BigDL on AliCloud E-MapReduce (in Chinese)](https://yq.aliyun.com/articles/73347)
+* [Running BigDL, Deep Learning for Apache Spark, on AWS](https://aws.amazon.com/blogs/ai/running-bigdl-deep-learning-for-apache-spark-on-aws/)
