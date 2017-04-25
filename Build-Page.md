@@ -35,6 +35,23 @@ libraryDependencies += "com.intel.analytics.bigdl" % "bigdl" % "0.1.0"
     <version>0.1.0</version>
 </dependency>
 ```
+
+If your project runs on MacOS, you should add the dependency below,
+
+```
+<dependency>
+    <groupId>com.intel.analytics.bigdl.native</groupId>
+    <artifactId>mkl-java-mac</artifactId>
+    <version>0.1.0</version>
+    <exclusions>
+        <exclusion>
+            <groupId>com.intel.analytics.bigdl.native</groupId>
+            <artifactId>bigdl-native</artifactId>
+        </exclusion>
+    </exclusions>
+</dependency>
+```
+
 SBT developers can use
 ```sbt
 libraryDependencies += "com.intel.analytics.bigdl" % "bigdl-SPARK_2.0" % "0.1.0"
