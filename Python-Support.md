@@ -76,6 +76,9 @@ optimizer = Optimizer(
 train_model = optimizer.optimize()
 ```
 
+## Build BigDL before running
+[Build on Ubuntu](https://github.com/intel-analytics/BigDL/tree/master/pyspark/dl)
+
 ## Running BigDL Python Programs
 A BigDL Python program runs as a standard PySPark program, which requires all Python dependency (e.g., NumPy) used by the program be installed on each node in the Spark cluster. One can run the BigDL [lenet Python example](https://github.com/intel-analytics/BigDL/tree/master/pyspark/dl/models/lenet) using [spark-submit](http://spark.apache.org/docs/latest/submitting-applications.html) as follows:
 ```bash
