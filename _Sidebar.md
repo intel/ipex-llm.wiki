@@ -11,4 +11,3 @@
   * [Examples](https://github.com/intel-analytics/BigDL/wiki/Examples)
   * [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide)
   * [Known Issues](https://github.com/intel-analytics/BigDL/wiki/Known-Issues)
-  * [test](https://github.com/intel-analytics/BigDL/wiki/test)
