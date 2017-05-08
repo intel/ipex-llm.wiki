@@ -57,7 +57,7 @@ If your project runs on MacOS, you should add the dependency below,
 ```
 SBT developers can use
 ```sbt
-libraryDependencies += "com.intel.analytics.bigdl.native" % "mkl-java-mac" % "0.1.0" from "http://maven.aliyun.com/nexus/content/groups/public/com/intel/analytics/bigdl/native/mkl-java-mac/0.1.0/mkl-java-mac-0.1.0.jar"
+libraryDependencies += "com.intel.analytics.bigdl.native" % "mkl-java-mac" % "0.1.0" from "http://repo1.maven.org/maven2/com/intel/analytics/bigdl/native/mkl-java-mac/0.1.0/mkl-java-mac-0.1.0.jar"
 ```
 
 ## Download
