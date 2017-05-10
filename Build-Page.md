@@ -134,7 +134,7 @@ Note that the instructions above will skip the build of native library code, and
     
 3. Full build
    
-   Clone BidDL as follows:
+   Clone BigDL as follows:
    ```{r, engine='sh'}
    git clone git@github.com:intel-analytics/BigDL.git --recursive 
    ```
