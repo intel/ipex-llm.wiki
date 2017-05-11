@@ -60,7 +60,7 @@ SBT developers can use
 libraryDependencies += "com.intel.analytics.bigdl.native" % "mkl-java-mac" % "0.1.0" from "http://repo1.maven.org/maven2/com/intel/analytics/bigdl/native/mkl-java-mac/0.1.0/mkl-java-mac-0.1.0.jar"
 ```
 
-## Download
+## Get source code
 BigDL source code is available at [GitHub](https://github.com/intel-analytics/BigDL)
 
 ```{r, engine='sh'}
