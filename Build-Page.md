@@ -1,6 +1,6 @@
 This page shows how to install and build BigDL (on both Linux and macOS), including:
 * [Linking](#linking)
-* [Download](#download)
+* [Get Source Code](#get-source-code)
 * [Build](#build)
   * [Build with make-dist.sh](#build-with-make-distsh)
     * [Using the `make-dist.sh` script](#build-with-make-distsh)
@@ -60,7 +60,7 @@ SBT developers can use
 libraryDependencies += "com.intel.analytics.bigdl.native" % "mkl-java-mac" % "0.1.0" from "http://repo1.maven.org/maven2/com/intel/analytics/bigdl/native/mkl-java-mac/0.1.0/mkl-java-mac-0.1.0.jar"
 ```
 
-## Get source code
+## Get Source Code
 BigDL source code is available at [GitHub](https://github.com/intel-analytics/BigDL)
 
 ```{r, engine='sh'}
