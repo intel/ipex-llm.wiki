@@ -1,7 +1,8 @@
 This page shows how to install and build BigDL (on both Linux and macOS), including:
 * [Download](#download)
 * [Linking](#linking)
-* [Linking with Development Version](#linking-with-development-version)
+  * [Linking with BigDL releases](#linking-with-bigdl-releases)
+  * [Linking with development version](#linking-with-development-version)
 * [Get Source Code](#get-source-code)
 * [Build](#build)
   * [Build with make-dist.sh](#build-with-make-distsh)
@@ -9,7 +10,7 @@ This page shows how to install and build BigDL (on both Linux and macOS), includ
     * [Build for macOS](#build-for-macos)
     * [Build for Spark 2.0](#build-for-spark-20)
     * [Build for Spark 2.1](#build-for-spark-21)
-    * [Build for Cloudera Distributed Spark](#build-for-cloudera-distributed-spark)
+    * [Build for CDH](#build-for-cloudera-distributed-spark)
     * [Build using Scala 2.10 or 2.11](#build-using-scala-210-or-211)
     * [Full Build](#full-build)
   * [Build with Maven](#build-with-maven)
@@ -20,30 +21,31 @@ This page shows how to install and build BigDL (on both Linux and macOS), includ
 You may download the BigDL release (currently v0.1.0) and nightly build from the [Downloads Page](https://github.com/intel-analytics/BigDL/wiki/Downloads).
 
 ## Linking
-Currently, BigDL's releases is host on maven central, here's an example to add the dependency of v0.1.0 to your own project:
+###Linking with BigDL releases 
+Currently, BigDL releases are hosted on maven central; here's an example to add the BigDL dependency to your own project:
 ```xml
 <dependency>
     <groupId>com.intel.analytics.bigdl</groupId>
     <artifactId>bigdl</artifactId>
-    <version>0.1.0</version>
+    <version>${BIGDL_VERSION}</version>
 </dependency>
 ```
 SBT developers can use
 ```sbt
-libraryDependencies += "com.intel.analytics.bigdl" % "bigdl" % "0.1.0"
+libraryDependencies += "com.intel.analytics.bigdl" % "bigdl" % "${BIGDL_VERSION}"
 ```
 **Note**: the BigDL lib default supports Spark 1.5.x and 1.6.x; if your project runs on Spark 2.0 and 2.1, use this
 ```xml
 <dependency>
     <groupId>com.intel.analytics.bigdl</groupId>
     <artifactId>bigdl-SPARK_2.0</artifactId>
-    <version>0.1.0</version>
+    <version>${BIGDL_VERSION}</version>
 </dependency>
 ```
 
 SBT developers can use
 ```sbt
-libraryDependencies += "com.intel.analytics.bigdl" % "bigdl-SPARK_2.0" % "0.1.0"
+libraryDependencies += "com.intel.analytics.bigdl" % "bigdl-SPARK_2.0" % "${BIGDL_VERSION}"
 ```
 
 If your project runs on MacOS, you should add the dependency below,
@@ -51,7 +53,7 @@ If your project runs on MacOS, you should add the dependency below,
 <dependency>
     <groupId>com.intel.analytics.bigdl.native</groupId>
     <artifactId>mkl-java-mac</artifactId>
-    <version>0.1.0</version>
+    <version>${BIGDL_VERSION}</version>
     <exclusions>
         <exclusion>
             <groupId>com.intel.analytics.bigdl.native</groupId>
@@ -62,13 +64,14 @@ If your project runs on MacOS, you should add the dependency below,
 ```
 SBT developers can use
 ```sbt
-libraryDependencies += "com.intel.analytics.bigdl.native" % "mkl-java-mac" % "0.1.0" from "http://repo1.maven.org/maven2/com/intel/analytics/bigdl/native/mkl-java-mac/0.1.0/mkl-java-mac-0.1.0.jar"
+libraryDependencies += "com.intel.analytics.bigdl.native" % "mkl-java-mac" % "${BIGDL_VERSION}" from "http://repo1.maven.org/maven2/com/intel/analytics/bigdl/native/mkl-java-mac/${BIGDL_VERSION}/mkl-java-mac-${BIGDL_VERSION}.jar"
 ```
+Since currently only BigDL 0.1.0 is released, ${BIGDL_VERSION} must be set to 0.1.0 here.
 
-## Linking with Development Version
-Currently, BigDL's development version is hosting on [SonaType](https://oss.sonatype.org/content/groups/public/com/intel/analytics/bigdl/). 
+### Linking with development version
+Currently, BigDL development version is hosted on [SonaType](https://oss.sonatype.org/content/groups/public/com/intel/analytics/bigdl/). 
 
-To link your application with latest BigDL, you should add some dependencies like [Linking](#linking), but change the all the version tags to 0.2.0-SNAPSHOT, and add below repository to your pom.xml.
+To link your application with the latest BigDL development version, you should add some dependencies like [Linking with BigDL releases](#linking-with-bigdl-releases), but set ${BIGDL_VERSION} to 0.2.0-SNAPSHOT, and add below repository to your pom.xml.
 
 ```xml
 <repository>
