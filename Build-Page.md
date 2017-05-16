@@ -19,7 +19,7 @@ This page shows how to install and build BigDL (on both Linux and macOS), includ
 You may download the BigDL release (currently v0.1.0) and nightly build from the [Downloads Page](https://github.com/intel-analytics/BigDL/wiki/Downloads).
 
 ## Linking
-Currently, BigDL is host on maven central, here's an example to add the dependency to your own project:
+Currently, BigDL's releases is host on maven central, here's an example to add the dependency of version 0.1.0 to your own project:
 ```xml
 <dependency>
     <groupId>com.intel.analytics.bigdl</groupId>
@@ -46,7 +46,7 @@ libraryDependencies += "com.intel.analytics.bigdl" % "bigdl-SPARK_2.0" % "0.1.0"
 ```
 
 If your project runs on MacOS, you should add the dependency below,
-```
+```xml
 <dependency>
     <groupId>com.intel.analytics.bigdl.native</groupId>
     <artifactId>mkl-java-mac</artifactId>
@@ -64,12 +64,38 @@ SBT developers can use
 libraryDependencies += "com.intel.analytics.bigdl.native" % "mkl-java-mac" % "0.1.0" from "http://repo1.maven.org/maven2/com/intel/analytics/bigdl/native/mkl-java-mac/0.1.0/mkl-java-mac-0.1.0.jar"
 ```
 
+## Linking with Development Version
+Currently, BigDL's development version is hosting on [SonaType](https://oss.sonatype.org/content/groups/public/com/intel/analytics/bigdl/). 
+
+To link your application with latest BigDL, you should add some dependencies like [Linking](#linking), but change the all the version tags to 0.2.0-SNAPSHOT, and add below repository to your pom.xml.
+
+```xml
+<repository>
+    <id>sonatype</id>
+    <name>sonatype repository</name>
+    <url>https://oss.sonatype.org/content/groups/public/</url>
+    <releases>
+        <enabled>true</enabled>
+    </releases>
+    <snapshots>
+        <enabled>true</enabled>
+    </snapshots>
+</repository>
+```
+
+SBT developers can use
+```sbt
+resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+```
+
 ## Get Source Code
 BigDL source code is available at [GitHub](https://github.com/intel-analytics/BigDL)
 
 ```{r, engine='sh'}
 $ git clone https://github.com/intel-analytics/BigDL.git
 ```
+
+By default, `git clone` will download the development version of BigDL, if you want a release version, you can use command `git checkout` to change the version. Available release versions is [BigDL releases](https://github.com/intel-analytics/BigDL/releases).
 
 ## Build
 Maven 3 is needed to build BigDL, you can download it from the [maven website](https://maven.apache.org/download.cgi). 
