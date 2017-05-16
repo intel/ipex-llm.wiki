@@ -19,7 +19,7 @@ This page shows how to install and build BigDL (on both Linux and macOS), includ
 You may download the BigDL release (currently v0.1.0) and nightly build from the [Downloads Page](https://github.com/intel-analytics/BigDL/wiki/Downloads).
 
 ## Linking
-Currently, BigDL's releases is host on maven central, here's an example to add the dependency of version 0.1.0 to your own project:
+Currently, BigDL's releases is host on maven central, here's an example to add the dependency of v0.1.0 to your own project:
 ```xml
 <dependency>
     <groupId>com.intel.analytics.bigdl</groupId>
