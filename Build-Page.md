@@ -1,6 +1,7 @@
 This page shows how to install and build BigDL (on both Linux and macOS), including:
 * [Download](#download)
 * [Linking](#linking)
+* [Linking with Development Version](#linking-with-development-version)
 * [Get Source Code](#get-source-code)
 * [Build](#build)
   * [Build with make-dist.sh](#build-with-make-distsh)
