@@ -4,7 +4,7 @@ This page shows how to build simple deep learning programs using BigDL, includin
 2. [Text Classification](#text-classification---working-with-spark-rdd) - working with Spark RDD transformations
 3. [Image Classification](#image-classification---working-with-spark-dataframe-and-ml-pipeline) - working with Spark DataFrame and ML pipeline
 4. [Python Text Classifier](https://github.com/intel-analytics/BigDL/wiki/Python-Support#tutorial-text-classification-using-bigdl-python-api) - text classification using BigDL Python APIs
-5. [BigDL Tutorials Notebooks](https://github.com/intel-analytics/BigDL-Tutorials) - A series of notebooks that step-by-step introduce you how to do data science on Apache Spark and BigDL framework.
+5. [BigDL Tutorials Notebooks](https://github.com/intel-analytics/BigDL-Tutorials) - A series of notebooks that step-by-step introduce you how to do data science on Apache Spark and BigDL framework
 6. [Jupyter Notebook Tutorial](https://github.com/intel-analytics/BigDL/blob/branch-0.1/pyspark/dl/example/tutorial/simple_text_classification/text_classfication.ipynb) - using BigDL Python APIs in Jupyter notebook
 
 ## Training LeNet on MNIST
