@@ -131,7 +131,7 @@ The instructions above will only build for Linux. To build BigDL for macOS, pass
 ```{r, engine='sh'}
 $ bash make-dist.sh -P mac
 ```
-#### Build for Spark 2.0
+#### Build for Spark 2.0 and above
 The instructions above will build BigDL with Spark 1.5.x or 1.6.x (using Scala 2.10); to build for Spark 2.0 and above (which uses Scala 2.11 by default), pass `-P spark_2.x` to the `make-dist.sh` script:
 ```{r, engine='sh'}
 $ bash make-dist.sh -P spark_2.x
