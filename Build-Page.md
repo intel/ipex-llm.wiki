@@ -103,7 +103,9 @@ $ git clone https://github.com/intel-analytics/BigDL.git
 By default, `git clone` will download the development version of BigDL, if you want a release version, you can use command `git checkout` to change the version. Available release versions is [BigDL releases](https://github.com/intel-analytics/BigDL/releases).
 
 ## Build
-Maven 3 is needed to build BigDL, you can download it from the [maven website](https://maven.apache.org/download.cgi). 
+The following instructions are aligned with master code.
+
+Maven 3 is needed to build BigDL, you can download it from the [maven website](https://maven.apache.org/download.cgi).
 
 After installing Maven 3, please set the environment variable MAVEN_OPTS as follows:
 ```{r, engine='sh'}
@@ -112,7 +114,7 @@ $ export MAVEN_OPTS="-Xmx2g -XX:ReservedCodeCacheSize=512m"
 When compiling with Java 7, you need to add the option “-XX:MaxPermSize=1G”. 
 
 ### Build with `make-dist.sh`
-It is highly recommended that you build BigDL using the [make-dist.sh script](https://github.com/intel-analytics/BigDL/blob/master/make-dist.sh).
+It is highly recommended that you build BigDL using the [make-dist.sh script](https://github.com/intel-analytics/BigDL/blob/master/make-dist.sh). And it will handle the MAVEN_OPTS variable.
 
 Once downloaded, you can build BigDL with the following commands:
 ```{r, engine='sh'}
@@ -120,7 +122,9 @@ $ bash make-dist.sh
 ```
 After that, you can find a `dist` folder, which contains all the needed files to run a BigDL program. The files in `dist` include:
 * **dist/bin/bigdl.sh**: A script used to set up proper environment variables and launch the BigDL program.
-* **dist/lib/bigdl-VERSION-jar-with-dependencies.jar**: This jar package contains all dependencies except Spark.
+* **dist/lib/bigdl-VERSION-jar-with-dependencies.jar**: This jar package contains all dependencies except Spark classes.
+* **dist/lib/bigdl-VERSION-python-api.zip**: This zip package contains all Python files of BigDL.
+* **dist/conf/spark-bigdl.conf**: This file contains necessary property configurations. ```Engine.createSparkConf``` will populate these properties, so try to use that method in your code. Or you need to pass the file to Spark with the "--properties-file" option. 
 
 #### Build for macOS
 The instructions above will only build for Linux. To build BigDL for macOS, pass `-P mac` to the `make-dist.sh` script as follows:
@@ -128,31 +132,15 @@ The instructions above will only build for Linux. To build BigDL for macOS, pass
 $ bash make-dist.sh -P mac
 ```
 #### Build for Spark 2.0
-The instructions above will build BigDL with Spark 1.5.x or 1.6.x (using Scala 2.10); to build for Spark 2.0 (which uses Scala 2.11 by default), pass `-P spark_2.0` to the `make-dist.sh` script:
+The instructions above will build BigDL with Spark 1.5.x or 1.6.x (using Scala 2.10); to build for Spark 2.0 and above (which uses Scala 2.11 by default), pass `-P spark_2.x` to the `make-dist.sh` script:
 ```{r, engine='sh'}
-$ bash make-dist.sh -P spark_2.0
-```
-
-#### Build for Spark 2.1
-The instructions above will build BigDL with Spark 1.5.x or 1.6.x or spark 2.0; to build for Spark 2.1 (which uses Scala 2.11 by default), pass `-P spark_2.1` to the `make-dist.sh` script:
-```{r, engine='sh'}
-$ bash make-dist.sh -P spark_2.1
+$ bash make-dist.sh -P spark_2.x
 ```
 
 It is highly recommended to use _**Java 8**_ when running with Spark 2.x; otherwise you may observe very poor performance.
 
-#### Build for Cloudera Distributed Spark
-The instructions above will build BigDL with Spark2-2.0.0-cloudera2 and cdh5-1.6.0_* ; to build for Spark2-2.0.0-cloudera2 (which uses Scala 2.11 by default), pass `-P cloudera` to the `make-dist.sh` script:
-```{r, engine='sh'}
-$ bash make-dist.sh -P cloudera
-```
-To build for cdh5-1.6.0_*(which uses Scala 2.10 by default) with the following commands:
-```{r, engine='sh'}
-$ bash make-dist.sh
-```
-
 #### Build using Scala 2.10 or 2.11 ####
-By default, `make-dist.sh` uses Scala 2.10 for Spark 1.5.x or 1.6.x, and Scala 2.11 for Spark 2.0. To override the default behaviors, you can pass `-P scala_2.10` or `-P scala_2.11` to `make-dist.sh` as appropriate.
+By default, `make-dist.sh` uses Scala 2.10 for Spark 1.5.x or 1.6.x, and Scala 2.11 for Spark 2.0.x or 2.1.x. To override the default behaviors, you can pass `-P scala_2.10` or `-P scala_2.11` to `make-dist.sh` as appropriate.
 
 #### Full Build
 
@@ -199,7 +187,7 @@ After that, you can find that the three jar packages in `PATH_To_BigDL`/target/,
 Note that the instructions above will build BigDL with Spark 1.5.x or 1.6.x (using Scala 2.10) for Linux, and skip the build of native library code. Similarly, you may customize the default behaviors by passing the following parameters to maven:
 
  * `-P mac`: build for maxOS
- * `-P spark_2.0`: build for Spark 2.0 (using Scala 2.11). (Again, it is highly recommended to use _**Java 8**_ when running with Spark 2.0; otherwise you may observe very poor performance.)
+ * `-P spark_2.x`: build for Spark 2.0 and above (using Scala 2.11). (Again, it is highly recommended to use _**Java 8**_ when running with Spark 2.0; otherwise you may observe very poor performance.)
  * `-P full-build`: full build
  * `-P scala_2.10` (or `-P scala_2.11`): build using Scala 2.10 (or Scala 2.11) 
 
