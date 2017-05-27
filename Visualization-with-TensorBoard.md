@@ -8,7 +8,7 @@ val optimizer = Optimizer(...)
 val logdir = "mylogdir"
 val appName = "myapp"
 val trainSummary = TrainSummary(logdir, appName)
-val talidationSummary = ValidationSummary(logdir, appName)
+val validationSummary = ValidationSummary(logdir, appName)
 optimizer.setTrainSummary(trainSummary)
 optimizer.setValidationSummary(validationSummary)
 ...
