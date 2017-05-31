@@ -7,6 +7,7 @@ Before starting the programming guide, you may have checked out the [Getting Sta
   * [Construct complex networks](#construct-complex-networks)
   * [Build neural network models](#build-neural-network-models)
 * [Criterion](#criterion)
+* [Regularizers](#regularizers)
 * [Transformer](#transformer)
 * [Sample and MiniBatch](#sample-and-minibatch)
 * [Engine](#engine)
@@ -142,6 +143,32 @@ scala> mse.forward(prediction, target) // use mse to get the loss, returns 1/n s
 res11: Float = 0.2600022
 
 ```
+
+## Regularizers
+Regularizers allow user to apply penalties to the parameters of layers during the optimization process. The penalties are added to the loss function that the network optimizes.
+
+BigDL provides layer wise and parameter separated regularizers. User can add different penalties to different layers and even different parameters of the same layer. Hence the exact API will depend on the layers.
+
+### Example
+```scala
+Linear(inputN, outputN, 
+       wRegularizer = L2Regularizer(0.1),
+       bRegularizer = L2Regularizer(0.1))
+```
+
+### Available penalties
+The defined regularizers are located in `com.intel.analytics.bigdl.optim` package.
+
+Three pre-defined regularizers are available:
+```
+L1L2Regularizer(0.)
+L1Regularizer(0.)
+L2Regularizer(0.)
+```
+
+### Developing new regularizers
+Users can define their own customized regularizers by inheriting the `Regularizer` trait and overriding the `accRegularization` function. The `accRegularization` function takes two arguments, one is the parameters to be penalized and the other is the gradient of the parameters. User can define the derivatives of the penalty function in `accRegularization`.
+
 ## Transformer
 Transformer is for pre-processing. In many deep learning workload, input data need to be pre-processed before fed into model. For example, in CNN, the image file need to be decoded from some compressed format(e.g. jpeg) to float arrays, normalized and cropped to some fixed shape. You can also find pre-processing in other types of deep learning work load(e.g. NLP, speech recognition). In BigDL, we provide many pre-process procedures for user. They're implemented as Transformer.
 
