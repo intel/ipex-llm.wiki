@@ -26,29 +26,15 @@ Currently, BigDL releases are hosted on maven central; here's an example to add 
 ```xml
 <dependency>
     <groupId>com.intel.analytics.bigdl</groupId>
-    <artifactId>bigdl</artifactId>
+    <artifactId>bigdl-SPARK_${SPARK_VERSION}</artifactId>
     <version>${BIGDL_VERSION}</version>
 </dependency>
 ```
 SBT developers can use
 ```sbt
-libraryDependencies += "com.intel.analytics.bigdl" % "bigdl" % "${BIGDL_VERSION}"
+libraryDependencies += "com.intel.analytics.bigdl" % "bigdl-SPARK_${SPARK_VERSION}" % "${BIGDL_VERSION}"
 ```
-Since currently only BigDL 0.1.0 is released, ${BIGDL_VERSION} must be set to 0.1.0 here.
-
-**Note**: the BigDL lib default supports Spark 1.5.x and 1.6.x; if your project runs on Spark 2.0 and 2.1, use this
-```xml
-<dependency>
-    <groupId>com.intel.analytics.bigdl</groupId>
-    <artifactId>bigdl-SPARK_2.0</artifactId>
-    <version>${BIGDL_VERSION}</version>
-</dependency>
-```
-
-SBT developers can use
-```sbt
-libraryDependencies += "com.intel.analytics.bigdl" % "bigdl-SPARK_2.0" % "${BIGDL_VERSION}"
-```
+We recommand you use latest stable 0.1.1 version, ${BIGDL_VERSION} should be set to 0.1.1 here. ${SPARK_VERSION} can be 1.5, 1.6, 2.0 and 2.1 here.
 
 If your project runs on MacOS, you should add the dependency below,
 ```xml
