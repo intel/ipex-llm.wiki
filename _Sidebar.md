@@ -10,6 +10,7 @@
   * [Running on EC2](https://github.com/intel-analytics/BigDL/wiki/Running-on-EC2)
   * [Examples](https://github.com/intel-analytics/BigDL/wiki/Examples)
   * [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide)
+  * [Weight Initialization](https://github.com/intel-analytics/BigDL/wiki/Weight-Initialization)
   * [Known Issues](https://github.com/intel-analytics/BigDL/wiki/Known-Issues)
   * [Powered By](https://github.com/intel-analytics/BigDL/wiki/powered-by)
 * [Downloads](https://github.com/intel-analytics/BigDL/wiki/Downloads)
