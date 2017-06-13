@@ -8,6 +8,7 @@ val optimizer = Optimizer(...)
 val logdir = "mylogdir"
 val appName = "myapp"
 val trainSummary = TrainSummary(logdir, appName)
+trainummary.setSummaryTrigger("Parameters", Trigger.severalIteration(20)) // As Collecting parameters will slow down the training, it's disabled by default.
 val validationSummary = ValidationSummary(logdir, appName)
 optimizer.setTrainSummary(trainSummary)
 optimizer.setValidationSummary(validationSummary)
@@ -21,6 +22,7 @@ optimizer = Optimizer(...)
 log_dir = 'mylogdir'
 app_name = 'myapp'
 train_summary = TrainSummary(log_dir=log_dir, app_name=app_name)
+train_summary.set_summary_trigger('Parameters', SeveralIteration(20)) # As collecting parameters will slow down the training, it's disabled by default.
 val_summary = ValidationSummary(log_dir=log_dir, app_name=app_name)
 optimizer.set_train_summary(train_summary)
 optimizer.set_val_summary(val_summary)
@@ -72,8 +74,8 @@ After that, navigate to the TensorBoard dashboard using a browser. You can find 
 
 ### Visualizations in TensorBoard
 Within the TensorBoard dashboard, you will be able to read the visualizations of each run, including the “Loss” and “Throughput” curves under the SCALARS tab (as illustrated below):
-![Scalar](https://github.com/intel-analytics/BigDL/blob/branch-0.1/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_scalar.png)
+![Scalar](https://github.com/intel-analytics/BigDL/blob/v0.1.0/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_scalar.png)
 
 And “weights”, “bias”, “gradientWeights” and “gradientBias” under the DISTRIBUTIONS and HISTOGRAMS tabs (as illustrated below):
-![histogram1](https://github.com/intel-analytics/BigDL/blob/branch-0.1/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_histo1.png)
-![histogram2](https://github.com/intel-analytics/BigDL/blob/branch-0.1/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_histo2.png)
+![histogram1](https://github.com/intel-analytics/BigDL/blob/v0.1.0/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_histo1.png)
+![histogram2](https://github.com/intel-analytics/BigDL/blob/v0.1.0/pyspark/dl/example/tutorial/simple_text_classification/tensorboard_histo2.png)
