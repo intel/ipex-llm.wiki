@@ -1,5 +1,14 @@
 These are built BigDL packages including dependency and python files. You can download these packages instead of building them by yourself. This is useful when you want to do something like run some examples or develop python code.
 
+* BigDL 0.1.1
+
+|               | Linux x64 | Mac |
+| ------------- | --------- | ------ |
+| Spark 1.5.1   | [download](https://repo1.maven.org/maven2/com/intel/analytics/bigdl/dist-spark-1.5.1-scala-2.10.5-linux64/0.1.1/dist-spark-1.5.1-scala-2.10.5-linux64-0.1.1-dist.zip)| [download](https://repo1.maven.org/maven2/com/intel/analytics/bigdl/dist-spark-1.5.1-scala-2.10.5-mac/0.1.1/dist-spark-1.5.1-scala-2.10.5-mac-0.1.1-dist.zip)   |
+| Spark 1.6.0   | [download](https://repo1.maven.org/maven2/com/intel/analytics/bigdl/dist-spark-1.6.0-scala-2.10.5-linux64/0.1.1/dist-spark-1.6.0-scala-2.10.5-linux64-0.1.1-dist.zip) | [download](https://repo1.maven.org/maven2/com/intel/analytics/bigdl/dist-spark-1.6.0-scala-2.10.5-mac/0.1.1/dist-spark-1.6.0-scala-2.10.5-mac-0.1.1-dist.zip) |
+| Spark 2.0.0   | [download](https://repo1.maven.org/maven2/com/intel/analytics/bigdl/dist-spark-2.0.0-scala-2.11.8-linux64/0.1.1/dist-spark-2.0.0-scala-2.11.8-linux64-0.1.1-dist.zip) | [download](https://repo1.maven.org/maven2/com/intel/analytics/bigdl/dist-spark-2.0.0-scala-2.11.8-mac/0.1.1/dist-spark-2.0.0-scala-2.11.8-mac-0.1.1-dist.zip) |
+| Spark 2.1.0   | [download](https://repo1.maven.org/maven2/com/intel/analytics/bigdl/dist-spark-2.1.0-scala-2.11.8-linux64/0.1.1/dist-spark-2.1.0-scala-2.11.8-linux64-0.1.1-dist.zip) | [download](https://repo1.maven.org/maven2/com/intel/analytics/bigdl/dist-spark-2.1.0-scala-2.11.8-mac/0.1.1/dist-spark-2.1.0-scala-2.11.8-mac-0.1.1-dist.zip) |
+
 * BigDL 0.1.0
 
 |               | Linux x64 | Mac |
