@@ -4,3 +4,4 @@
 * [BigDL on AliCloud E-MapReduce (in Chinese)](https://yq.aliyun.com/articles/73347)
 * [Running BigDL, Deep Learning for Apache Spark, on AWS](https://aws.amazon.com/blogs/ai/running-bigdl-deep-learning-for-apache-spark-on-aws/)
 * [BigDL on CDH and Cloudera Data Science Workbench](http://blog.cloudera.com/blog/2017/04/bigdl-on-cdh-and-cloudera-data-science-workbench/)
+* [Running BigDL on Microsoft Data Science Virtual Machine](https://blogs.technet.microsoft.com/machinelearning/2017/06/20/running-bigdl-apache-spark-deep-learning-library-on-microsoft-data-science-virtual-machine/)
