@@ -28,6 +28,8 @@ creating: createLinear
 5. Launch with jupyter:
    1) jupyter notebook --notebook-dir=./ --ip=* --no-browser
    2) You need to create SparkContext in this way as we start jupyter without pyspark scripts:
+```
       from bigdl.util.common import *
       sc = get_spark_context()
+```
 
