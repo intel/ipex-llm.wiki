@@ -8,7 +8,7 @@ val optimizer = Optimizer(...)
 val logdir = "mylogdir"
 val appName = "myapp"
 val trainSummary = TrainSummary(logdir, appName)
-trainummary.setSummaryTrigger("Parameters", Trigger.severalIteration(20)) // As Collecting parameters will slow down the training, it's disabled by default.
+trainSummary.setSummaryTrigger("Parameters", Trigger.severalIteration(20)) // As Collecting parameters will slow down the training, it's disabled by default.
 val validationSummary = ValidationSummary(logdir, appName)
 optimizer.setTrainSummary(trainSummary)
 optimizer.setValidationSummary(validationSummary)
