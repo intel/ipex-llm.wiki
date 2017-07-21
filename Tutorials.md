@@ -1,7 +1,7 @@
-Please refer to teh Scale example: 
+Please refer to the Scale examples: 
 
 https://bigdl-project.github.io/master/#UserGuide/examples/ 
 
-and the Python example:
+and the Python examples:
 
 https://bigdl-project.github.io/master/#PythonSupport/python-examples/
