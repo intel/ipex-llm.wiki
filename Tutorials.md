@@ -1,1 +1,7 @@
-Please refer to https://bigdl-project.github.io/master/#UserGuide/examples/ and https://bigdl-project.github.io/master/#PythonSupport/python-examples/
+Please refer to teh Scale example: 
+
+https://bigdl-project.github.io/master/#UserGuide/examples/ 
+
+and the Python example:
+
+https://bigdl-project.github.io/master/#PythonSupport/python-examples/
