@@ -1,15 +1,5 @@
-* [Overview](https://github.com/intel-analytics/BigDL/blob/master/README.md)
-* [BigDL Google Group](https://groups.google.com/forum/#!forum/bigdl-user-group) and [Mail List](mailto:bigdl-user-group+subscribe@googlegroups.com)
-* [Documents](https://github.com/intel-analytics/BigDL/wiki/Documents)
-  * [Scala Doc](https://www.javadoc.io/doc/com.intel.analytics.bigdl/bigdl-SPARK_2.1/0.1.1)
-  * [Build](https://github.com/intel-analytics/BigDL/wiki/Build-Page)
-  * [Getting Started](https://github.com/intel-analytics/BigDL/wiki/Getting-Started)
-  * [Python Support](https://github.com/intel-analytics/BigDL/wiki/Python-Support)
-  * [Tutorials](https://github.com/intel-analytics/BigDL/wiki/Tutorials)
-  * [Visualization with TensorBoard](https://github.com/intel-analytics/BigDL/wiki/Visualization-with-TensorBoard)
-  * [Running on EC2](https://github.com/intel-analytics/BigDL/wiki/Running-on-EC2)
-  * [Examples](https://github.com/intel-analytics/BigDL/wiki/Examples)
-  * [Programming Guide](https://github.com/intel-analytics/BigDL/wiki/Programming-Guide)
-  * [Known Issues](https://github.com/intel-analytics/BigDL/wiki/Known-Issues)
-  * [Powered By](https://github.com/intel-analytics/BigDL/wiki/powered-by)
-  * [Downloads](https://github.com/intel-analytics/BigDL/wiki/Downloads)
+More information can be found at the BigDL project website:
+  
+  https://bigdl-project.github.io/
+  
+In particular, you can check out the [Getting Started page](https://bigdl-project.github.io/master/#getting-started/) for a quick overview of how to use BigDL
