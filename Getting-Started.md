@@ -1,1 +1,0 @@
-Please refer to https://bigdl-project.github.io/master/#UserGuide/run/#run-a-bigdl-program
