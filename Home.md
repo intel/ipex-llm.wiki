@@ -1,3 +1,3 @@
-More information can be found at the BigDL document website:
+More information can be found at the IPEX-LLM document website:
   
- https://bigdl.readthedocs.io/
+https://ipex-llm.readthedocs.io/
